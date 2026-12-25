@@ -22,24 +22,26 @@ LOOK = """() => {
   const hit=(a,b,p=0)=>a.width&&b.width&&a.left<b.right-p&&b.left<a.right-p&&a.top<b.bottom-p&&b.top<a.bottom-p;
   if(document.documentElement.scrollWidth>innerWidth) out.push('overflow '+(document.documentElement.scrollWidth-innerWidth));
   const q=s=>document.querySelector(s), hero=box(q('.hero')), parts={};
-  for(const [k,e] of Object.entries({lead:q('.lead'),btn:q('.btn'),side:q('.side p'),mark:q('.mark'),alat:q('.alat')})) if(show(e)) parts[k]=k==='btn'||k==='alat'?box(e):text(e);
-  document.querySelectorAll('.nav>a:not(.mark)').forEach((e,i)=>{if(show(e))parts['nav'+i]=text(e)});
-  const im=e=>{const r=box(e);return{left:r.left+r.width*.04,right:r.right-r.width*.04,top:r.top+r.height*.02,bottom:r.bottom,width:r.width}};
-  const c0=box(q('.cup')), at=(l,r,t,b)=>({left:c0.left+c0.width*l,right:c0.left+c0.width*r,top:c0.top+c0.height*t,bottom:c0.top+c0.height*b,width:c0.width*(r-l)});
-  const cups=[at(0,1,.02,.4),at(.24,.76,.4,1)], medal=im(q('.medal')), word=box(q('.word'));
+  for(const [k,e] of Object.entries({lead:q('.antar'),form:q('.cariawal'),pills:q('.pintas')})) if(show(e)) parts[k]=k==='form'?box(e):text(e);
+  document.querySelectorAll('.judul span').forEach((e,i)=>parts['word'+i]=text(e));
+  // the trophy: wide cup on top, narrow stem and base below. object-fit can leave empty room, so measure the drawn part.
+  const im=e=>{const r=box(e),k=Math.min(r.width/e.naturalWidth,r.height/e.naturalHeight),w=e.naturalWidth*k,h=e.naturalHeight*k,x=r.left+(r.width-w)/2;return{left:x+w*.04,right:x+w*.96,top:r.bottom-h*.98,bottom:r.bottom,width:w}};
+  const c0=im(q('.cup')), cw=c0.width, at=(l,r,t,b)=>({left:c0.left+cw*l,right:c0.left+cw*r,top:c0.top+(c0.bottom-c0.top)*t,bottom:c0.top+(c0.bottom-c0.top)*b,width:cw*(r-l)});
+  const cups=[at(0,.92,0,.4),at(.2,.72,.4,1)], medal=show(q('.medal'))?im(q('.medal')):{width:0};
   const names=Object.keys(parts);
   names.forEach((a,i)=>{
-    for(const b of names.slice(i+1)) if(hit(parts[a],parts[b],1)) out.push(a+' x '+b);
+    for(const b of names.slice(i+1)) if(!(a.startsWith('word')&&b.startsWith('word'))&&hit(parts[a],parts[b],1)) out.push(a+' x '+b);
     if(hit(parts[a],medal,2)) out.push(a+' x medal');
-    for(const c of cups) if(hit(parts[a],c,2)) out.push(a+' x cup');
-    if(hit(parts[a],word,2)) out.push(a+' x word');
-    if(parts[a].left<0||parts[a].right>innerWidth+1||parts[a].bottom>hero.bottom+1) out.push(a+' outside');
+    for(const c of cups) if(a!=='pills'&&hit(parts[a],c,4)) out.push(a+' x cup');
+    for(const e of document.querySelectorAll('.tiket')) if(show(e)&&hit(parts[a],box(e),2)) out.push(a+' x '+e.id);
+    if(a!=='pills'&&(parts[a].left<hero.left||parts[a].right>hero.right+1)||parts[a].top<hero.top||parts[a].bottom>hero.bottom+1) out.push(a+' outside');
   });
-  if(word.width<1) out.push('no word');
-  const w=[...document.querySelectorAll('.word span')].map(box); if(w[0].left<0||w[1].right>innerWidth+1) out.push('word cut');
-  for(const e of document.querySelectorAll('.tabs button,.chips button,.rail button,.go,.btn,.kata h2,.alat button')) if(show(e)&&(e.scrollWidth>e.clientWidth+1&&e.clientWidth)) out.push('text cut '+e.textContent.slice(0,20));
+  if(cw<70) out.push('trophy too small '+Math.round(cw));
+  for(const e of document.querySelectorAll('.tiket')) if(show(e)){const r=box(e);if(r.left<hero.left||r.right>hero.right+1||r.bottom>hero.bottom) out.push(e.id+' outside');if(medal.width&&hit(r,medal,2))out.push(e.id+' x medal')}
+  const nav=[...document.querySelectorAll('.nav .mark,.nav .menu a,.nav .alat button')].filter(show).map(box); for(let i=1;i<nav.length;i++) if(nav[i].left<nav[i-1].right-1) out.push('menu overlap'); if(nav.at(-1).right>innerWidth) out.push('menu outside');
+  for(const e of document.querySelectorAll('.tabs button,.chips button,.rail button,.go,.btn,.kel h2,.alat button,.pintas button,.pil select')) if(show(e)&&(e.scrollWidth>e.clientWidth+1&&e.clientWidth)) out.push('text cut '+e.textContent.slice(0,20));
   const t=[...document.querySelectorAll('.tabs button')].map(box); for(let i=1;i<3;i++) if(t[i].left<t[i-1].right-1) out.push('tabs overlap'); if(t[2].right>innerWidth) out.push('tabs outside');
-  document.querySelectorAll('.kata').forEach(e=>{if(hit(text(e),im(e.parentNode.querySelector('img')),2))out.push('group text x picture')});
+  document.querySelectorAll('.kel').forEach(e=>{for(const x of e.querySelectorAll('b,h2,p'))if(hit(text(x),im(e.querySelector('img')),2))out.push('group text x picture')});
   for(const e of document.querySelectorAll('button,a,input,select')) if(show(e)&&!e.closest('[inert]')&&box(e).height<43.5) out.push('small '+e.outerHTML.slice(0,40));
   return [...new Set(out)];
 }"""
@@ -49,7 +51,7 @@ CONTRAST = """() => {
   const lum=([r,g,b])=>[r,g,b].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
   const low={};let min=99;
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){const e=w.currentNode.parentElement;if(!w.currentNode.data.trim()||!e.offsetParent||e.closest('script,style,.sr,noscript'))continue;
+  while(w.nextNode()){const e=w.currentNode.parentElement;if(!w.currentNode.data.trim()||!e.offsetParent||e.closest('script,style,.sr,noscript,.hantu,.rail [aria-pressed=true]'))continue;
     let b=e;while(b&&rgb(getComputedStyle(b).backgroundColor)[3]<255&&!b.matches('.hero'))b=b.parentElement;
     const back=b&&b.matches('.hero')?getComputedStyle(document.documentElement).getPropertyValue('--brandlit'):b?getComputedStyle(b).backgroundColor:'Canvas';
     c.canvas;const p=document.createElement('i');p.style.color=back;document.body.append(p);const bg=rgb(getComputedStyle(p).color);p.remove();

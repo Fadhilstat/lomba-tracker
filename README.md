@@ -40,4 +40,4 @@ Piala dan medali dirender khusus untuk situs ini. Sumbernya `design/scene.py`.
 `lomba.fadhilrusydi.com`, CNAME ke `fadhilstat.github.io` di Cloudflare (DNS only), dipasang di Settings > Pages.
 
 ## Lisensi font
-Archivo, SIL Open Font License. Lihat `site/fonts/LICENSE.txt`.
+Figtree, SIL Open Font License. Lihat `site/fonts/LICENSE.txt`.

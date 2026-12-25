@@ -1,46 +1,45 @@
 # DESIGN: Lomba Tracker
-Updated: 2026-12-25 | Status: v3
+Updated: 2026-12-25 | Status: v4
 
 ## Direction
-- Podium: bidang merah studio, satu piala emas besar, medali tergantung dari tepi atas, huruf CHAMPION selebar layar.
+- Panggung lembut: latar abu, kartu putih membulat, satu panel merah berisi piala dan medali. Satu keluarga dengan Auto DM milik pemilik.
 - Kalimat utama: "Everyone can become a champion".
-- Emas hanya muncul di gambar. Tidak ada kartu bertumpuk, emoji, huruf kecil kapital berjarak, atau titik status.
+- Emas hanya muncul di gambar. Tidak ada emoji, huruf kecil kapital berjarak, titik status hiasan, atau angka karangan.
+- Yang diambil dari acuan hanya idenya, tanpa aset, teks atau kode: menu pil, kartu dan tab yang bergeser (Auto DM), bingkai ganda dan korsel yang tepinya kabur (Start Agency), panel membulat dengan kotak cari dan kata raksasa pudar (Automotive), sabuk bersilang, kartu miring, pil di dalam kalimat dan teks yang menjernih (Aura AI).
 ## Warna
 Tiga warna dasar di `:root`: `--brand` merah, `--night` hitam, `--white`. Sisanya dihitung dengan `color-mix` dan `oklch`, jadi mengganti `--brand` mengubah seluruh situs.
-| Token | Rumus | Dipakai untuk |
-|---|---|---|
-| paper, ink | putih dan hitam, dibalik di tema gelap | Latar dan teks daftar |
-| soft, line, wash | 68, 16 dan 5 persen tinta di atas kertas | Teks sekunder, garis, latar bagian |
-| brandlit, branddeep | merah sedikit lebih terang, merah 76% dengan hitam | Cahaya halaman depan |
-| soon | merah, di tema gelap dicampur putih | Tenggat 3 hari lagi atau kurang |
-| dim, seam | 78 dan 20 persen putih di atas hitam | Teks dan garis di blok hitam |
-Porsi 60 kertas, 30 hitam, 10 merah. Kontras teks terendah 5,66 banding 1 di kedua tema.
-Tema mengikuti perangkat, tombol di atas mengubahnya dan pilihannya diingat.
-## Jarak
-Kelipatan 4. `--gap` 16 (12 di ponsel), `--pad` 24 (20), `--sec` 64 (48), `--tepi` 24 sampai 96 mengikuti lebar layar.
+| Token | Dipakai untuk |
+|---|---|
+| bg, card, well, line | Latar halaman, kartu, isian di dalam kartu, garis |
+| ink, soft | Teks utama dan sekunder |
+| fill, fillink | Tombol dan tab yang aktif |
+| feat, dim, seam | Kartu gelap, teks dan isiannya |
+| brandlit, branddeep | Cahaya dan sisi gelap panel merah |
+| soon | Tenggat 3 hari lagi atau kurang |
+| ghost | Kata raksasa di penutup, hiasan saja |
+Kontras teks terendah 4,62 di tema terang dan 5,05 di tema gelap. Tema mengikuti perangkat, tombol di atas mengubahnya dan pilihannya diingat.
+## Bentuk dan jarak
+- Radius: panel `--rp`, bingkai `--r` + `--bz`, kartu `--r`, isi `--ri`, tombol pil. Radius luar = radius dalam + bantalan.
+- Jarak kelipatan 4: `--gap`, `--pad`, `--sec`, `--tepi`. Bayangan `--shadow` untuk kartu, `--float` untuk menu dan dialog.
 ## Rasio layar
-- Halaman depan dihitung dari `--fs`, tinggi huruf CHAMPION, yang mengikuti sisi layar yang lebih sempit.
-- Layar mendatar: kalimat dan tombol di kiri dan kanan piala. Layar berdiri: kalimat, piala, kata, tombol dari atas ke bawah.
-- Daftar lomba 1 sampai 4 kolom mengikuti lebar daftarnya sendiri (container query).
-- Tidak ada batas lebar halaman. Lekuk layar ponsel dihormati lewat `safe-area-inset`.
-## Bahasa
-Bahasa Indonesia bawaan, Inggris lewat tombol EN. Tanggal dan bulan ikut berubah. Judul lomba dan kutipan sumber tidak diterjemahkan.
-Huruf: Archivo, satu keluarga; judul besar memakai lebar 62 sampai 84%.
+- Isi panel depan mengikuti ukuran panelnya sendiri (container query). Mendatar: teks di kiri, piala di kanan. Berdiri (rasio di bawah 9/10): teks di atas, piala mengisi sisanya.
+- Daftar lomba 1 sampai 4 kolom mengikuti lebar daftarnya. Tidak ada batas lebar halaman. `safe-area-inset` dihormati.
+## Bahasa dan huruf
+Bahasa Indonesia bawaan, Inggris lewat tombol EN. Judul lomba dan kutipan sumber tidak diterjemahkan. Huruf: Figtree, sama dengan Auto DM.
 ## Gambar
-Piala dan medali dibuat khusus untuk situs ini dengan Blender (`design/scene.py`), bukan foto stok. Hasilnya di `site/img`.
+Piala dan medali dibuat khusus untuk situs ini dengan Blender (`design/scene.py`). Hasilnya di `site/img`. `bagikan.jpg` diambil dari panel depan.
 ## Screens
-Satu halaman: pita tenggat terdekat, halaman depan, tiga kelompok, kalimat pencari, daftar per bulan, musim lomba, tentang data, lomba tanpa tanggal.
-- Kalimat pencari: "Carikan lomba [bidang] yang tutup [waktu]". Yang tutup hari ini, besok, atau diragukan tanggalnya ditaruh di belakang.
-- Musim lomba: jumlah tenggat per bulan selama 12 bulan terakhir, termasuk bulan berjalan. Di bawah 20 lomba muncul peringatan data sedikit. Batang membuka arsip bulannya.
-- Berlangsung: tenggat belum lewat dan gelombangnya sudah dibuka.
-- Akan datang: gelombang yang belum dibuka dan perkiraan lomba tahunan.
-- Selesai: tenggat sudah lewat, satu bulan per tampilan.
+Satu halaman: pita tenggat, menu, panel depan, tiga kelompok, sabuk kategori dan bulan, kalimat pencari, daftar per bulan, musim lomba, penutup.
+- Kalimat pencari: yang tutup hari ini, besok, atau diragukan tanggalnya ditaruh di belakang. Sembilan kartu pertama, sisanya lewat tombol.
+- Kotak cari dan sabuk kategori membuka kelompok pertama yang punya hasil.
+- Musim lomba: jumlah tenggat per bulan selama 12 bulan terakhir. Di bawah 20 lomba muncul peringatan.
+- Berlangsung: tenggat belum lewat dan gelombangnya sudah dibuka. Akan datang: gelombang yang belum dibuka dan perkiraan lomba tahunan. Selesai: tenggat sudah lewat.
+- Lomba tanpa tanggal tidak ditampilkan. Penjelasan data ada di dialog lewat tombol kecil di penutup.
 State: memuat, gagal memuat, kelompok kosong, pencarian kosong.
 ## Motion
-Hanya `transform`, `translate`, `scale` dan `opacity`. Browser tanpa dukungan menampilkan halaman diam, begitu juga reduced-motion.
-- Menggulir halaman depan: CHAM dan PION membuka ke samping, piala mendekat, medali naik (scroll-driven animation).
-- Ganti kelompok, bulan atau kategori: daftar berganti halus dan garis merah bergeser (view transition).
-- Batang musim lomba tumbuh saat terlihat. Medali berayun saat halaman dibuka dan saat disentuh kursor.
-- Pita berjalan bisa dihentikan.
+Hanya `transform`, `translate`, `rotate`, `scale`, `opacity`, `clip-path`, dan blur sampai 14 px yang berjalan sekali. Satu pengecualian: tinggi Detail saat dibuka. Satu kurva: `--ease`.
+- Bagian yang mulai terlihat menjernih sekali. Tab dan penanda bulan bergeser. Baris daftar masuk berurutan.
+- Panel depan mengecil sedikit saat digulir. Piala, medali dan tiket mengikuti kursor dengan pegas, hanya pada perangkat bertetikus.
+- Mengetik di kotak cari tidak memicu gerak. Satu tombol menghentikan semua pita. Reduced-motion menampilkan halaman diam.
 ## Accessibility
 - Kontras AA, fokus keyboard terlihat, target sentuh minimal 44 px.

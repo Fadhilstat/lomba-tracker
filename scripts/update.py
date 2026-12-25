@@ -104,7 +104,8 @@ def blog_records(posts):
             continue
         deadline, month, _, status, evidence = rules.extract_deadlines_v7(p["lines"], p["published"], p["source"])
         deadline, other = second_opinion(p, deadline, evidence)
-        kept.append(new_record(p["source"], p["title"], p["url"], links, p["published"][:10], cats, deadline, evidence))
+        kept.append(new_record(p["source"], p["title"], p["url"], links, p["published"][:10], cats, deadline, evidence,
+                               fee=rules.registration_fee(p["title"], p["lines"])))
         kept[-1]["other_deadline"] = other
     return [r for r in kept if not school_only_elsewhere(r, school)]
 
@@ -133,13 +134,13 @@ def school_only_elsewhere(rec, school):
     return False
 
 
-def new_record(source, title, url, links, published, cats, deadline, evidence, organizer=None):
+def new_record(source, title, url, links, published, cats, deadline, evidence, organizer=None, fee=None):
     return {
         "source": source, "sources": [source], "title": rules.clean_dashes(title), "source_url": url,
         "registration_url": links[0] if links else None, "all_ext": links[:6], "published": published,
         "categories": cats, "registration_deadline": deadline, "submission_deadline": None,
         "calendar_month": deadline[:7] if deadline else None, "date_status": "listed" if deadline else "unknown",
-        "verified_on_official_site": False, "deadline_evidence": evidence, "organizer": organizer,
+        "verified_on_official_site": False, "deadline_evidence": evidence, "organizer": organizer, "fee": fee,
     }
 
 
@@ -182,7 +183,7 @@ def halokampus_page(url, html):
         deadline = f"{m[3]}-{rules.MONTHS[m[2].lower()]:02d}-{int(m[1]):02d}"
     links = [a["href"] for a in soup.find_all("a", href=True) if a["href"].startswith("http") and "halokampus" not in a["href"]]
     return new_record("halokampus.net", title, url, list(dict.fromkeys(links)), NOW.strftime("%Y-%m-%d"), cats, deadline,
-                      "Tenggat " + m[0] if deadline else None, after("Diselenggarakan oleh"))
+                      "Tenggat " + m[0] if deadline else None, after("Diselenggarakan oleh"), rules.registration_fee("", ["Biaya pendaftaran:", after("Biaya") or ""]))
 
 
 def shared_links(links):
@@ -223,12 +224,18 @@ def set_deadline(ex, rec):
         ex[k] = rec.get(k)
 
 
+def agreed_fee(a, b):
+    """Two sites that contradict each other leave the label empty."""
+    return a if a == b or not b else b if not a else None
+
+
 def merge(state, new):
     rank = lambda r: OFFICIAL_FIRST.get(r["source"], 1)
     added = 0
     for rec in sorted(new, key=lambda r: (rank(r), r["date_status"] != "listed")):
         ex = next((e for e in state if e["source_url"] == rec["source_url"]), None)
-        if ex:  # same page again: only its date can have changed
+        if ex:  # same page again: only its date and fee can have changed
+            ex["fee"] = rec["fee"]
             later = (rec["registration_deadline"] or "") > (ex["registration_deadline"] or "")
             # Another site may already have reported an extension, so then the date only moves forward.
             if rec["registration_deadline"] and not ex["verified_on_official_site"] and (later or len(ex["sources"]) == 1):
@@ -241,6 +248,7 @@ def merge(state, new):
             continue
         if rec["source"] not in ex["sources"]:
             ex["sources"].append(rec["source"])
+        ex["fee"] = agreed_fee(ex.get("fee"), rec["fee"])
         extended = re.search("extend|perpanjang", str(rec["deadline_evidence"]), re.I)
         later = (rec["registration_deadline"] or "") > (ex["registration_deadline"] or "")
         if not ex["registration_deadline"] and rec["registration_deadline"] or (later and extended and rank(ex) >= 3):

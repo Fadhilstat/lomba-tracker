@@ -577,3 +577,24 @@ def norm_url(u):
     u = u.lower().strip().rstrip("/")
     u = re.sub(r"^https?://(www\.)?", "", u)
     return u
+
+
+
+# The fee label. A wrong "gratis" costs a student money, so anything unclear stays empty.
+FREE = re.compile(r"(?:tidak|tanpa)(?: di\s?pungut| dikenakan| memungut| membayar| ada)? biaya(?! layanan| tambahan)|(?:pendaftaran|registrasi|kompetisi|lomba|biaya|kegiatan ini)(?: [\w#&.,-]+){0,8}? ?[:(/ ]*gratis\b"
+                  r"|100% ?gratis|gratis(?: atau|,)? tanpa|free registration|registration is free|no (?:entry|registration) fee", re.I)
+FREE_FIRST_STEP = re.compile(r"abstrak[^.!?]{0,90}?(?:gratis|dipungut biaya)|gratis[^.!?]{0,30}?abstrak", re.I)
+PRICE = r"(?:(?:rp|idr)\.? ?[1-9]\d{0,2}[.,]?\d{3}(?![.,]?\d)|\b[1-9]\d{1,2} ?k\b|(?:us|s)?\$ ?[1-9])"
+PAID = re.compile(r"(?:biaya|htm|investasi|\bfee|tarif)\b[^.!?]{0,160}?" + PRICE + r"|biaya (?:pendaftaran|registrasi)\b.{0,320}?" + PRICE +
+                  r"|(?:kompetisi|lomba|pendaftaran|bersifat|kegiatan)(?: ini)?[ /]{1,3}berbayar\b|(?<!tanpa )(?<!tidak )\b(?:membayar|bayar|melunasi|pembayaran|pelunasan)(?: uang)?(?: biaya)? (?:pendaftaran|registrasi|partisipasi)", re.I)
+NOT_A_FEE = re.compile(r"m[ae]terai\D{0,20}(?:rp\.? ?)?10[.]?000|(?:hadiah|pembinaan|juara|tunai|beasiswa|prize)(?:(?!biaya|htm|tarif)[^!?]){0,70}?(?:rp|idr|\$)\.? ?[\d.,]+(?: ?juta)?", re.I)
+
+
+def registration_fee(title, lines):
+    """gratis, berbayar, or None when the page does not say it clearly or says both."""
+    text = NOT_A_FEE.sub(" ", re.sub(r"\s+", " ", " ".join(lines)))
+    paid = bool(PAID.search(text))
+    free = bool(FREE.search(text) or re.search(r"\bgratis\b", title, re.I))
+    if FREE_FIRST_STEP.search(text):
+        return None
+    return None if free == paid else "gratis" if free else "berbayar"

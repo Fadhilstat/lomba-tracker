@@ -1,5 +1,6 @@
 """Run with: python -m unittest discover tests"""
 import copy
+import html
 import json
 import re
 import sys
@@ -9,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import normalize as n  # noqa: E402
+import pages  # noqa: E402
 import rules  # noqa: E402
 import update as u  # noqa: E402
 
@@ -47,6 +49,27 @@ class Deadlines(unittest.TestCase):
         self.assertEqual(u.second_opinion(post, "2027-02-25", "Batch 3 (18 - 25 Feb 2027)"), ("2027-01-13", "2027-02-25"))
         self.assertEqual(u.second_opinion(post, "2027-01-20", "Diperpanjang sampai 20 Januari"), ("2027-01-20", "2027-01-13"))
         self.assertEqual(u.second_opinion(post, "2027-01-13", ""), ("2027-01-13", None))
+
+
+class Fees(unittest.TestCase):
+    """Wording copied from real announcements."""
+    def test_free(self):
+        for lines in (["Pendaftaran tidak dipungut biaya (GRATIS)."], ["Biaya Pendaftaran", "Gratis."], ["dapat mengikuti kompetisi ini tanpa membayar biaya registrasi."],
+                      ["Lomba gratis, tanpa biaya apa pun", "Juara 1: Uang pembinaan Rp2.500.000", "bermeterai Rp10.000"]):
+            self.assertEqual(rules.registration_fee("Lomba", lines), "gratis", lines)
+
+    def test_paid(self):
+        for lines in (["Biaya Pendaftaran", "Gelombang 2: Rp 85.000"], ["Lakukan pembayaran biaya pendaftaran sesuai gelombang"], ["Kompetisi ini bersifat", "berbayar"],
+                      ["Bayar biaya registrasi melalui QRIS", "mendapatkan fasilitas tanpa biaya tambahan"]):
+            self.assertEqual(rules.registration_fee("Lomba", lines), "berbayar", lines)
+
+    def test_unclear_stays_empty(self):
+        for lines in (["Hadiah Juara 1: Rp1.000.000"], ["Pengiriman abstrak tidak dipungut biaya atau GRATIS.", "yang lolos wajib membayar uang partisipasi sebesar Rp150.000"],
+                      ["Lomba Poster: Gratis.", "Biaya Pendaftaran Lomba KTI: Rp20.000"], ["Biaya pendaftaran:", "Tidak disebut"]):
+            self.assertIsNone(rules.registration_fee("Lomba", lines), lines)
+
+    def test_sites_that_disagree_leave_it_empty(self):
+        self.assertEqual([u.agreed_fee(*x) for x in (("gratis", "gratis"), (None, "gratis"), ("gratis", None), ("gratis", "berbayar"))], ["gratis"] * 3 + [None])
 
 
 class Levels(unittest.TestCase):
@@ -178,16 +201,43 @@ class ByHand(unittest.TestCase):
                 self.build({**self.entry, **wrong})
 
 
+class Pages(unittest.TestCase):
+    row = {"id": "a-2027-01", "judul": 'Lomba "A", B; <b>C</b>', "penyelenggara": None, "kategori": ["Esai"], "bulan": "2027-01", "mulai": None, "tenggat": "2027-01-31", "status": "tercatat",
+           "bukti": "Ditutup 31 Januari", "link": "https://x.id/daftar?a=1&b=2", "jenis_link": "daftar", "sumber": "https://x.id", "nama_sumber": "x.id", "resmi": True, "cek": False, "biaya": "gratis", "catatan": None, "catatan_en": None}
+
+    def test_calendar_file(self):
+        text = pages.calendar(self.row, "2026-12-25")
+        self.assertTrue(all(len(x.encode()) <= 75 for x in text.split("\r\n")))
+        whole = text.replace("\r\n ", "")
+        self.assertIn("DTSTART;VALUE=DATE:20270131\r\nDTEND;VALUE=DATE:20270201\r\n", whole)
+        self.assertIn('SUMMARY:Pendaftaran ditutup: Lomba "A"\\, B\\; <b>C</b>\r\n', whole)
+
+    def test_page_escapes_text_from_other_sites(self):
+        _, rows, template, parts = pages.load()
+        page = pages.page({**self.row, "judul": "</script><img src=x onerror=alert(1)>$title"}, rows, template, parts)
+        self.assertNotIn("<img src=x", page)
+        self.assertEqual(page.count("</script>"), 5)
+
+    def test_closed_and_estimated_contests_stay_out_of_search(self):
+        _, rows, template, parts = pages.load()
+        self.assertIn("noindex", pages.page({**self.row, "tenggat": "2025-01-31"}, rows, template, parts))
+        self.assertNotIn("noindex", pages.page({**self.row, "tenggat": "2099-01-31"}, rows, template, parts))
+
+
 class English(unittest.TestCase):
-    html = (ROOT / "site/index.html").read_text("utf-8")
-    page = html + "".join(p.read_text("utf-8") for p in sorted((ROOT / "site/js").glob("*.js")) if p.name != "en.js")
+    home = (ROOT / "site/index.html").read_text("utf-8")
+    page = home + "".join(p.read_text("utf-8") for p in sorted((ROOT / "site/js").glob("*.js")) if p.name != "en.js")
     en = json.loads(re.search(r"const EN=(\{.*\});", (ROOT / "site/js/en.js").read_text("utf-8"), re.S).group(1))
 
     def test_every_text_has_an_english_version(self):
-        body = self.html[self.html.index("<body>"):self.html.index("<noscript>")]
+        body = self.home[self.home.index("<body>"):self.home.index("<noscript>")]
         used = set(re.findall(r"T\('((?:[^'\\\\])+)'", self.page)) | set(re.findall(r" data-t>([^<]+)<", body))
         used |= {t for t in re.findall(r' (?:aria-label|placeholder|alt)="([^"$]+)"', body)}
-        used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita", "Coba kapan saja", "Coba semua bidang"}
+        used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita", "Coba kapan saja", "Coba semua bidang", "Gratis", "Berbayar"}
+        data, rows, template, parts = pages.load()
+        fees = [{**r, "biaya": f, "resmi": o} for r in rows[-40:] for f in ("gratis", "berbayar", None) for o in (True, False)]
+        built = "".join(pages.page(r, rows, template, parts) for r in rows + fees) + (ROOT / "site/404.html").read_text("utf-8")
+        used |= {html.unescape(x) for x in re.findall(r" data-t>([^<]+)<", built) + re.findall(r' data-f="([^"]+)"', built)} - {"{0}"}
         self.assertEqual(sorted(used - set(self.en)), [])
         self.assertEqual(sorted(set(self.en) - used), [], "unused English text")
 

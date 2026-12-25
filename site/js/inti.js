@@ -4,6 +4,7 @@ const $=i=>document.getElementById(i),akar=document.documentElement,mintaTenang=
 let gerakHidup=false;try{gerakHidup=localStorage.gerak==='hidup'}catch{}
 const diam={get matches(){return mintaTenang.matches&&!gerakHidup}};
 const KATEGORI=['Data science','Statistika','Analisis data','Infografis','Poster','Karya tulis ilmiah','Esai','Business plan','Business case','Hackathon','Olimpiade sains'];
+const BIAYA={gratis:'Gratis',berbayar:'Berbayar'};
 const GRUP=[['berlangsung','Berlangsung'],['akan-datang','Akan datang'],['selesai','Selesai']];
 let bahasa=akar.lang==='en'?'en':'id';
 // Teks asli berbahasa Indonesia, padanan Inggrisnya di en.js. {0} tempat nilai, a|b bentuk tunggal dan jamak.
@@ -42,3 +43,11 @@ function gantiTema(b){
     if(v)v.ready.then(()=>akar.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:620,easing:'cubic-bezier(.65,0,.15,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
     (v?.finished??Promise.resolve()).finally(()=>akar.classList.remove('lingkar'))
 }
+// alamat halaman satu lomba, dan dua cara menyimpan tenggatnya
+const alamat=id=>'/lomba/'+encodeURIComponent(id)+'/';
+const kalender=(r,kelas='')=>{
+  const d=r.tenggat.replaceAll('-',''),b=new Date(utc(r.tenggat)+864e5).toISOString().slice(0,10).replaceAll('-','');
+  const u='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Pendaftaran ditutup: '+r.judul,dates:d+'/'+b,details:(r.link||r.sumber)+'\n'+location.origin+alamat(r.id)});
+  return `<a class="${kelas}" href="${esc(u)}" target="_blank" rel="noopener">Google Calendar</a><a class="${kelas}" href="${esc(alamat(r.id))}tenggat.ics" type="text/calendar">${T('Apple atau Outlook')}</a>`;
+};
+const salin=(b,id)=>{const u=location.origin+alamat(id);(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>{b.textContent=T('Tautan disalin')},()=>{b.textContent=u})};

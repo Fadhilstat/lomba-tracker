@@ -108,6 +108,8 @@
 .item h4{font-size:18px;line-height:1.35;text-wrap:pretty}
 .meta{color:var(--soft);font-size:15px}
 .det{color:var(--ink);font-weight:550;margin-inline-start:8px;white-space:nowrap}
+.biaya{display:inline-block;padding:0 9px;border-radius:999px;background:var(--well);color:var(--ink);font-size:.88em;font-weight:550;transition:background-color .2s}.row:hover .biaya{background:var(--card)}
+.simpan{column-gap:16px}.simpan span{color:var(--soft)}
 .det::after{content:"";display:inline-block;width:.62em;height:.62em;margin-inline-start:.35em;background:currentColor;clip-path:polygon(0 22%,16% 22%,50% 60%,84% 22%,100% 22%,50% 84%);transition:transform .3s var(--ease)}
 [open] .det::after{transform:rotate(180deg)}
 .left{font-weight:600;font-size:15px}.soonest{color:var(--soon)}
@@ -207,5 +209,3 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 46%,transparent)}
 @keyframes muncul{from{opacity:0;scale:.86}}
 @keyframes naiklagi{to{translate:0 -30%}}@keyframes melayang{to{translate:0 -70px}}
 @keyframes naikhantu{from{translate:0 34%}}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
-.lingkar::view-transition-old(root),.lingkar::view-transition-new(root){animation:none;mix-blend-mode:normal}

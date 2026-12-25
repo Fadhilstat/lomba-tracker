@@ -33,7 +33,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='putar'){E.otomatis=!$('putar').classList.contains('jalan');if(E.otomatis&&akar.classList.contains('henti'))$('jeda').click();waktuPutar()}
   else if('longgar'in d){if($('kapan').value&&$('kapan').value!=='999')$('kapan').value='999';else $('jenis').value='';carikan();$('jenis').focus({preventScroll:true})}
   else if('reset'in d){s.q=s.kat='';$('q').value='';gambar();$('q').focus()}
-  else if(d.salin){const u=location.href.split('#')[0]+'#'+d.salin;(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>{b.textContent=T('Tautan disalin')},()=>{b.textContent=u})}
+  else if(d.salin)salin(b,d.salin)
 });
 // pindah ke kelompok pertama yang punya hasil
 const ada=()=>{const k=GRUP.map(g=>g[0]).find(k=>data.some(r=>grup(r)===k&&cocok(r)));if(k)s.grup=k;s.id='';gambar(1)};

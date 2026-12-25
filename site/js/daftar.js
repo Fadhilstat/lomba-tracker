@@ -1,14 +1,14 @@
 // Daftar per bulan: satu baris lomba, tab, kategori, bulan.
 function item(r){
-  const g=grup(r),est=r.status==='perkiraan',buka=g==='berlangsung',nanti=g==='akan-datang'&&!est;
+  const g=grup(r),est=r.status==='perkiraan',buka=g==='berlangsung',nanti=g==='akan-datang'&&!est,arsipkan=g==='selesai';
   const teks=r.jenis_link==='panduan'?T('Buka panduan'):r.jenis_link==='sosial'?T('Buka akun panitia'):!buka?T('Buka situs'):T('Daftar');
   const ket=buka?`<p class="left${jarak(r.tenggat)<=3?' soonest':''}">${sisa(r)}${r.cek?T(', cek tanggalnya'):''}</p>`:nanti?`<p class="left">${T('Dibuka {0}',tgl(r.mulai))}</p>`:'';
   const asal=r.resmi?T('Tenggat sudah dicek di situs resmi panitia.'):est?T('Belum ada jadwal resmi untuk edisi berikutnya.'):T('Tenggat diambil dari {0} dan belum dicocokkan dengan situs panitia.',r.nama_sumber);
   const isi=est||!r.tenggat?'':nanti?T('Gelombang ini dibuka {0} dan ditutup {1}. Tanyakan ke panitia apakah gelombang sebelumnya masih berjalan.',tgl(r.mulai),tgl(r.tenggat)):buka?T('Pendaftaran ditutup {0}.',tgl(r.tenggat)):T('Pendaftaran sudah ditutup {0}.',tgl(r.tenggat));
   const catatan=bahasa==='en'?r.catatan_en:r.catatan,tombol=buka||nanti,label=r.link?teks:T('Lihat info');
-  return `<article class="item" id="${esc(r.id)}"><details${s.id===r.id?' open':''}><summary><h4>${esc(r.judul)}</h4><p class="meta">${esc(kat(r))} <span class="det">${T('Detail')}</span></p>${ket}</summary>
+  return `<article class="item" id="${esc(r.id)}"><details${s.id===r.id?' open':''}><summary><h4>${esc(r.judul)}</h4><p class="meta">${esc(kat(r))} ${r.biaya&&!arsipkan?`<span class="biaya">${T(BIAYA[r.biaya])}</span> `:''}<span class="det">${T('Detail')}</span></p>${ket}</summary>
   <div class="more">${isi?`<p>${esc(isi)}</p>`:''}${catatan?`<p>${esc(catatan)}</p>`:''}${r.bukti?`<p>${est?T('Edisi terakhir: {0}',esc(r.bukti)):T('Tertulis di sumber: {0}',esc(r.bukti))}</p>`:''}<p>${esc(asal)}</p>
-  <div class="links">${!tombol&&r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${teks}</a>`:''}<a href="${esc(r.sumber)}" target="_blank" rel="noopener">${T('Baca di {0}',esc(r.nama_sumber))}</a><button type="button" data-salin="${esc(r.id)}">${T('Salin tautan')}</button></div></div></details>
+  <div class="links">${!tombol&&r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${teks}</a>`:''}<a href="${esc(r.sumber)}" target="_blank" rel="noopener">${T('Baca di {0}',esc(r.nama_sumber))}</a><a href="${esc(alamat(r.id))}">${T('Halaman lomba')}</a><button type="button" data-salin="${esc(r.id)}">${T('Salin tautan')}</button></div>${tombol?`<div class="links simpan"><span>${T('Simpan tenggat:')}</span>${kalender(r)}</div>`:''}</div></details>
   ${tombol?`<a class="go" href="${esc(r.link||r.sumber)}" target="_blank" rel="noopener" aria-label="${label}: ${esc(r.judul)}">${label}</a>`:''}</article>`;
 }
 const kelompok=(rows,f)=>{const m=new Map;for(const r of rows){const k=f(r);m.has(k)?m.get(k).push(r):m.set(k,[r])}return[...m]};

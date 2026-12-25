@@ -36,6 +36,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/crawl.json site/data/lomba.json
           git diff --cached --quiet || (git commit -m "Weekly contest update" && git push)
+      - name: Build a page and calendar file for each contest
+        run: /tmp/venv/bin/python scripts/pages.py --publish
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site

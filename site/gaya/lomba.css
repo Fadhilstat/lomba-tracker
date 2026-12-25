@@ -1,0 +1,31 @@
+/* halaman satu lomba: kartu isi di kiri, kartu tenggat gelap di kanan */
+.nav{grid-template-columns:1fr auto}
+.satu{padding-top:clamp(20px,3vw,48px);padding-bottom:48px;max-width:1280px;margin-inline:auto}
+.balik{background:var(--card);padding-left:14px;box-shadow:var(--shadow)}
+.dua{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--gap);align-items:start;margin-top:var(--gap)}
+.lembar,.tutup{border-radius:var(--rp);padding:clamp(24px,3.4vw,56px)}
+.lembar{background:var(--card);box-shadow:var(--shadow)}
+.lembar h1{font-size:clamp(28px,3.4vw,52px);line-height:1.08;letter-spacing:-.03em}
+.tombol{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.lembar dl{display:grid;gap:12px;margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.lembar dl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px}
+.lembar dt{color:var(--soft)}.lembar dd{margin:0;font-weight:550;overflow-wrap:anywhere}
+.ket{display:grid;gap:12px;margin-top:24px;max-width:65ch;color:var(--soft)}.ket q{color:var(--ink)}
+.tutup{position:sticky;top:calc(96px + var(--sat));background:var(--feat);color:var(--white)}
+.besar{font-size:clamp(32px,3.6vw,56px);font-weight:600;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+#tanggal{margin-top:8px;color:var(--dim)}
+.simpan{display:grid;gap:8px;margin-top:32px}.simpan p{color:var(--dim)}
+.simpan a{background:var(--seam);color:var(--white)}
+.mirip{margin-top:clamp(40px,5vw,72px)}.mirip h2{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.025em}
+.mirip ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--gap);margin-top:var(--gap);list-style:none}
+.mirip a{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;padding:var(--pad);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);text-decoration:none;transition:background-color .2s}
+.mirip b{font-weight:600;line-height:1.3}.mirip span{color:var(--soft)}
+.kakikecil{padding-bottom:calc(40px + var(--sab));color:var(--soft)}.kakikecil p{max-width:1280px;margin-inline:auto}
+.hilang{min-height:calc(100svh - 220px);display:grid;align-content:center;justify-items:start;gap:16px}
+.hilang h1{font-size:clamp(36px,6vw,80px);line-height:1;letter-spacing:-.035em}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:color-mix(in oklab,var(--ink) 84%,var(--card))}.balik:hover,.mirip a:hover,.lembar .go:hover{background:color-mix(in oklab,var(--ink) 13%,var(--card))}.simpan a:hover{background:color-mix(in oklab,var(--white) 30%,var(--night))}.alat .bulat:hover{background:color-mix(in oklab,var(--ink) 13%,var(--card))}}
+@media(max-width:860px){.dua{grid-template-columns:minmax(0,1fr)}.tutup{position:static}}
+@media(max-width:480px){.lembar dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:340px){.nav,.alat{gap:4px}.nav .mark{font-size:15px;gap:7px;padding-inline:6px 0}.alat .bulat{width:44px;height:44px}}
+@media(max-width:300px){.logo{display:none}.nav .mark{font-size:12.5px;padding-inline:8px 0}}
+@media(min-width:2400px){body{font-size:19px}.satu,.kakikecil p{max-width:1720px}.go,.btn{font-size:18px}.lembar dl div{grid-template-columns:180px minmax(0,1fr)}}

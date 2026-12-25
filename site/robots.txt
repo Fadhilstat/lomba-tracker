@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lomba.fadhilrusydi.com/sitemap.xml

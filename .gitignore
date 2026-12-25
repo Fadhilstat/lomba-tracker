@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 .env
+
+# built by scripts/pages.py
+site/lomba/
+site/sitemap.xml

@@ -9,7 +9,8 @@
     ],
     "link": "https://jamborestatistikaxvi.vercel.app/daftar?lomba=pas",
     "sumber": "https://jamborestatistikaxvi.vercel.app/",
-    "bukti": "Pendaftaran 10 November 2026 - 31 Januari 2027"
+    "bukti": "Pendaftaran 10 November 2026 - 31 Januari 2027",
+    "resmi": true
   },
   {
     "judul": "King Expert Young Science Ideation (KEYSI) 2027",
@@ -20,7 +21,8 @@
     ],
     "link": "https://forms.fillout.com/t/9w7zjLbFLAus",
     "sumber": "https://www.kesc-heei.com/keysi",
-    "bukti": "Daftar KEYSI sebelum 18 Januari 2027. Pengumpulan karya KEYSI: 19-20 Januari 2027."
+    "bukti": "Daftar KEYSI sebelum 18 Januari 2027. Pengumpulan karya KEYSI: 19-20 Januari 2027.",
+    "resmi": true
   },
   {
     "judul": "OU Festival 12, 12th OPSILON 2027 (Olimpiade Sains Mahasiswa)",
@@ -31,7 +33,8 @@
     ],
     "link": "https://ou-festival.com/competition/50",
     "sumber": "https://ou-festival.com/",
-    "bukti": "OPSILON: Pendaftaran 31 Desember 2026 (Mahasiswa diploma/S1: Matematika, Fisika, Kimia, dan Biologi)."
+    "bukti": "OPSILON: Pendaftaran 31 Desember 2026 (Mahasiswa diploma/S1: Matematika, Fisika, Kimia, dan Biologi).",
+    "resmi": true
   },
   {
     "judul": "OU Festival 12, KOMPAS 12 (Kompetisi Poster Kreatif)",
@@ -42,7 +45,8 @@
     ],
     "link": "https://ou-festival.com/competition/52",
     "sumber": "https://ou-festival.com/",
-    "bukti": "KOMPAS: Pendaftaran 31 Desember 2026 (SMP, SMA, dan mahasiswa/umum)."
+    "bukti": "KOMPAS: Pendaftaran 31 Desember 2026 (SMP, SMA, dan mahasiswa/umum).",
+    "resmi": true
   },
   {
     "judul": "Microsoft Imagine Cup 2027 (Student Startup)",
@@ -55,7 +59,8 @@
     "sumber": "https://imaginecup.microsoft.com/en-us",
     "bukti": "Apply through Award Force, our official competition platform. Applications close on February 28, 2027.",
     "catatan": "Kompetisi global untuk startup mahasiswa. Cek syarat kelayakan negara terbaru di portal pendaftaran Award Force.",
-    "catatan_en": "Global competition for student startups. Check current country eligibility terms on the Award Force application portal."
+    "catatan_en": "Global competition for student startups. Check current country eligibility terms on the Award Force application portal.",
+    "resmi": true
   },
   {
     "judul": "2027 IMA AsiaPac Student Case Competition",
@@ -69,7 +74,8 @@
     "sumber": "https://imasccapac.secure-platform.com/a",
     "bukti": "Deadline for Applications/Case Solution Submission: March 12, 2027",
     "catatan": "Terbuka untuk kampus di Asia Pasifik (tim 3-5 orang dengan dosen pembimbing). Memerlukan keanggotaan IMA Student Membership.",
-    "catatan_en": "Open to universities across Asia Pacific (teams of 3-5 with a faculty advisor). Requires an active IMA Student Membership."
+    "catatan_en": "Open to universities across Asia Pacific (teams of 3-5 with a faculty advisor). Requires an active IMA Student Membership.",
+    "resmi": true
   },
   {
     "judul": "InspireX Summit Fest Chapter Bandung, National Business Plan & Essay Competition 2027",
@@ -81,7 +87,9 @@
     ],
     "link": "https://forms.gle/s9sfVNqAF8L29RnZ8",
     "sumber": "https://forms.gle/s9sfVNqAF8L29RnZ8",
-    "bukti": "Batch 1: 21 Desember - 30 Desember 2026, Batch 2: 1 Januari - 15 Januari 2027"
+    "bukti": "Batch 1: 21 Desember - 30 Desember 2026, Batch 2: 1 Januari - 15 Januari 2027",
+    "resmi": true,
+    "biaya": "berbayar"
   },
   {
     "judul": "LUNATHON 2027 (Hackathon Nasional PSTI UBL)",
@@ -92,7 +100,9 @@
     ],
     "link": "https://lunathon.psti-ubl.id",
     "sumber": "https://lunathon.psti-ubl.id/",
-    "bukti": "Pendaftaran 15 Des 2026 - 31 Jan 2027"
+    "bukti": "Pendaftaran 15 Des 2026 - 31 Jan 2027",
+    "resmi": true,
+    "biaya": "berbayar"
   },
   {
     "judul": "DINACOM 12.0 (Dinus Application Competition)",
@@ -103,7 +113,8 @@
     ],
     "link": "https://dinacom.dnccudinus.org",
     "sumber": "https://dinacom.dnccudinus.org/",
-    "bukti": "Open Registration 7 Dec 2026 - 17 Jan 2027"
+    "bukti": "Open Registration 7 Dec 2026 - 17 Jan 2027",
+    "resmi": true
   },
   {
     "judul": "SIONESIA 2027 (Science Olympiad of Indonesia)",
@@ -114,7 +125,9 @@
     ],
     "link": "https://sionesia.berprestasi.id",
     "sumber": "https://sionesia.berprestasi.id/",
-    "bukti": "Hitung mundur Pendaftaran Berakhir di situs panitia habis pada akhir 6 Februari 2027"
+    "bukti": "Hitung mundur Pendaftaran Berakhir di situs panitia habis pada akhir 6 Februari 2027",
+    "resmi": true,
+    "biaya": "gratis"
   },
   {
     "judul": "Einstein Science Competition 2027",
@@ -125,7 +138,9 @@
     ],
     "link": "https://to.olimnus.id/pendaftaran-einstein-science-competition-2027",
     "sumber": "https://olimnus.id/kompetisi",
-    "bukti": "EINSTEIN SCIENCE COMPETITION 2027: 10 Desember 2026 - 05 Januari 2027"
+    "bukti": "EINSTEIN SCIENCE COMPETITION 2027: 10 Desember 2026 - 05 Januari 2027",
+    "resmi": true,
+    "biaya": "gratis"
   },
   {
     "judul": "ICPM 2027 Hackathon Challenge (Process Mining & Data Analytics)",
@@ -140,7 +155,9 @@
     "sumber": "https://icpmconference.org/2027/icpm-2027-hackathon-call-for-challengeproposals/",
     "bukti": "Teams register through EasyChair, from 15 December 2026 to 22 January 2027 (All deadlines are 23:59 AoE).",
     "catatan": "Terbuka untuk mahasiswa, sprint dilakukan jarak jauh. Finalis harus presentasi langsung di Rende, Italia, dan minimal satu anggota membayar tiket konferensi.",
-    "catatan_en": "Open to students, with a remote sprint. Finalists must present in person in Rende, Italy, and at least one member pays for a conference ticket."
+    "catatan_en": "Open to students, with a remote sprint. Finalists must present in person in Rende, Italy, and at least one member pays for a conference ticket.",
+    "resmi": true,
+    "biaya": "gratis"
   },
   {
     "judul": "YAI Singapore AI Hackathon 2026/2027 (University Division)",
@@ -153,7 +170,9 @@
     "sumber": "https://yai.sg/blog/ai-hackathon-students-indonesia/",
     "bukti": "Register now: S$68 per student, no cap on teams, until Sat 2 Jan 2027, 23:59 SGT (WIB: Sat 2 Jan 2027, 22:59).",
     "catatan": "Terbuka bagi mahasiswa Indonesia (divisi University, usia 18-24). Biaya S$68 per peserta; finalis di luar Singapura dapat presentasi daring.",
-    "catatan_en": "Open to students in Indonesia (University division, ages 18-24). Fee is S$68 per student; finalists outside Singapore can present online."
+    "catatan_en": "Open to students in Indonesia (University division, ages 18-24). Fee is S$68 per student; finalists outside Singapore can present online.",
+    "resmi": true,
+    "biaya": "berbayar"
   },
   {
     "judul": "Nebius AI Builder Hackathon",
@@ -167,7 +186,8 @@
     "sumber": "https://luma.com/nebius-1gx4",
     "bukti": "We will be accepting applications and submissions from December 18th 2026 to March 11, 2027 at 12pm PST.",
     "catatan": "Hackathon AI daring terbuka bagi mahasiswa, peneliti, dan pengembang secara global. Pendaftaran melalui Devpost.",
-    "catatan_en": "Online AI hackathon open to students, researchers, and developers globally. Registration is through Devpost."
+    "catatan_en": "Online AI hackathon open to students, researchers, and developers globally. Registration is through Devpost.",
+    "resmi": true
   },
   {
     "judul": "OFC 2027 Machine Learning Challenge",
@@ -180,6 +200,7 @@
     "sumber": "https://www.ofcconference.org/submit-a-paper/machine-learning-submission/",
     "bukti": "Important Dates: Competition launch: 24 November 2026; Submission deadline: 23 January 2027.",
     "catatan": "Tantangan machine learning internasional tanpa tahap pendaftaran terpisah; unggah hasil di Kaggle dan kirim laporan sesuai panduan OFC 2027.",
-    "catatan_en": "International machine learning challenge with no separate registration step; submit predictions on Kaggle and send the report per OFC 2027 guidelines."
+    "catatan_en": "International machine learning challenge with no separate registration step; submit predictions on Kaggle and send the report per OFC 2027 guidelines.",
+    "resmi": true
   }
 ]

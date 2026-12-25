@@ -137,14 +137,14 @@ def opening(evidence, deadline):
     return first.isoformat() if first else None
 
 
-def record(title, cats, month, deadline, status, evidence, urls, source, official, note=None, check=False, organizer=None, note_en=None):
+def record(title, cats, month, deadline, status, evidence, urls, source, official, note=None, check=False, organizer=None, note_en=None, fee=None):
     url, kind = best_link(urls)
     host = urlparse(source).netloc.replace("www.", "")
     return {
         "id": slug(f"{title} {month or 'cek'}"), "judul": title, "penyelenggara": organizer, "kategori": [LABEL[c] for c in cats],
         "bulan": month, "mulai": opening(evidence, deadline), "tenggat": deadline, "status": status, "bukti": plain(evidence)[:160] or None,
         "link": url, "jenis_link": kind, "sumber": source, "nama_sumber": NAMES.get(host, host),
-        "resmi": bool(official), "cek": check, "catatan": note, "catatan_en": note_en,
+        "resmi": bool(official), "cek": check, "biaya": fee, "catatan": note, "catatan_en": note_en,
     }
 
 
@@ -174,11 +174,13 @@ def by_hand(entries, listed):
         wrong = [c for c in e["kategori"] if c.lower() not in keys]
         if wrong:
             sys.exit(f"data/manual.json, {name}: unknown kategori {wrong}. Use {', '.join(LABEL.values())}")
+        if e.get("biaya") not in (None, "gratis", "berbayar"):
+            sys.exit(f"data/manual.json, {name}: biaya is gratis or berbayar, not {e['biaya']}")
         if e["link"] in known or (plain(e["judul"]).lower(), e["tenggat"]) in known:
             continue
         cats = [c for c in ORDER if c in {keys[x.lower()] for x in e["kategori"]}]
         r = record(plain(e["judul"]), cats, e["tenggat"][:7], e["tenggat"], "tercatat", e.get("bukti") or "", [e["link"]],
-                   e.get("sumber") or e["link"], False, e.get("catatan"), organizer=e.get("penyelenggara"), note_en=e.get("catatan_en"))
+                   e.get("sumber") or e["link"], e.get("resmi", False), e.get("catatan"), organizer=e.get("penyelenggara"), note_en=e.get("catatan_en"), fee=e.get("biaya"))
         out.append({**r, "manual": True})
     return out
 
@@ -203,7 +205,7 @@ def build(crawl, organizers, estimates, overrides, manual=()):
         urls = [f["link"]] if f.get("link") else [x["registration_url"], *(x["all_ext"] or [])]
         out.append(record(title, cats, deadline[:7] if deadline else None, deadline, "tercatat" if deadline else "cek",
                           f.get("evidence", x["deadline_evidence"]), urls, src, x["verified_on_official_site"],
-                          note, f.get("check", False) or bool(other) or not deadline, f.get("organizer") or x.get("organizer"), note_en))
+                          note, f.get("check", False) or bool(other) or not deadline, f.get("organizer") or x.get("organizer"), note_en, f.get("fee", x.get("fee"))))
     out += by_hand(manual, out)
     listed = list(out)
     words = Counter(t for r in listed for t in rules.distinctive_tokens(r["judul"]))
@@ -248,6 +250,8 @@ def check(rows):
             errors.append(f"{w}: unknown date must stay empty")
         if bool(r["catatan"]) != bool(r["catatan_en"]):
             errors.append(f"{w}: a note needs both Indonesian and English text")
+        if r["biaya"] not in (None, "gratis", "berbayar"):
+            errors.append(f"{w}: fee is gratis, berbayar or empty")
         if r["mulai"] and r["mulai"] > (r["tenggat"] or ""):
             errors.append(f"{w}: opens after it closes")
         if not r["kategori"] or not r["sumber"].startswith("http"):

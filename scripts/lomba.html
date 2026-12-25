@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>$title | Lomba Tracker</title>
+<meta name="description" content="$description">$robots
+<meta property="og:title" content="$title"><meta property="og:description" content="$description"><meta property="og:type" content="article">
+<meta property="og:image" content="$site/img/bagikan.jpg"><meta property="og:url" content="$url"><link rel="canonical" href="$url"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#e8e7e8"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#191617">
+<script>try{const t=localStorage.tema,d=document.documentElement;if(t)d.dataset.theme=t;if(localStorage.bahasa==='en')d.lang='en'}catch{}</script>
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+$icon
+<link rel="stylesheet" href="/gaya/dasar.css"><link rel="stylesheet" href="/gaya/lomba.css">
+</head>
+<body>
+<nav class="nav" aria-label="Menu utama"><a class="mark" href="/">$logo Lomba Tracker</a>$tools</nav>
+<main class="wrap satu">
+<a class="go balik" href="/#$group"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-t>Semua lomba</span></a>
+<div class="dua">
+<article class="lembar">
+<h1>$title</h1>
+<p class="tombol">$action</p>
+<dl>$facts</dl>
+<div class="ket">$notes</div>
+</article>
+<aside class="tutup" id="tutup" aria-label="Tenggat"><p class="besar" id="sisa">$status</p><p id="tanggal">$dates</p><div id="kalender" hidden></div></aside>
+</div>
+$similar
+</main>
+<footer class="wrap kakikecil"><p data-t>Data dibaca otomatis dan bisa keliru. Cek situs panitia sebelum mendaftar atau membayar.</p></footer>
+<script type="application/json" id="isi">$record</script>
+<script src="/js/en.js"></script><script src="/js/inti.js"></script><script src="/js/lomba.js"></script>
+</body>
+</html>

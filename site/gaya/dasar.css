@@ -70,3 +70,6 @@ button,a,select,label{touch-action:manipulation}button{user-select:none;-webkit-
 .sorot{position:absolute;inset:0;background:var(--well);border-radius:999px;opacity:0;clip-path:inset(0 50% round 999px);transition:opacity .2s}.sorot.siap{transition:clip-path .32s var(--ease),opacity .2s}
 .menu a{position:relative;display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;color:var(--soft);font-weight:550;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
 .alat{display:flex;gap:8px;justify-self:end}.alat .bulat{background:var(--well)}
+/* pergantian tema dan bahasa */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.lingkar::view-transition-old(root),.lingkar::view-transition-new(root){animation:none;mix-blend-mode:normal}

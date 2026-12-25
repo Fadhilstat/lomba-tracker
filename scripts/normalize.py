@@ -107,12 +107,31 @@ def tanggal(iso):
     return f"{int(iso[8:])} {months[int(iso[5:7]) - 1]} {iso[:4]}"
 
 
+MONTHS = {m: i % 12 + 1 for i, m in enumerate(
+    "jan feb mar apr mei jun jul agu sep okt nov des jan feb mar apr may jun jul aug sep oct nov dec".split())}
+RANGE = re.compile(r"(\d{1,2})(?:\s+([a-z]{3,9}))?(?:\s+(20\d\d))?\s*(?:-|hingga|sampai(?: dengan)?)\s*(\d{1,2})\s+([a-z]{3,9})\b", re.I)
+
+
+def opening(evidence, deadline):
+    """First day of the registration wave that ends on the deadline, when the source writes it as a range."""
+    if not deadline:
+        return None
+    year, month, day = map(int, deadline.split("-"))
+    for d, m, y, d2, m2 in RANGE.findall(plain(evidence)):
+        end, start = MONTHS.get(m2[:3].lower()), MONTHS.get((m or m2)[:3].lower())
+        if (end, int(d2)) != (month, day) or not start:
+            continue
+        iso = f"{int(y) if y else year - (start > month)}-{start:02}-{int(d):02}"
+        return iso if iso <= deadline else None
+    return None
+
+
 def record(title, cats, month, deadline, status, evidence, urls, source, official, note=None, check=False, organizer=None):
     url, kind = best_link(urls)
     host = urlparse(source).netloc.replace("www.", "")
     return {
         "id": slug(f"{title} {month or 'cek'}"), "judul": title, "penyelenggara": organizer, "kategori": [LABEL[c] for c in cats],
-        "bulan": month, "tenggat": deadline, "status": status, "bukti": plain(evidence)[:160] or None,
+        "bulan": month, "mulai": opening(evidence, deadline), "tenggat": deadline, "status": status, "bukti": plain(evidence)[:160] or None,
         "link": url, "jenis_link": kind, "sumber": source, "nama_sumber": NAMES.get(host, host),
         "resmi": bool(official), "cek": check, "catatan": note,
     }
@@ -186,6 +205,8 @@ def check(rows):
             errors.append(f"{w}: estimate must have a month and no exact day")
         if r["status"] == "cek" and (r["tenggat"] or r["bulan"]):
             errors.append(f"{w}: unknown date must stay empty")
+        if r["mulai"] and r["mulai"] > (r["tenggat"] or ""):
+            errors.append(f"{w}: opens after it closes")
         if not r["kategori"] or not r["sumber"].startswith("http"):
             errors.append(f"{w}: category or source missing")
         if re.search("[\u2013\u2014]", json.dumps(r, ensure_ascii=False)):

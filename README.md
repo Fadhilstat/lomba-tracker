@@ -1,6 +1,8 @@
 # Lomba Tracker
 
-Kalender tenggat lomba mahasiswa, disusun per bulan. Gratis, tanpa AI saat berjalan, dan diperbarui otomatis tiap Senin pagi.
+Daftar lomba mahasiswa yang berlangsung, akan datang dan selesai, disusun per bulan: https://fadhilstat.github.io/lomba-tracker/
+
+Gratis, tanpa AI saat berjalan, dan diperbarui otomatis tiap Senin pagi.
 
 ## Cara kerja
 1. `scripts/update.py` membaca KabarLomba, Ajang Lomba dan HaloKampus, lalu memperbarui `data/crawl.json`.
@@ -24,6 +26,9 @@ Tambahkan alamat halaman sumbernya di `data/overrides.json`:
 - `fix` untuk mengganti `title`, `deadline`, `categories`, `link` atau `note`.
 
 Jangan mengubah `site/data/lomba.json` langsung, karena isinya ditulis ulang tiap minggu.
+
+## Gambar
+Piala dan medali dirender khusus untuk situs ini. Sumbernya `design/scene.py`.
 
 ## Lisensi font
 Archivo, SIL Open Font License. Lihat `site/fonts/LICENSE.txt`.

@@ -123,6 +123,18 @@ class Cleaning(unittest.TestCase):
         self.assertEqual(n.categories(["data science"], "Lomba Esai dengan subtema Deep Learning"), ["essay"])
 
 
+class Opening(unittest.TestCase):
+    def test_opening_day_of_a_later_wave(self):
+        self.assertEqual(n.opening("Pendaftaran Gelombang 2: 6 Januari - 22 Januari 2027", "2027-01-22"), "2027-01-06")
+        self.assertEqual(n.opening("Pendaftaran Gelombang II: 5 - 24 Januari 2027", "2027-01-24"), "2027-01-05")
+        self.assertEqual(n.opening("Pendaftaran Peserta: 10 Desember 2026-5 Januari 2027", "2027-01-05"), "2026-12-10")
+        self.assertEqual(n.opening("Batch 2: 22 Desember - 2 Januari 2027", "2027-01-02"), "2026-12-22")
+
+    def test_no_range_means_no_opening_day(self):
+        self.assertIsNone(n.opening("Tenggat 20 Jan 2027", "2027-01-20"))
+        self.assertIsNone(n.opening("Pendaftaran: 1 - 5 Maret 2026", "2026-04-05"))
+
+
 class Estimates(unittest.TestCase):
     def build(self, extra=()):
         crawl = LOAD("crawl.json")

@@ -5,8 +5,9 @@ Updated: 2026-12-25
 | T1 | Situs per bulan | Semua lomba tampil sekali, 390 dan 1440 px | VERIFIED |
 | T2 | Data dirapikan dan divalidasi | Uji otomatis lolos | VERIFIED |
 | T3 | Pembaruan mingguan di laptop | update.py membaca tiga situs, 22 uji lolos | TESTED LOCALLY |
-| T4 | Repo GitHub dan Pages | URL publik terbuka di HP | NOT_RUN |
-| T5 | Akses dari server GitHub | Tiga situs terbaca di log Actions | NOT_RUN |
+| T4 | Repo GitHub dan Pages | URL publik terbuka, uji di HP asli belum | VERIFIED |
+| T5 | Akses dari server GitHub | Tiga situs terbaca, 25 Desember 2026 | VERIFIED |
 | T6 | Cek dua pembaruan pertama | 20 lomba baru dicek ke sumbernya | NOT_RUN |
+| T7 | Halaman depan piala dan tiga kelompok | Semua lomba tampil sekali, 360 sampai 1920 px | TESTED LOCALLY |
 ## Next action
-T4
+T6

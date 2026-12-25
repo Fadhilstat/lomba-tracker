@@ -1,6 +1,9 @@
 # DECISIONS: Lomba Tracker
 | Tanggal | Keputusan | Alasan | Menggantikan |
 |---|---|---|---|
+| 2026-12-25 | Tiga kelompok: Berlangsung, Akan datang, Selesai, tetap disusun per bulan | Permintaan pemilik | Kalender dinding satu bulan |
+| 2026-12-25 | Halaman depan piala dan medali, gambar dirender sendiri | Permintaan pemilik; bebas dari masalah lisensi foto | Pita bulan |
+| 2026-12-25 | Nomor WhatsApp panitia tidak pernah disimpan | Repo ini publik | - |
 | 2026-12-25 | HTML biasa, tanpa Astro | Satu halaman dan satu file data tidak butuh proses build | Astro |
 | 2026-12-25 | Aturan tetap, tanpa Gemini | Parser lolos uji sampel, tidak butuh API key, dan isi situs tidak dikirim ke pihak lain | Gemini free tier |
 | 2026-12-25 | Tanggal kirim karya tidak ditampilkan | Belum pernah diuji dan beberapa terbukti salah | - |

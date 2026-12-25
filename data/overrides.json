@@ -9,6 +9,9 @@
     "https://www.ajanglomba.com/2026/07/lomba-essay-nasional-neon-phoenix-ke-41.html": "Ke-41 is the department's anniversary, not an edition"
   },
   "fix": {
+    "https://www.kabarlomba.com/2026/11/lomba-esai-eropa-2026-hadiah-trip-ke-6.html": {
+      "link": "https://www.globalyouthaction.com"
+    },
     "https://www.ajanglomba.com/2026/12/lomba-esai-nasional-bkmi-untan-2026.html": {
       "check": true,
       "note": "Formulir pendaftarannya sudah ditutup saat dicek 25 Desember 2026, walaupun sumber menulis 28 Desember. Tanyakan ke panitia.",

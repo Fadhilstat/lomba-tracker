@@ -248,7 +248,7 @@ details[open] .more{animation:masuk .3s var(--ease) both}
 .medal{animation:ayun 3.4s ease-out both,naiklagi linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 90svh}
 .trio .gantung{animation:turun linear both;animation-timeline:view();animation-range:entry 10% entry 100%}
 .kalimat,.bln{animation:masuk linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
-.batang i{animation:tumbuh linear both;animation-timeline:view(block);animation-range:entry 20% cover 45%}
+.batang{view-timeline:--batang block}.batang i{animation:tumbuh linear both;animation-timeline:--batang;animation-range:entry 0% entry 85%}
 }}
 @keyframes kekiri{to{translate:-12vw 0}}@keyframes kekanan{to{translate:12vw 0}}
 @keyframes dekat{to{scale:1.14}}@keyframes naiklagi{to{translate:0 -32%}}

@@ -51,6 +51,7 @@ Dua kurva: `--ease` untuk yang masuk, `--pindah` untuk yang berpindah. Yang dise
 | Tema | Membuka seperti lingkaran dari tombolnya |
 - Tiap bagian masuk dengan caranya sendiri, sekali. Mengetik di kotak cari tidak memicu gerak.
 - Tombol jeda di pita menghentikan semua gerak otomatis. Gerak minimal: hanya warna dan pudar yang tersisa.
+- Mode ringan: browser tanpa akselerasi grafis, atau yang terbukti tersendat, mendapat gerak yang sama tanpa blur, putaran 3D dan pudar. Bandingkan lewat `?gerak=penuh` dan `?gerak=ringan`.
 - Supaya ringan: semua perhitungan berhenti saat benda diam, panel depan tidak memakai overflow bersudut bulat di atas benda bergerak, sabuk miring tidak dipotong setelah tergelar dan tanpa bayangan.
 ## Accessibility
 - Kontras AA, fokus keyboard terlihat, target sentuh minimal 44 px.

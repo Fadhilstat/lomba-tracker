@@ -102,8 +102,9 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", plain(text).lower()).strip("-")[:70].strip("-")
 
 
-def tanggal(iso):
-    months = "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember".split()
+def tanggal(iso, english=False):
+    months = ("January February March April May June July August September October November December" if english else
+              "Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember").split()
     return f"{int(iso[8:])} {months[int(iso[5:7]) - 1]} {iso[:4]}"
 
 
@@ -126,14 +127,14 @@ def opening(evidence, deadline):
     return None
 
 
-def record(title, cats, month, deadline, status, evidence, urls, source, official, note=None, check=False, organizer=None):
+def record(title, cats, month, deadline, status, evidence, urls, source, official, note=None, check=False, organizer=None, note_en=None):
     url, kind = best_link(urls)
     host = urlparse(source).netloc.replace("www.", "")
     return {
         "id": slug(f"{title} {month or 'cek'}"), "judul": title, "penyelenggara": organizer, "kategori": [LABEL[c] for c in cats],
         "bulan": month, "mulai": opening(evidence, deadline), "tenggat": deadline, "status": status, "bukti": plain(evidence)[:160] or None,
         "link": url, "jenis_link": kind, "sumber": source, "nama_sumber": NAMES.get(host, host),
-        "resmi": bool(official), "cek": check, "catatan": note,
+        "resmi": bool(official), "cek": check, "catatan": note, "catatan_en": note_en,
     }
 
 
@@ -160,12 +161,13 @@ def build(crawl, organizers, estimates, overrides):
         cats = f.get("categories") or categories(x["categories"], x["title"])
         other = None if "deadline" in f else x.get("other_deadline")
         note = f.get("note") or (f"Sumber memuat dua tenggat, yaitu {tanggal(deadline)} dan {tanggal(other)}. Cek situs panitia." if other else None)
+        note_en = f.get("note_en") or (f"The source gives two deadlines, {tanggal(deadline, True)} and {tanggal(other, True)}. Check the organizer's site." if other else None)
         if not cats:
             continue
         urls = [f["link"]] if f.get("link") else [x["registration_url"], *(x["all_ext"] or [])]
         out.append(record(title, cats, deadline[:7] if deadline else None, deadline, "tercatat" if deadline else "cek",
                           f.get("evidence", x["deadline_evidence"]), urls, src, x["verified_on_official_site"],
-                          note, f.get("check", False) or bool(other) or not deadline, f.get("organizer") or x.get("organizer")))
+                          note, f.get("check", False) or bool(other) or not deadline, f.get("organizer") or x.get("organizer"), note_en))
     listed = list(out)
     words = Counter(t for r in listed for t in rules.distinctive_tokens(r["judul"]))
     for o in organizers["organizers"]:
@@ -173,11 +175,13 @@ def build(crawl, organizers, estimates, overrides):
         if month and month > overrides["last_month"]:
             continue
         f = fix.get(o["id"], {})
-        note = "Masa lomba, bukan masa pendaftaran." if o.get("period_type") == "contest period" else None
+        contest_period = o.get("period_type") == "contest period"
+        note = "Masa lomba, bukan masa pendaftaran." if contest_period else None
+        note_en = "This is the contest period, not the registration period." if contest_period else None
         out.append(record(f.get("title") or plain(o["name"]), f.get("categories") or [c for c in ORDER if c in o["categories"]],
                           month, None, "perkiraan" if month else "cek", o.get("source_edition"), [f.get("link", o.get("official_url"))],
                           o.get("evidence_url") or o["official_url"], False, f.get("note") or note, not month,
-                          f.get("organizer") or plain(o.get("organizer"))))
+                          f.get("organizer") or plain(o.get("organizer")), f.get("note_en") or note_en))
     for e in estimates["archive_estimates"]:
         if e["source_url"] in overrides["drop_estimates"] or INSTITUTION_AGE.search(e["title"]):
             continue
@@ -205,6 +209,8 @@ def check(rows):
             errors.append(f"{w}: estimate must have a month and no exact day")
         if r["status"] == "cek" and (r["tenggat"] or r["bulan"]):
             errors.append(f"{w}: unknown date must stay empty")
+        if bool(r["catatan"]) != bool(r["catatan_en"]):
+            errors.append(f"{w}: a note needs both Indonesian and English text")
         if r["mulai"] and r["mulai"] > (r["tenggat"] or ""):
             errors.append(f"{w}: opens after it closes")
         if not r["kategori"] or not r["sumber"].startswith("http"):

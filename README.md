@@ -1,6 +1,6 @@
 # Lomba Tracker
 
-Daftar lomba mahasiswa yang berlangsung, akan datang dan selesai, disusun per bulan: https://fadhilstat.github.io/lomba-tracker/
+Daftar lomba mahasiswa yang berlangsung, akan datang dan selesai, disusun per bulan: https://lomba.fadhilrusydi.com/
 
 Gratis, tanpa AI saat berjalan, dan diperbarui otomatis tiap Senin pagi.
 
@@ -29,6 +29,15 @@ Jangan mengubah `site/data/lomba.json` langsung, karena isinya ditulis ulang tia
 
 ## Gambar
 Piala dan medali dirender khusus untuk situs ini. Sumbernya `design/scene.py`.
+
+## Mengubah tampilan
+- Warna: ganti `--brand` di `site/index.html`, warna lain dihitung dari sana.
+- Jarak: `--gap`, `--pad`, `--sec` dan `--tepi`, kelipatan 4.
+- Teks baru: tulis dalam bahasa Indonesia dengan `T('...')` atau `data-t`, lalu tambahkan padanannya di `site/en.js`. Uji gagal kalau ada yang terlewat.
+- Setelah mengubah tampilan: `python tests/tampilan.py` memeriksa 30 bentuk layar dalam dua bahasa.
+
+## Domain
+`lomba.fadhilrusydi.com`, CNAME ke `fadhilstat.github.io` di Cloudflare (DNS only), dipasang di Settings > Pages.
 
 ## Lisensi font
 Archivo, SIL Open Font License. Lihat `site/fonts/LICENSE.txt`.

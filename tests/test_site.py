@@ -150,6 +150,25 @@ class Estimates(unittest.TestCase):
         self.assertFalse(has(self.build([contest("Lomba Poster Nasional ADAF #12 2027", "2027-05-20", "https://a/9", [], evidence="Pendaftaran sampai 20 Mei 2027")])))
 
 
+class English(unittest.TestCase):
+    page = (ROOT / "site/index.html").read_text("utf-8")
+    en = json.loads(re.search(r"const EN=(\{.*\});", (ROOT / "site/en.js").read_text("utf-8"), re.S).group(1))
+
+    def test_every_text_has_an_english_version(self):
+        body = self.page[self.page.index("<body>"):self.page.index("<noscript>")]
+        used = set(re.findall(r"T\('((?:[^'\\\\])+)'", self.page)) | set(re.findall(r" data-t>([^<]+)<", body))
+        used |= {t for t in re.findall(r' (?:aria-label|placeholder|alt)="([^"$]+)"', body)}
+        used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita"}
+        self.assertEqual(sorted(used - set(self.en)), [])
+        self.assertEqual(sorted(set(self.en) - used), [], "unused English text")
+
+    def test_placeholders_match(self):
+        slots = lambda t: set(re.findall(r"\{\d\}", t))
+        for original, english in self.en.items():
+            for form in english.split("|"):
+                self.assertEqual(slots(original), slots(form), original)
+
+
 class Published(unittest.TestCase):
     def test_no_phone_numbers_in_public_files(self):
         phone = re.compile(r"wa\.me|wa\.link|whatsapp|(?<![\d/])(?:\+?62|0)[ -]?8\d{2}[ -]?\d{3,4}[ -]?\d{3,5}(?!\d)", re.I)

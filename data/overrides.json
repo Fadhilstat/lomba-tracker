@@ -13,7 +13,8 @@
       "deadline": "2026-12-19",
       "check": true,
       "evidence": "Tabel jadwal: 8 sampai 19 Desember 2026. Bagian lain menulis 20 Desember 2026.",
-      "note": "Sumber memuat dua tenggat, yaitu 19 dan 20 Desember. Yang lebih awal dipakai."
+      "note": "Sumber memuat dua tenggat, yaitu 19 dan 20 Desember. Yang lebih awal dipakai.",
+      "note_en": "The source gives two deadlines, 19 and 20 December. The earlier one is used."
     },
     "https://www.kabarlomba.com/2026/12/wise-competition-2027-lomba-esai.html": {
       "title": "WISE Competition 2027, Lomba Esai Nasional",
@@ -25,6 +26,7 @@
       "title": "MTIC 2027, KTI Teknologi Medis",
       "deadline": "2027-01-03",
       "note": "Tanggal 17 Januari 2027 di sumber berlaku untuk siswa SMA.",
+      "note_en": "The source's 17 January 2027 date is for high school students.",
       "categories": [
         "science paper"
       ]
@@ -98,7 +100,8 @@
     },
     "garuda-hacks": {
       "link": "",
-      "note": "Situs resminya sedang tidak aktif saat dicek 24 Desember 2026."
+      "note": "Situs resminya sedang tidak aktif saat dicek 24 Desember 2026.",
+      "note_en": "The official site was down when checked on 24 December 2026."
     }
   }
 }

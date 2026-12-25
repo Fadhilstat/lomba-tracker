@@ -5,4 +5,6 @@ Read first: README.md, TASKS.md, DECISIONS.md.
 - Do not scrape drivendata.org, informasilomba.com, luarkampus.id or Instagram.
 - Do not store raw pages, posters, article text or phone numbers.
 - Ask the owner before adding a source, a token, a domain or a paid service.
+- After changing the page, run `python tests/tampilan.py`. New text needs an English version in site/en.js.
+- Use the tokens in DESIGN.md. Do not write loose colours or spacing.
 - Never use em dashes or en dashes in anything visitors read.

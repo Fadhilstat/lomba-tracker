@@ -1,6 +1,8 @@
 # DECISIONS: Lomba Tracker
 | Tanggal | Keputusan | Alasan | Menggantikan |
 |---|---|---|---|
+| 2026-12-25 | Domain lomba.fadhilrusydi.com | Permintaan pemilik; alamat utama sudah dipakai portofolio | fadhilstat.github.io/lomba-tracker |
+| 2026-12-25 | Rasio layar, jarak, rumus warna, tema dan bahasa mengikuti sistem Auto DM | Permintaan pemilik | Tampilan v2 |
 | 2026-12-25 | Tiga kelompok: Berlangsung, Akan datang, Selesai, tetap disusun per bulan | Permintaan pemilik | Kalender dinding satu bulan |
 | 2026-12-25 | Halaman depan piala dan medali, gambar dirender sendiri | Permintaan pemilik; bebas dari masalah lisensi foto | Pita bulan |
 | 2026-12-25 | Nomor WhatsApp panitia tidak pernah disimpan | Repo ini publik | - |

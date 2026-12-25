@@ -1,0 +1,843 @@
+{
+  "archive_estimates": [
+    {
+      "id": "est-2027-12-festival-al-qur-an-nasional-umbjm-ke-5-2",
+      "title": "Festival Al-Qur'an Nasional UMBJM ke-5 2026 (MKTIQ)",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-12",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "ke-5 (2026) (last registration month 2026-12)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ke_n: ke-5)",
+      "deadline_evidence": "based on last edition (2026-12; Pendaftaran 20 November-17 Desember 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.halokampus.net/lomba/festival-al-quran-nasional-umbjm-2026",
+      "registration_url": "https://umbjm.ac.id/pengumuman/festival-al-quran-nasional-umbjm-tahun-2026-resmi-dibuka/"
+    },
+    {
+      "id": "est-2027-12-lomba-poster-dies-natalis-ke-20-stikes-p",
+      "title": "Lomba Poster Dies Natalis ke-20 STIKES Pemkab Jombang 2026: Nasional, Hadiah Uang Pembinaan",
+      "categories": [
+        "poster"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-12",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-12)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ke_n: ke-20)",
+      "deadline_evidence": "based on last edition (2026-12; Pendaftaran dan Pengumpulan Karya: 15-25 Desember 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/12/lomba-poster-dies-natalis-ke-20-stikes.html",
+      "registration_url": "https://intip.in/REGPOS"
+    },
+    {
+      "id": "est-2027-12-lomba-karya-tulis-ilmiah-harlah-ke-8-its",
+      "title": "Lomba Karya Tulis Ilmiah Harlah ke-8 ITSNU Pekalongan 2026 Gratis: Hadiah Uang Pembinaan",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-12",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-12)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ke_n: ke-8)",
+      "deadline_evidence": "based on last edition (2026-12; Perhatikan bahwa booklet mencantumkan dua informasi batas pendaftaran yang berbeda, yaitu 19 Desember pada tabel timeline dan maksimal 20 Desember 2026 pukul 23.59 WIB pada bagian )",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/12/lomba-karya-tulis-ilmiah-harlah-ke-8.html",
+      "registration_url": "https://bit.ly/LKTIHARLAH2026"
+    },
+    {
+      "id": "est-2027-12-lomba-esai-nasional-kreasi-fest-3-0-2026",
+      "title": "Lomba Esai Nasional KREASI FEST 3.0 2026 untuk Umum, Hadiah Uang Pembinaan",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-12",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-12)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 3.0)",
+      "deadline_evidence": "based on last edition (2026-12; Pendaftaran Gelombang 2: 14 November-2 Desember 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/11/lomba-esai-nasional-kreasi-fest-30-2026.html",
+      "registration_url": "https://linktr.ee/kreasifest"
+    },
+    {
+      "id": "est-2027-11-lomba-karya-tulis-ilmiah-hukum-gratis-la",
+      "title": "Lomba Karya Tulis Ilmiah Hukum Gratis LAWVOLUTION 2.0 2026",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-11",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-11)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 2.0)",
+      "deadline_evidence": "based on last edition (2026-11; Pendaftaran dan pengumpulan karya: 19 Oktober-30 November 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/10/lomba-karya-tulis-ilmiah-hukum-gratis.html",
+      "registration_url": "https://bit.ly/Lawvolution2026"
+    },
+    {
+      "id": "est-2027-11-lomba-karya-tulis-ilmiah-nasional-pekan",
+      "title": "Lomba Karya Tulis Ilmiah Nasional Pekan Hukum XIV 2026 untuk Mahasiswa",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-11",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-11)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (roman: XIV)",
+      "deadline_evidence": "based on last edition (2026-11; Pendaftaran dan pengumpulan berkas dibuka hingga 14 November)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/10/lomba-karya-tulis-ilmiah-nasional-pekan.html",
+      "registration_url": "https://bit.ly/PendaftaranLKTINPekanHukum14"
+    },
+    {
+      "id": "est-2027-10-phinisi-xii-2026-lkti-business-plan-deba",
+      "title": "PHINISI XII 2026: LKTI, Business Plan, Debat, Poster, Fotografi & Video Kreatif",
+      "categories": [
+        "poster",
+        "science paper",
+        "business plan"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-10",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-10)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (roman: XII)",
+      "deadline_evidence": "based on last edition (2026-10; Debat, Poster, Fotografi, dan Video Kreatif masih membuka pendaftaran hingga 30 Oktober 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/09/phinisi-xii-2026-lkti-business-plan.html",
+      "registration_url": "https://linktr.ee/phinisiXII_2026"
+    },
+    {
+      "id": "est-2027-10-lomba-karya-tulis-ilmiah-iqtaf-fest-xiv",
+      "title": "Lomba Karya Tulis Ilmiah IQTAF FEST XIV 2026 Online untuk Pelajar SMA/SMK dan Mahasiswa",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-10",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-10)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (roman: XIV)",
+      "deadline_evidence": "based on last edition (2026-10; Pendaftaran sekaligus pengumpulan karya berlangsung hingga 15 Oktober 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/09/lomba-karya-tulis-ilmiah-iqtaf-fest-xiv.html",
+      "registration_url": "https://forms.gle/uiGmiVRuYNKPcFDy9"
+    },
+    {
+      "id": "est-2027-09-lomba-esai-poster-nasional-phc-6-0-2026",
+      "title": "Lomba Esai & Poster Nasional PHC 6.0 2026 Gratis untuk Mahasiswa, Hadiah Uang Tunai",
+      "categories": [
+        "infographic",
+        "poster"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-09",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-09)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 6.0)",
+      "deadline_evidence": "based on last edition (2026-09; Pendaftaran dan pengumpulan karya berlangsung pada 1-28 September 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/09/lomba-esai-poster-nasional-phc-60-2026.html",
+      "registration_url": "https://docs.google.com/document/d/1Gi3IpWW7_0hTR42U5w0-6vogZQ71KOQAShxZVMF6rIg/edit?usp=drivesdk"
+    },
+    {
+      "id": "est-2027-08-lktin-viii-2026-universitas-riau-lomba-k",
+      "title": "LKTIN VIII 2026 Universitas Riau: Lomba Karya Tulis Ilmiah Nasional untuk Mahasiswa",
+      "categories": [
+        "infographic",
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-08",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-08)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (roman: VIII)",
+      "deadline_evidence": "based on last edition (2026-08; 5-30 Agustus 2026: Pendaftaran dan Pengunggahan Abstrak)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/08/lktin-viii-2026-universitas-riau-lomba.html",
+      "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSfSXSE0mxtHZy5eyPOVC_XJrRejmVQZId8fQh4EmYUEkxr58A/viewform?usp=send_form"
+    },
+    {
+      "id": "est-2027-08-lomba-poster-nasional-fesco-season-7-202",
+      "title": "Lomba Poster Nasional FESCO Season 7 2026 untuk Pelajar dan Mahasiswa, Hadiah & E-Sertifikat",
+      "categories": [
+        "poster"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-08",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-08)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (jilid_season: Season 7)",
+      "deadline_evidence": "based on last edition (2026-08; Pendaftaran Gelombang 2: 10 Juli - 10 Agustus 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/07/lomba-poster-nasional-fesco-season-7.html",
+      "registration_url": "https://bit.ly/PENDAFTARANPOSTERFESCOS7"
+    },
+    {
+      "id": "est-2027-06-lomba-karya-tulis-ilmiah-nasional-idea-9",
+      "title": "Lomba Karya Tulis Ilmiah Nasional IDEA #9 2026, Abstrak Gratis dan Hadiah Jutaan Rupiah",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-06",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-06)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (hash_n: #9)",
+      "deadline_evidence": "based on last edition (2026-06; - 6 April - 15 Juni: Pendaftaran Abstrak)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/05/lomba-karya-tulis-ilmiah-nasional-idea.html",
+      "registration_url": "https://linktr.ee/LKTINIDEA9"
+    },
+    {
+      "id": "est-2027-06-gratis-innovation-paper-competition-rgs",
+      "title": "[Gratis] Innovation Paper Competition RGS 2026 Vol. 2 oleh OJK, Total Hadiah Puluhan Juta",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-06",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-06)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (vol_n: Vol. 2)",
+      "deadline_evidence": "based on last edition (2026-06; - Pendaftaran dan Pengumpulan Paper: 4 Mei - 1 Juni 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/05/gratis-innovation-paper-competition-rgs.html",
+      "registration_url": "http://rgs2026.com/ipc"
+    },
+    {
+      "id": "est-2027-03-lkti-nasional-uny-scientific-fair-unysef",
+      "title": "LKTI Nasional UNY Scientific Fair (UNYSEF) #15 2026",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-03",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-03)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (hash_n: #15)",
+      "deadline_evidence": "based on last edition (2026-03; Pendaftaran & Pengumpulan Abstrak : 20 Maret - 29 Maret 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/03/lkti-nasional-uny-scientific-fair.html",
+      "registration_url": "https://linktr.ee/unysef_unyfest.15"
+    },
+    {
+      "id": "est-2027-03-pioneers-5-0-business-idea-competition-b",
+      "title": "Pioneers 5.0 - Business Idea Competition by HIPMI PT UGM",
+      "categories": [
+        "business plan"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-03",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-03)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 5.0)",
+      "deadline_evidence": "based on last edition (2026-03; Opening Registrasi: 27 Februari 2026 - 10 Maret 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/03/pioneers-50-business-idea-competition.html",
+      "registration_url": "https://pioneers.webuild.arachnova.id"
+    },
+    {
+      "id": "est-2027-03-lomba-infografis-nasional-demand-7-0-202",
+      "title": "Lomba Infografis Nasional Demand 7.0 2026",
+      "categories": [
+        "infographic"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-03",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-03)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 7.0)",
+      "deadline_evidence": "based on last edition (2026-03; Pendaftaran Gel 3: 21-31 Maret 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.kabarlomba.com/2026/02/lomba-infografis-nasional-demand-70-2026.html",
+      "registration_url": "https://bit.ly/DaftarINFODEMAND7"
+    },
+    {
+      "id": "est-2027-12-business-plan-3rd-youth-preneur-summit-2",
+      "title": "Business Plan 3rd Youth Preneur Summit 2027",
+      "categories": [
+        "business plan"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-12",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2027 (last registration month 2026-12)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ordinal: 3rd)",
+      "deadline_evidence": "based on last edition (2026-12; Registrasi Batch 2: 19-31 Desember 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/12/business-plan-3rd-youth-preneur-summit.html",
+      "registration_url": "https://linktr.ee/YOUTHPRENEURSUMMIT"
+    },
+    {
+      "id": "est-2027-10-lomba-nasional-gravity-festival-4-0-2026",
+      "title": "Lomba Nasional Gravity Festival 4.0 2026",
+      "categories": [
+        "business plan"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-10",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-10)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 4.0)",
+      "deadline_evidence": "based on last edition (2026-10; Pendaftaran Gelombang 2: 8-25 Oktober 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/10/lomba-nasional-gravity-festival-2026.html",
+      "registration_url": "https://bit.ly/PendaftaranBPCGravityFestival"
+    },
+    {
+      "id": "est-2027-12-lomba-sains-kti-dan-infografis-cew-12th",
+      "title": "Lomba Sains, KTI, dan Infografis CEW 12th 2026",
+      "categories": [
+        "infographic",
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-12",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-12)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ordinal: 12th)",
+      "deadline_evidence": "based on last edition (2026-12; Pendaftaran Lomba: 1 Juni-10 Desember 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/10/lomba-sains-kti-dan-infografis-cew-12th.html",
+      "registration_url": "https://drive.google.com/drive/folders/1VfgPs6Qw3j0_SQCRW8Qd_KUJZXkjeZdz?usp=sharing"
+    },
+    {
+      "id": "est-2027-10-lomba-infografis-dan-policy-brief-edfair",
+      "title": "Lomba Infografis dan Policy Brief EDFAIR 8.0",
+      "categories": [
+        "infographic"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-10",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-10)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 8.0)",
+      "deadline_evidence": "based on last edition (2026-10; Extended Registration & Submission of Entries: 8 - 15 Oktober 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/10/lomba-infografis-dan-policy-brief-edfair-8.html",
+      "registration_url": "https://linktr.ee/IMEPAPROUDLYPRESENT"
+    },
+    {
+      "id": "est-2027-09-architectural-poster-competition-reforma",
+      "title": "Architectural Poster Competition Reformarch Vol.5",
+      "categories": [
+        "poster"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-09",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-09)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (vol_n: Vol.5)",
+      "deadline_evidence": "based on last edition (2026-09; Gelombang 3: 28 Agustus-19 September 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/09/architectural-poster-competition-reformarch-vol5.html",
+      "registration_url": "https://forms.gle/UXNJemUnoPrFhZSV6"
+    },
+    {
+      "id": "est-2027-09-kompetisi-olahraga-dan-seni-forsema-3-0",
+      "title": "Kompetisi Olahraga dan Seni FORSEMA 3.0",
+      "categories": [
+        "poster"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-09",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-09)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 3.0)",
+      "deadline_evidence": "based on last edition (2026-09; Pendaftaran Batch 2: 6-20 September 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/08/festival-olahraga-dan-seni-forsema-3.html",
+      "registration_url": "https://bit.ly/FormulirPendaftaranFORSEMA"
+    },
+    {
+      "id": "est-2027-09-the-11th-management-euphoria-competition",
+      "title": "The 11th Management Euphoria Competition 2026",
+      "categories": [
+        "business case"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-09",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-09)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ordinal: 11th)",
+      "deadline_evidence": "based on last edition (2026-09; Last Minute Registration: 24 Agustus - 4 September 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/08/the-11th-management-euphoria-competition-2026.html",
+      "registration_url": "https://ipb.link/registration-meipb"
+    },
+    {
+      "id": "est-2027-08-lomba-esai-nasional-literasi-2-0",
+      "title": "Lomba Esai Nasional LITERASI 2.0",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-08",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-08)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (version_dot: 2.0)",
+      "deadline_evidence": "based on last edition (2026-08; Batch 2: 1-10 Agustus 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/08/lomba-esai-nasional-literasi-2.html",
+      "registration_url": "https://forms.gle/JGQccYyngAvEdJ8y7"
+    },
+    {
+      "id": "est-2027-07-lomba-essay-nasional-neon-phoenix-ke-41",
+      "title": "Lomba Essay Nasional NEON PHOENIX Ke-41 2026",
+      "categories": [
+        "science paper"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-07",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-07)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (ke_n: Ke-41)",
+      "deadline_evidence": "based on last edition (2026-07; Pendaftaran: 6-20 Juli 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/07/lomba-essay-nasional-neon-phoenix-ke-41.html",
+      "registration_url": "https://linktr.ee/lombanasionalneon41"
+    },
+    {
+      "id": "est-2027-05-lomba-poster-nasional-adaf-11-2026",
+      "title": "Lomba Poster Nasional ADAF #11 2026",
+      "categories": [
+        "poster"
+      ],
+      "registration_deadline": null,
+      "submission_deadline": null,
+      "calendar_month": "2027-05",
+      "date_status": "estimated",
+      "verified_on_official_site": false,
+      "source_edition": "2026 (last registration month 2026-05)",
+      "next_edition_announced": false,
+      "repeat_evidence": "edition_number (hash_n: #11)",
+      "deadline_evidence": "based on last edition (2026-05; Pendaftaran: 27 April - 25 Mei 2026)",
+      "display_note": "based on last edition",
+      "source_url": "https://www.ajanglomba.com/2026/05/lomba-poster-nasional-adaf-11-2026.html",
+      "registration_url": "https://bit.ly/PendaftaranNationalPosterADAF11"
+    }
+  ],
+  "summary_before_c": {
+    "2026-12": {
+      "listed": 40,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 40
+    },
+    "2027-01": {
+      "listed": 19,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 19
+    },
+    "2026-10": {
+      "listed": 57,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 57
+    },
+    "2026-09": {
+      "listed": 46,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 46
+    },
+    "2026-08": {
+      "listed": 43,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 43
+    },
+    "2026-04": {
+      "listed": 19,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 19
+    },
+    "2026-11": {
+      "listed": 46,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 46
+    },
+    "2026-07": {
+      "listed": 28,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 28
+    },
+    "2026-06": {
+      "listed": 14,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 14
+    },
+    "2026-05": {
+      "listed": 15,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 15
+    },
+    "2026-03": {
+      "listed": 17,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 17
+    },
+    "2026-02": {
+      "listed": 12,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 12
+    },
+    "2026-01": {
+      "listed": 6,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 6
+    },
+    "2025-12": {
+      "listed": 4,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 4
+    },
+    "2025-11": {
+      "listed": 5,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 5
+    },
+    "2025-10": {
+      "listed": 3,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 3
+    },
+    "Check date": {
+      "listed": 0,
+      "estimated": 0,
+      "unknown": 5,
+      "total": 5
+    },
+    "2027-11": {
+      "listed": 0,
+      "estimated": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "2027-08": {
+      "listed": 0,
+      "estimated": 3,
+      "unknown": 0,
+      "total": 3
+    },
+    "2027-05": {
+      "listed": 0,
+      "estimated": 1,
+      "unknown": 0,
+      "total": 1
+    },
+    "2027-09": {
+      "listed": 0,
+      "estimated": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "2027-03": {
+      "listed": 0,
+      "estimated": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "2027-04": {
+      "listed": 0,
+      "estimated": 1,
+      "unknown": 0,
+      "total": 1
+    },
+    "2027-10": {
+      "listed": 0,
+      "estimated": 3,
+      "unknown": 0,
+      "total": 3
+    },
+    "2027-12": {
+      "listed": 0,
+      "estimated": 3,
+      "unknown": 0,
+      "total": 3
+    },
+    "2027-06": {
+      "listed": 0,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 0
+    },
+    "2027-07": {
+      "listed": 0,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 0
+    },
+    "2027-02": {
+      "listed": 0,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 0
+    }
+  },
+  "summary_after_c": {
+    "2026-12": {
+      "listed": 40,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 40
+    },
+    "2027-01": {
+      "listed": 19,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 19
+    },
+    "2026-10": {
+      "listed": 57,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 57
+    },
+    "2026-09": {
+      "listed": 46,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 46
+    },
+    "2026-08": {
+      "listed": 43,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 43
+    },
+    "2026-04": {
+      "listed": 19,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 19
+    },
+    "2026-11": {
+      "listed": 46,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 46
+    },
+    "2026-07": {
+      "listed": 28,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 28
+    },
+    "2026-06": {
+      "listed": 14,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 14
+    },
+    "2026-05": {
+      "listed": 15,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 15
+    },
+    "2026-03": {
+      "listed": 17,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 17
+    },
+    "2026-02": {
+      "listed": 12,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 12
+    },
+    "2026-01": {
+      "listed": 6,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 6
+    },
+    "2025-12": {
+      "listed": 4,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 4
+    },
+    "2025-11": {
+      "listed": 5,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 5
+    },
+    "2025-10": {
+      "listed": 3,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 3
+    },
+    "Check date": {
+      "listed": 0,
+      "estimated": 0,
+      "unknown": 5,
+      "total": 5
+    },
+    "2027-11": {
+      "listed": 0,
+      "estimated": 4,
+      "unknown": 0,
+      "total": 4
+    },
+    "2027-08": {
+      "listed": 0,
+      "estimated": 6,
+      "unknown": 0,
+      "total": 6
+    },
+    "2027-05": {
+      "listed": 0,
+      "estimated": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "2027-09": {
+      "listed": 0,
+      "estimated": 6,
+      "unknown": 0,
+      "total": 6
+    },
+    "2027-03": {
+      "listed": 0,
+      "estimated": 5,
+      "unknown": 0,
+      "total": 5
+    },
+    "2027-04": {
+      "listed": 0,
+      "estimated": 1,
+      "unknown": 0,
+      "total": 1
+    },
+    "2027-10": {
+      "listed": 0,
+      "estimated": 7,
+      "unknown": 0,
+      "total": 7
+    },
+    "2027-12": {
+      "listed": 0,
+      "estimated": 9,
+      "unknown": 0,
+      "total": 9
+    },
+    "2027-06": {
+      "listed": 0,
+      "estimated": 2,
+      "unknown": 0,
+      "total": 2
+    },
+    "2027-07": {
+      "listed": 0,
+      "estimated": 1,
+      "unknown": 0,
+      "total": 1
+    },
+    "2027-02": {
+      "listed": 0,
+      "estimated": 0,
+      "unknown": 0,
+      "total": 0
+    }
+  }
+}

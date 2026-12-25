@@ -1,0 +1,460 @@
+{
+  "schema_version": "0.2",
+  "last_audited": "2026-12-24",
+  "organizers": [
+    {
+      "id": "data-slayer",
+      "name": "Data Slayer",
+      "organizer": "HIMA Sains Data Telkom University Purwokerto",
+      "official_url": "https://data-slayer.com",
+      "categories": [
+        "data science",
+        "data analysis"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        10,
+        11
+      ],
+      "estimated_next_month": "2027-11",
+      "source_edition": "Data Slayer 4.0 (2026): Batch 1 on 19 Oct to 8 Nov 2026, Batch 2 on 9 to 15 Nov 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": "https://www.ajanglomba.com/2026/10/lomba-data-nasional-data-slayer-2026.html",
+      "access_note": "Official site data-slayer.com is a client-rendered SPA; dates from opened Ajang Lomba archive."
+    },
+    {
+      "id": "datascape-himads-telu",
+      "name": "DATASCAPE",
+      "organizer": "HIMA Data Science Telkom University Bandung",
+      "official_url": "https://himadsbdg.orgs.telkomuniversity.ac.id",
+      "categories": [
+        "data science",
+        "infographic"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": null,
+      "estimated_next_month": null,
+      "source_edition": null,
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": null,
+      "access_note": "Event Timeline has no dates in static HTML, subpages returned 404, and footer prohibits copying without permission."
+    },
+    {
+      "id": "prs-its-dac",
+      "name": "Pekan Raya Statistika (PRS ITS) - Data Analysis Competition (DAC)",
+      "organizer": "HIMASTA ITS",
+      "official_url": "https://prsits.com/",
+      "categories": [
+        "data analysis",
+        "statistics"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        6,
+        7,
+        8
+      ],
+      "estimated_next_month": "2027-08",
+      "source_edition": "PRS 2026 DAC: Open Registration 22 Jun 2026, Close Registration 17 Aug 2026 (university branch only; STATION is high school)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://prsits.com/",
+      "access_note": "Directly verified on prsits.com (HTTP 200)."
+    },
+    {
+      "id": "data-competition-uin-salatiga",
+      "name": "Data Competition (Neo Data Fest)",
+      "organizer": "Prodi Sains Data FST UIN Salatiga",
+      "official_url": "https://saintek.uinsalatiga.ac.id/sd",
+      "categories": [
+        "data science",
+        "data analysis"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": null,
+      "estimated_next_month": null,
+      "source_edition": null,
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": null,
+      "access_note": "Site and article URLs returned HTTP 403 (Cloudflare block); past registration dates not directly verified."
+    },
+    {
+      "id": "wids-datathon-kaggle",
+      "name": "WiDS Worldwide Global Datathon on Kaggle",
+      "organizer": "Women in Data Science (WiDS) Worldwide",
+      "official_url": "https://www.widsworldwide.org/learn/datathon/",
+      "categories": [
+        "data science"
+      ],
+      "period_type": "contest period",
+      "usual_registration_months": null,
+      "usual_contest_period_months": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "estimated_next_month": "2027-05",
+      "source_edition": "WiDS Worldwide Global Datathon 2026 (contest period: January to May 2026; launched on Kaggle 28 Jan 2026, five-month contest period)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://www.widscambridge.org/datathon",
+      "access_note": "2026 contest period verified on widscambridge.org/datathon, widsworldwide.org 2026 winners blog (26 Jun 2026), and womeninbigdata.org/hackathon-program/. Labeled as contest period, not registration."
+    },
+    {
+      "id": "arsen-unair",
+      "name": "Airlangga Statistics Event (ARSEN)",
+      "organizer": "HIMASTA Universitas Airlangga",
+      "official_url": "https://arsenunair.com",
+      "categories": [
+        "statistics",
+        "infographic",
+        "science paper"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        8,
+        9
+      ],
+      "estimated_next_month": "2027-09",
+      "source_edition": "ARSEN 2026: Batch 1 on 15 Aug to 5 Sep 2026, Batch 2 (ASEC/ASIC) on 7 to 20 Sep 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": "https://infolomba.id/info-arsen-2026-2049",
+      "access_note": "Official site arsenunair.com is a JS SPA; dates from opened infolomba.id archive."
+    },
+    {
+      "id": "garuda-hacks",
+      "name": "Garuda Hacks",
+      "organizer": "Garuda Hacks",
+      "official_url": "https://garudahacks.com",
+      "categories": [
+        "hackathon"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": null,
+      "estimated_next_month": null,
+      "source_edition": null,
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": null,
+      "access_note": "Official site returned HTTP 402 (Deployment Paused); no opened page verified registration months."
+    },
+    {
+      "id": "find-it-ugm",
+      "name": "FindIT! UGM",
+      "organizer": "KMTETI FT UGM",
+      "official_url": "https://www.find-it.id/",
+      "categories": [
+        "data science",
+        "hackathon",
+        "business case"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        2,
+        3
+      ],
+      "estimated_next_month": "2027-03",
+      "source_edition": "FindIT! 2026: Registration 9 Feb to 10 Mar 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://www.find-it.id/",
+      "access_note": "Directly verified on find-it.id (HTTP 200)."
+    },
+    {
+      "id": "gemastik-kemdiktisaintek",
+      "name": "GEMASTIK",
+      "organizer": "Kemdiktisaintek (Belmawa / Kompetisi Cerdas)",
+      "official_url": "https://gemastik.kemdiktisaintek.go.id",
+      "categories": [
+        "data science",
+        "hackathon",
+        "business plan",
+        "science paper"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        7,
+        8
+      ],
+      "estimated_next_month": "2027-08",
+      "source_edition": "GEMASTIK XIX (2026): University and team registration 27 Jul to 14 Aug 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://kompetisicerdas.kemdiktisaintek.go.id/wp-content/uploads/2026/07/Panduan-GEMASTIK-2026.pdf",
+      "access_note": "gemastik subdomain timed out; verified directly on official Kemdiktisaintek guidebook PDF."
+    },
+    {
+      "id": "digdaya-bi-ojk",
+      "name": "DIGDAYA (BI dan OJK)",
+      "organizer": "Bank Indonesia dan OJK (PIDI)",
+      "official_url": "https://www.pidi.id/",
+      "categories": [
+        "hackathon",
+        "business plan"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        2,
+        3
+      ],
+      "estimated_next_month": "2027-03",
+      "source_edition": "DIGDAYA x PIDI 2026: Registration 23 Feb to 27 Mar 2026 (Stage 1 proposal until 5 Apr 2026)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://www.pidi.id/",
+      "access_note": "Directly verified on pidi.id (HTTP 200)."
+    },
+    {
+      "id": "hacknusa",
+      "name": "HackNusa",
+      "organizer": "Telkom University dan Kaspersky",
+      "official_url": null,
+      "categories": [
+        "hackathon"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        7,
+        8
+      ],
+      "estimated_next_month": "2027-08",
+      "source_edition": "HackNusa 2026: Registration opened July 2026 until 21 Aug 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": "https://youngster.id/headline/technology/hacknusa-2026-tantang-inovator-muda-atasi-krisis-keamanan-siber-di-indonesia/",
+      "access_note": "Verified from opened news articles (youngster.id and itworks.id); no permanent event domain verified."
+    },
+    {
+      "id": "onmipa-pt",
+      "name": "ONMIPA-PT",
+      "organizer": "Kemdiktisaintek (Belmawa / Kompetisi Cerdas)",
+      "official_url": "https://kompetisicerdas.kemdiktisaintek.go.id/",
+      "categories": [
+        "statistics"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        3,
+        4
+      ],
+      "estimated_next_month": "2027-04",
+      "source_edition": "ONMIPA-PT 2026: Registration 10 Mar to 17 Apr 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://kompetisicerdas.kemdiktisaintek.go.id/wp-content/uploads/2026/03/Panduan-ONMIPA-2026-FINAL.pdf",
+      "access_note": "Directly verified on official Kemdiktisaintek guidebook PDF."
+    },
+    {
+      "id": "pwt-polines",
+      "name": "Pekan Wacana Teknologi (PWT Polines)",
+      "organizer": "UKM Penelitian Politeknik Negeri Semarang",
+      "official_url": "https://pwt.ukmpp.org",
+      "categories": [
+        "science paper"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        10,
+        11
+      ],
+      "estimated_next_month": "2027-11",
+      "source_edition": "LKTIN PWT XIV (2027 cycle): Registration and abstract 27 Oct to 18 Nov 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": false,
+      "evidence_url": "https://www.kabarlomba.com/2026/10/lktin-pwt-xiv-2027-untuk-mahasiswa.html",
+      "access_note": "pwt.ukmpp.org failed DNS; verified from opened KabarLomba listing."
+    },
+    {
+      "id": "action-unesa-data-mining",
+      "name": "ACTION UNESA - Data Mining",
+      "organizer": "HIMA Sains Data Universitas Negeri Surabaya",
+      "official_url": "https://action-unesa.com/id",
+      "categories": [
+        "data science"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        9,
+        10
+      ],
+      "estimated_next_month": "2027-10",
+      "source_edition": "ACTION 2026 Data Mining: Batch 1 22-28 Sep, Batch 2 28 Sep-8 Oct, Extend 8-11 Oct 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://action-unesa.com/id",
+      "access_note": "Directly verified on action-unesa.com/id (fixed HTML parse only; robots.txt sets ai-train=no)."
+    },
+    {
+      "id": "action-unesa-infografis",
+      "name": "ACTION UNESA - Infografis Mahasiswa",
+      "organizer": "HIMA Sains Data Universitas Negeri Surabaya",
+      "official_url": "https://action-unesa.com/id",
+      "categories": [
+        "infographic"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        9,
+        10
+      ],
+      "estimated_next_month": "2027-10",
+      "source_edition": "ACTION 2026 Infografis: Batch 1 22-28 Sep, Batch 2 28 Sep-8 Oct, Extend 8-30 Oct 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://action-unesa.com/id",
+      "access_note": "Separate branch entry because Extend deadline (30 Oct) differs from Data Mining (11 Oct). Fixed HTML parse only (ai-train=no)."
+    },
+    {
+      "id": "joints-ugm-data-science",
+      "name": "JOINTS x INSPIRE UGM - Data Science",
+      "organizer": "Departemen Ilmu Komputer dan Elektronika UGM",
+      "official_url": "https://jointsxinspire.com/data",
+      "categories": [
+        "data science"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        8,
+        9
+      ],
+      "estimated_next_month": "2027-09",
+      "source_edition": "JOINTS x INSPIRE 2026 Data Science: 18 Aug to 19 Sep 2026 (Schema.org JSON-LD)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://jointsxinspire.com/data",
+      "access_note": "Directly verified from JSON-LD on jointsxinspire.com/data (fixed HTML parse only; ai-train=no)."
+    },
+    {
+      "id": "joints-ugm-hackathon",
+      "name": "JOINTS x INSPIRE UGM - Hackathon",
+      "organizer": "Departemen Ilmu Komputer dan Elektronika UGM",
+      "official_url": "https://jointsxinspire.com/hackathon",
+      "categories": [
+        "hackathon"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        8,
+        9,
+        10
+      ],
+      "estimated_next_month": "2027-10",
+      "source_edition": "JOINTS x INSPIRE 2026 Hackathon: 18 Aug to 9 Oct 2026 (Schema.org JSON-LD)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://jointsxinspire.com/hackathon",
+      "access_note": "Separate branch entry because end date (9 Oct) differs from Data Science (19 Sep). Fixed HTML parse only (ai-train=no)."
+    },
+    {
+      "id": "anava-ugm-datavers",
+      "name": "ANAVA HIMASTA UGM - DataVers",
+      "organizer": "HIMASTA UGM",
+      "official_url": "https://anavafest.com/lomba/datavers",
+      "categories": [
+        "data science"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        12
+      ],
+      "estimated_next_month": "2027-12",
+      "source_edition": "ANAVA #21 (2026/2027) DataVers: Batch 2 closes 31 Dec 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://anavafest.com/lomba/datavers",
+      "access_note": "Separate branch entry because DataVers closes 31 Dec 2026 while KIS and STATIC close 2 Jan 2027."
+    },
+    {
+      "id": "anava-ugm-kis",
+      "name": "ANAVA HIMASTA UGM - KIS",
+      "organizer": "HIMASTA UGM",
+      "official_url": "https://anavafest.com/lomba/kis",
+      "categories": [
+        "infographic",
+        "statistics"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        12,
+        1
+      ],
+      "estimated_next_month": "2028-01",
+      "source_edition": "ANAVA #21 (2026/2027) KIS: Batch 2 on 22 Dec 2026 to 2 Jan 2027 (2027 edition already listed in 2027-01)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://anavafest.com/lomba/kis",
+      "access_note": "2027 edition is currently open and listed in 2027-01; next estimated cycle is 2028-01 (no duplicate in 2027-01)."
+    },
+    {
+      "id": "anava-ugm-static",
+      "name": "ANAVA HIMASTA UGM - STATIC",
+      "organizer": "HIMASTA UGM",
+      "official_url": "https://anavafest.com/lomba/static",
+      "categories": [
+        "statistics",
+        "science paper"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        12,
+        1
+      ],
+      "estimated_next_month": "2028-01",
+      "source_edition": "ANAVA #21 (2026/2027) STATIC: Batch 2 on 22 Dec 2026 to 2 Jan 2027 (2027 edition already listed in 2027-01)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://anavafest.com/lomba/static",
+      "access_note": "2027 edition is currently open and listed in 2027-01; next estimated cycle is 2028-01 (no duplicate in 2027-01)."
+    },
+    {
+      "id": "ibpc-adai",
+      "name": "International Business Plan Competition (IBPC) ADAI",
+      "organizer": "Asosiasi Dosen Akuntansi Indonesia (ADAI)",
+      "official_url": "https://ibpc.adai.or.id/",
+      "categories": [
+        "business plan"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        10,
+        11,
+        12
+      ],
+      "estimated_next_month": "2027-12",
+      "source_edition": "IBPC 2027: Registration 9 Oct to 31 Dec 2026",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://ibpc.adai.or.id/",
+      "access_note": "Directly verified on ibpc.adai.or.id (HTTP 200)."
+    },
+    {
+      "id": "ipfest-itb",
+      "name": "IPFEST ITB (Business Case, Paper and Poster, Hackathon)",
+      "organizer": "IATMI / SPE / HMTM PATRA ITB",
+      "official_url": "https://ipfest2027.com/",
+      "categories": [
+        "business case",
+        "science paper",
+        "poster",
+        "hackathon"
+      ],
+      "period_type": "registration",
+      "usual_registration_months": [
+        11,
+        12
+      ],
+      "estimated_next_month": "2027-12",
+      "source_edition": "IPFEST 2027: Late Bird Open Registration 5 to 11 Dec 2026 (same registration deadline across all three branches)",
+      "next_edition_announced": false,
+      "verified_on_official_site": true,
+      "evidence_url": "https://ipfest2027.com/competitions/business-case.html",
+      "access_note": "All 3 relevant university branches share identical registration deadline (11 Dec 2026); domain changes yearly."
+    }
+  ]
+}

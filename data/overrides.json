@@ -1,0 +1,104 @@
+{
+  "last_month": "2027-12",
+  "drop": {
+    "https://www.ajanglomba.com/2026/07/lomba-esai-eropa-global-youth-action-2026.html": "Same contest as Lomba Esai Eropa 2026 on KabarLomba; registration closes 25 January 2027",
+    "https://www.ajanglomba.com/2026/09/lomba-poster-dan-videografi-ovisar-2026.html": "Poster branch is for high school only",
+    "https://www.kabarlomba.com/2026/11/lomba-karya-tulis-ilmiah-nasional-2027.html": "Same contest as LKTIN PWT XIV"
+  },
+  "drop_estimates": {
+    "https://www.ajanglomba.com/2026/07/lomba-essay-nasional-neon-phoenix-ke-41.html": "Ke-41 is the department's anniversary, not an edition"
+  },
+  "fix": {
+    "https://www.kabarlomba.com/2026/12/lomba-karya-tulis-ilmiah-harlah-ke-8.html": {
+      "deadline": "2026-12-19",
+      "check": true,
+      "evidence": "Tabel jadwal: 8 sampai 19 Desember 2026. Bagian lain menulis 20 Desember 2026.",
+      "note": "Sumber memuat dua tenggat, yaitu 19 dan 20 Desember. Yang lebih awal dipakai."
+    },
+    "https://www.kabarlomba.com/2026/12/wise-competition-2027-lomba-esai.html": {
+      "title": "WISE Competition 2027, Lomba Esai Nasional",
+      "categories": [
+        "essay"
+      ]
+    },
+    "https://www.kabarlomba.com/2026/12/mtic-2027-lomba-esai-siswa-dan-kti.html": {
+      "title": "MTIC 2027, KTI Teknologi Medis",
+      "deadline": "2027-01-03",
+      "note": "Tanggal 17 Januari 2027 di sumber berlaku untuk siswa SMA.",
+      "categories": [
+        "science paper"
+      ]
+    },
+    "https://anavafest.com/lomba/static": {
+      "title": "ANAVA #21, STATIC (Esai Statistika)",
+      "categories": [
+        "statistics",
+        "essay"
+      ]
+    },
+    "https://anavafest.com/lomba/kis": {
+      "title": "ANAVA #21, KIS (Infografis Statistika)"
+    },
+    "https://anavafest.com/lomba/datavers": {
+      "title": "ANAVA #21, DataVers (Data Science)"
+    },
+    "https://www.halokampus.net/lomba/garudafood-ideaverse-2027": {
+      "title": "Garudafood IDEAVerse 2027, Inovasi Logistik",
+      "categories": [
+        "data analysis",
+        "business case"
+      ]
+    },
+    "pwt-polines": {
+      "title": "Polines Weekend Technology (PWT), LKTIN",
+      "organizer": "UKM Pengembangan Pengetahuan Polines",
+      "link": "https://pwt.ukmpp.my.id/"
+    },
+    "onmipa-pt": {
+      "categories": [
+        "science olympiad"
+      ]
+    },
+    "gemastik-kemdiktisaintek": {
+      "categories": [
+        "data science",
+        "hackathon",
+        "business plan",
+        "science paper"
+      ]
+    },
+    "https://kompetisicerdas.kemdiktisaintek.go.id/wp-content/uploads/2026/07/Panduan-GEMASTIK-2026.pdf": {
+      "title": "GEMASTIK XIX 2026",
+      "categories": [
+        "data science",
+        "hackathon",
+        "business plan",
+        "science paper"
+      ],
+      "organizer": "Kemdiktisaintek"
+    },
+    "https://kompetisicerdas.kemdiktisaintek.go.id/wp-content/uploads/2026/03/Panduan-ONMIPA-2026-FINAL.pdf": {
+      "title": "ONMIPA-PT 2026",
+      "categories": [
+        "science olympiad"
+      ],
+      "organizer": "Kemdiktisaintek"
+    },
+    "https://www.ajanglomba.com/2026/10/lomba-sains-kti-dan-infografis-cew-12th.html": {
+      "link": "https://bit.ly/PendaftaranKaryaCew_12Th"
+    },
+    "https://www.ajanglomba.com/2026/12/lomba-kreativitas-lustrum-fib-unand-2027.html": {
+      "link": "https://bit.ly/ciptaartikel-FIBUnand"
+    },
+    "https://www.kabarlomba.com/2026/11/lomba-business-plan-mahasiswa-uii.html": {
+      "title": "UII Digital Business Innovation Challenge 2026"
+    },
+    "https://www.halokampus.net/lomba/ibm-skillsbuild-university-education-national-hackathon-2026-2027": {
+      "title": "IBM SkillsBuild National Hackathon 2026/2027"
+    },
+    "garuda-hacks": {
+      "link": "",
+      "note": "Situs resminya sedang tidak aktif saat dicek 24 Desember 2026."
+    }
+  }
+}

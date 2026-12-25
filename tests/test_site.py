@@ -1,0 +1,152 @@
+"""Run with: python -m unittest discover tests"""
+import copy
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import normalize as n  # noqa: E402
+import rules  # noqa: E402
+import update as u  # noqa: E402
+
+LOAD = lambda f: json.loads((ROOT / "data" / f).read_text("utf-8"))
+
+
+def deadline(lines, published="2026-10-20T00:00:00+07:00", source="ajanglomba.com"):
+    return rules.extract_deadlines_v7(lines, published, source)[0]
+
+
+def contest(title, month_day, url, links, source="ajanglomba.com", cats=("poster",), evidence=""):
+    return u.new_record(source, title, url, links, "2026-12-01", list(cats), month_day, evidence)
+
+
+class Deadlines(unittest.TestCase):
+    """Mistakes found while auditing the data."""
+
+    def test_last_wave_wins(self):
+        self.assertEqual(deadline(["Timeline", "Pendaftaran Gelombang 1: 9 - 23 Desember 2026", "Pendaftaran Gelombang 2: 24 Desember 2026 - 7 Januari 2027"]), "2027-01-07")
+
+    def test_work_submission_is_not_registration(self):
+        self.assertEqual(deadline(["Timeline", "Pendaftaran Batch 2: 28 Desember 2026 - 31 Januari 2027", "Pengumpulan Karya Batch 2: 15 Januari - 14 Februari 2027"]), "2027-01-31")
+
+    def test_reregistration_is_ignored(self):
+        self.assertEqual(deadline(["Timeline", "Pendaftaran: 1 - 15 Oktober 2026", "Pendaftaran Ulang Finalis: 20 Oktober 2026"]), "2026-10-15")
+
+    def test_wrong_year_is_not_guessed(self):
+        self.assertIsNone(deadline(["Timeline", "Pendaftaran: 17 Juni - 30 Agustus 2024"], "2026-07-01T00:00:00+07:00"))
+
+    def test_no_date(self):
+        self.assertIsNone(deadline(["Lomba poster untuk mahasiswa", "Jadwal ada di poster"]))
+
+
+    def test_earlier_date_wins_when_the_source_disagrees_with_itself(self):
+        post = {"source": "kabarlomba.com", "published": "2026-12-20T00:00:00+07:00", "lines": ["Deadline: 13 Januari 2027"]}
+        self.assertEqual(u.second_opinion(post, "2027-02-25", "Batch 3 (18 - 25 Feb 2027)"), ("2027-01-13", "2027-02-25"))
+        self.assertEqual(u.second_opinion(post, "2027-01-20", "Diperpanjang sampai 20 Januari"), ("2027-01-20", "2027-01-13"))
+        self.assertEqual(u.second_opinion(post, "2027-01-13", ""), ("2027-01-13", None))
+
+
+class Levels(unittest.TestCase):
+    def test_high_school_only_is_rejected(self):
+        self.assertIsNotNone(u.reject_reason("Lomba Poster Tingkat SMA 2026", ["SMA"], "Khusus siswa SMA sederajat.")[2])
+
+    def test_university_is_kept(self):
+        self.assertIsNone(u.reject_reason("Lomba Poster Nasional 2026", ["Lomba Mahasiswa"], "Terbuka untuk mahasiswa aktif D3, D4, S1.")[2])
+
+    def test_student_essay_is_kept(self):
+        self.assertIn("essay", u.reject_reason("Lomba Esai Nasional 2026", [], "Terbuka untuk mahasiswa aktif.")[0])
+
+
+class Merging(unittest.TestCase):
+    def test_same_form_on_two_sites_is_one_contest(self):
+        state = [contest("Lomba Infografis INVISCO 2026", "2027-01-07", "https://a/1", ["https://forms.gle/x1"])]
+        new = contest("Infografis INVISCO BEM FISIP", "2027-01-07", "https://b/1", ["https://forms.gle/x1"], "kabarlomba.com")
+        self.assertEqual((u.merge(state, [new]), len(state)), (0, 1))
+
+    def test_next_year_is_a_new_contest(self):
+        state = [contest("Lomba Poster ADAF 2026", "2026-05-25", "https://a/1", ["https://linktr.ee/adaf"])]
+        self.assertEqual(u.merge(state, [contest("Lomba Poster ADAF 2027", "2027-05-25", "https://a/2", ["https://linktr.ee/adaf"])]), 1)
+
+    def test_extension_moves_the_deadline(self):
+        state = [contest("Lomba Poster X", "2026-12-20", "https://a/1", [])]
+        u.merge(state, [contest("Lomba Poster X", "2027-01-05", "https://a/1", [])])
+        self.assertEqual((state[0]["registration_deadline"], state[0]["calendar_month"]), ("2027-01-05", "2027-01"))
+
+    def test_extension_from_another_site_is_not_undone(self):
+        state = [contest("Lomba PHC", "2026-10-10", "https://a/1", [])]
+        state[0]["sources"].append("kabarlomba.com")
+        u.merge(state, [contest("Lomba PHC", "2026-10-04", "https://a/1", [])])
+        self.assertEqual(state[0]["registration_deadline"], "2026-10-10")
+
+    def test_official_date_is_not_overwritten(self):
+        state = [contest("ANAVA DataVers", "2026-12-31", "https://a/1", [])]
+        state[0]["verified_on_official_site"] = True
+        u.merge(state, [contest("ANAVA DataVers", "2026-12-20", "https://a/1", [])])
+        self.assertEqual(state[0]["registration_deadline"], "2026-12-31")
+
+
+class HaloKampus(unittest.TestCase):
+    PAGE = """<title>x</title><main><p>Tim 2 sampai 4 siswa SMA/SMK atau mahasiswa D3/D4/S1</p><h1>Tech League 2026/27</h1>
+      <span>Diselenggarakan oleh</span><b>GDGoC IPB</b><a href="https://league.gdgocipb.com/">Daftar</a>
+      <dt>Tenggat</dt><dd><span>4 Jan 2027</span><span>, </span><span>23.59</span></dd>
+      <p>Tiga kategori: Software Development dan Business Plan.</p><h2>Peluang serupa</h2><p>Hackathon lain 9 Des 2026</p></main>"""
+
+    def test_page(self):
+        r = u.halokampus_page("https://www.halokampus.net/lomba/tech-league", self.PAGE)
+        self.assertEqual((r["registration_deadline"], r["organizer"], r["registration_url"], r["categories"]),
+                         ("2027-01-04", "GDGoC IPB", "https://league.gdgocipb.com/", ["business plan"]))
+
+
+    def test_high_school_page_is_rejected(self):
+        page = self.PAGE.replace("siswa SMA/SMK atau mahasiswa D3/D4/S1", "siswa SMA").replace("Tiga kategori", "Bukan untuk mahasiswa. Tiga kategori")
+        self.assertIsNone(u.halokampus_page("https://www.halokampus.net/lomba/x", page))
+
+
+class Cleaning(unittest.TestCase):
+    def test_titles(self):
+        for raw, want in {
+            "[Gratis] Lomba Poster Nasional 2026": "Lomba Poster Nasional 2026",
+            "LKTIN VIII 2026 Universitas Riau, Hadiah Uang Pembinaan": "LKTIN VIII 2026 Universitas Riau",
+            "Lomba Infografis SCOFEST 2026 Gratis untuk Mahasiswa D3/D4/S1, Hadiah Uang Tunai": "Lomba Infografis SCOFEST 2026",
+        }.items():
+            self.assertEqual(n.short_title(raw), want)
+
+    def test_signup_form_beats_twibbon_and_guidebook(self):
+        links = ["https://bit.ly/TwibbonX", "https://drive.google.com/file/d/1", "https://forms.gle/abc"]
+        self.assertEqual(n.best_link(links), ("https://forms.gle/abc", "daftar"))
+        self.assertEqual(n.best_link(["https://www.twibbonize.com/x"]), (None, None))
+
+    def test_data_category_needs_proof_in_title(self):
+        self.assertEqual(n.categories(["data science"], "Lomba Esai dengan subtema Deep Learning"), ["essay"])
+
+
+class Estimates(unittest.TestCase):
+    def build(self, extra=()):
+        crawl = LOAD("crawl.json")
+        crawl["deduped_crawled"] = copy.deepcopy(crawl["deduped_crawled"]) + list(extra)
+        return n.build(crawl, LOAD("organizers.json"), LOAD("estimates.json"), LOAD("overrides.json"))
+
+    def test_anniversary_is_not_an_edition(self):
+        self.assertFalse([r for r in self.build() if r["status"] == "perkiraan" and n.INSTITUTION_AGE.search(r["judul"])])
+
+    def test_announced_edition_replaces_its_estimate(self):
+        has = lambda rows: [r["judul"] for r in rows if r["status"] == "perkiraan" and "ADAF" in r["judul"]]
+        self.assertTrue(has(self.build()))
+        self.assertFalse(has(self.build([contest("Lomba Poster Nasional ADAF #12 2027", "2027-05-20", "https://a/9", [], evidence="Pendaftaran sampai 20 Mei 2027")])))
+
+
+class Published(unittest.TestCase):
+    def test_no_phone_numbers_in_public_files(self):
+        phone = re.compile(r"wa\.me|wa\.link|whatsapp|(?<![\d/])(?:\+?62|0)[ -]?8\d{2}[ -]?\d{3,4}[ -]?\d{3,5}(?!\d)", re.I)
+        for path in [*(ROOT / "data").glob("*.json"), ROOT / "site/data/lomba.json"]:
+            self.assertEqual(phone.findall(path.read_text("utf-8")), [], path.name)
+
+    def test_site_file_is_valid(self):
+        self.assertEqual(n.check(json.loads((ROOT / "site/data/lomba.json").read_text("utf-8"))["lomba"]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

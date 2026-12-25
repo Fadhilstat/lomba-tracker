@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lomba Tracker</title>
+<meta name="claude:search" content="Kalender tenggat pendaftaran lomba mahasiswa Indonesia, disusun per bulan seperti kalender dinding. Pengunjung memilih bulan atau tanggal, menyaring kategori seperti data science, statistika, infografis, poster, karya tulis, business plan dan hackathon, lalu membuka link pendaftaran. Juga dikenal sebagai kalender lomba, info lomba, atau contest deadline calendar.">
+<meta name="description" content="Tenggat lomba mahasiswa, disusun per bulan, lengkap dengan link pendaftaran.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c4161c'/%3E%3Crect y='11' width='32' height='21' fill='%23fff'/%3E%3Crect x='8' y='16' width='16' height='10' fill='%23c4161c'/%3E%3C/svg%3E">
+<style>
+/* Hallmark · custom · kalender dinding Indonesia: pita merah cetak, angka besar, Minggu merah */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#171516);--ink:light-dark(#171516,#f4f1f0);--soft:light-dark(#5f5a5b,#b5aeaf);
+--line:light-dark(#dcd8d8,#3a3536);--red:light-dark(#c4161c,#a3141a);--onred:#ffffff;--day:light-dark(#c4161c,#ff8a86);
+--act:light-dark(#173f8a,#a9c4ff);--onact:light-dark(#ffffff,#111a30);--wash:light-dark(#f3f1f1,#231f20);
+--face:Archivo,"Arial Narrow",Arial,sans-serif;--tight:75%}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--face)}
+h1,h2,h3,p{margin:0}h1,h2,h3{overflow-wrap:break-word;line-height:1.08}
+a{color:var(--act);text-underline-offset:3px}
+h1,h2{text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:active,.go:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:20px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--red);color:var(--onred)}
+.band :focus-visible{outline-color:var(--onred)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;padding-block:18px 0}
+.top a{color:inherit;text-decoration:none;padding-block:10px}
+.top nav a:hover{text-decoration:underline}
+.mark{font-weight:800;font-size:20px;margin-inline-end:auto}
+.top nav{display:flex;gap:22px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 24px;padding-block:26px 24px}
+.head h1{overflow-wrap:normal;text-wrap:nowrap;font-size:clamp(40px,12.6vw,136px);font-weight:800;font-stretch:var(--tight);line-height:.86;letter-spacing:-.015em}
+.head p{font-size:18px;max-width:62ch;grid-column:1}
+.turn{display:flex;gap:8px;grid-row:1/3;grid-column:2}
+.turn button{width:56px;height:56px;border:2px solid var(--onred);background:none;color:inherit;display:grid;place-items:center}
+.turn button:hover:not(:disabled){background:var(--onred);color:var(--red)}
+.turn button:disabled{border-color:color-mix(in srgb,var(--onred) 45%,var(--red));color:color-mix(in srgb,var(--onred) 45%,var(--red));cursor:not-allowed}
+.turn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5}
+@media(max-width:620px){.top{padding-top:12px}.top nav{gap:18px}.mark{margin-inline-end:auto;font-size:18px}.top nav a{font-size:15px}.head{padding-block:14px 18px}.head h1{grid-column:1/-1}.head p{font-size:16px}.turn{grid-row:2}.turn button{width:46px;height:46px}}
+</style>
+<header class="band">
+  <div class="wrap top">
+    <a class="mark" href="#kalender">Lomba Tracker</a>
+    <nav aria-label="Bagian halaman"><a href="#cek-tanggal">Cek tanggal</a><a href="#tentang">Tentang data</a></nav>
+  </div>
+  <div class="wrap head" id="kalender">
+    <h1 id="bulan" aria-live="polite">Lomba mahasiswa</h1>
+    <p id="ringkas">Tenggat lomba mahasiswa, disusun per bulan.</p>
+    <div class="turn">
+      <button id="prev" aria-label="Bulan sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <button id="next" aria-label="Bulan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:14px 32px;align-items:start;padding-block:22px}
+.tools label{display:block}
+#q{width:100%;height:46px;border:2px solid var(--ink);background:var(--paper);padding:0 14px;border-radius:0;font-size:16px}
+#q::placeholder{color:var(--soft);opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border:1px solid var(--line);background:none;padding:0 14px;border-radius:0}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr)}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px 8px}.chips button{flex:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<section class="tools" aria-label="Saring lomba">
+  <label><span class="sr">Cari lomba</span><input id="q" type="search" placeholder="Cari di semua bulan" autocomplete="off"></label>
+  <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+</section>
+
+<style>
+.board{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:48px;align-items:start;padding-bottom:72px}
+.side{position:sticky;top:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink)}
+.cal>span,.cal button{border:0;border-bottom:1px solid var(--line);background:none;padding:6px 2px 8px;text-align:center;border-radius:0}
+.cal .wd{font-size:14px;color:var(--soft);padding-block:8px}
+.cal b{display:block;font-size:32px;font-weight:400;font-stretch:var(--tight);line-height:1.1;font-variant-numeric:tabular-nums}
+.cal small{display:block;font-size:13px;line-height:1.2;min-height:16px;color:var(--soft)}
+.cal .red{color:var(--day)}
+.cal button b{font-weight:800}
+.cal button small{color:inherit}
+.cal button:hover{background:var(--wash)}
+.cal .now{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.year{margin-top:26px}
+.year header{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.year header button{min-height:44px;padding:0 14px;border:0;background:none;color:var(--soft);font-weight:600}
+.year header button:first-child{margin-inline-start:-14px}
+.year header button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.months button{min-height:52px;border:1px solid var(--line);background:none;text-align:start;padding:6px 10px;border-radius:0;line-height:1.25}
+.months button:hover{border-color:var(--ink)}
+.months button[aria-current=true]{background:var(--red);border-color:var(--red);color:var(--onred)}
+.months span{display:block;font-size:14px;color:var(--soft)}
+.months button[aria-current=true] span{color:inherit}
+@media(max-width:940px){.board{grid-template-columns:minmax(0,1fr);gap:32px}.side{position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}.year{margin-top:0}}
+@media(max-width:720px){.side{grid-template-columns:minmax(0,1fr)}.board{display:flex;flex-direction:column;align-items:stretch}.side{display:contents}.list{order:1}.year{order:2}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.cal b{font-size:28px}.cal small span{display:none}}
+</style>
+<div class="board">
+  <div class="side" id="side">
+    <div class="cal" id="cal" role="group" aria-label="Pilih tanggal"></div>
+    <div class="year"><header id="years" role="group" aria-label="Pilih tahun"></header><div class="months" id="months"></div></div>
+  </div>
+
+<style>
+.list h2{font-size:26px;font-weight:800;font-stretch:88%;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.list section+section{margin-top:44px}
+.list .hint{color:var(--soft);padding-top:10px;max-width:62ch}
+.day{display:grid;grid-template-columns:64px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.date{padding-top:14px;line-height:1}
+.date b{display:block;font-size:40px;font-weight:800;font-stretch:var(--tight);font-variant-numeric:tabular-nums}
+.date span{font-size:14px;color:var(--soft)}
+.date.red b{color:var(--day)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding-block:14px;align-items:start;scroll-margin-top:20px}
+.item+.item{border-top:1px solid var(--line)}
+.item summary{list-style:none;cursor:pointer;min-height:44px}
+.item summary::-webkit-details-marker{display:none}
+.item h3{font-size:18px;font-weight:650;line-height:1.3}
+.item summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+.item .meta{color:var(--soft);font-size:15px}
+.item .det{color:var(--act);text-decoration:underline;text-underline-offset:3px;margin-inline-start:8px}.item [open] .det{color:var(--soft)}
+.item .left{font-weight:600}.item .soon{color:var(--day)}
+.go{display:inline-grid;place-items:center;min-height:44px;padding:0 18px;background:var(--act);color:var(--onact);text-decoration:none;font-weight:600;white-space:nowrap}
+.go:hover{text-decoration:underline}
+.more{padding:10px 0 6px;display:grid;gap:8px;max-width:62ch}
+.more p{overflow-wrap:anywhere}
+.more .links{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.more .links a,.more .links button{min-height:44px;display:inline-flex;align-items:center}
+.more button,.plain{border:0;background:none;color:var(--act);text-decoration:underline;text-underline-offset:3px;padding:0;text-align:start}
+.shut h3,.shut .date b{color:var(--soft);font-weight:600}
+.flat .day{grid-template-columns:minmax(0,1fr)}
+.none{padding-block:20px;display:grid;gap:12px;justify-items:start}
+@media(max-width:560px){.day{grid-template-columns:50px minmax(0,1fr)}.date b{font-size:32px}.item{grid-template-columns:minmax(0,1fr)}.item .go{justify-self:start}}
+</style>
+  <div class="list" id="list" aria-live="polite"><p class="none">Memuat daftar lomba…</p></div>
+</div>
+</main>
+
+<style>
+.foot{background:var(--wash);padding-block:56px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.foot h2{font-size:30px;font-weight:800;font-stretch:88%;margin-bottom:12px}
+.foot .text{display:grid;gap:12px;max-width:62ch}
+.foot .list h2{border:0;padding:0}
+.end{padding-block:22px;font-size:15px;color:var(--soft)}
+@media(max-width:860px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="foot">
+  <div class="wrap">
+    <section id="tentang"><h2>Tentang data</h2><div class="text">
+      <p>Setiap lomba masuk ke bulan saat pendaftaran terakhirnya ditutup. Status buka atau tutup dihitung dari tanggal hari ini, waktu Jakarta.</p>
+      <p>Sebagian besar tenggat dibaca otomatis dari KabarLomba, Ajang Lomba dan HaloKampus, jadi bisa saja keliru. Selalu cek situs panitia sebelum mendaftar atau membayar.</p>
+      <p>Lomba tahunan yang belum mengumumkan jadwal ditandai sebagai perkiraan. Bulannya mengikuti edisi terakhir dan tanggalnya sengaja tidak ditulis.</p>
+    </div></section>
+    <section id="cek-tanggal" class="list flat"><h2>Cek tanggal</h2><p>Tanggal lomba ini tidak ditemukan di sumbernya.</p><div id="cek"></div></section>
+  </div>
+</div>
+<footer class="wrap end"><p id="baru">Lomba Tracker</p></footer>
+<noscript><p class="wrap">Kalender ini membutuhkan JavaScript. Data mentahnya ada di <a href="data/lomba.json">lomba.json</a>.</p></noscript>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const KATEGORI=['Data science','Statistika','Analisis data','Infografis','Poster','Karya tulis ilmiah','Esai','Business plan','Business case','Hackathon','Olimpiade sains'];
+const LIBUR=['01-01','05-01','06-01','08-17','12-25']; // libur nasional bertanggal tetap
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date());
+const utc=d=>Date.parse(d+'T00:00:00Z');
+const wday=d=>new Date(utc(d)).getUTCDay();
+const red=d=>wday(d)===0||LIBUR.includes(d.slice(5));
+const nama=m=>BULAN[+m.slice(5)-1]+' '+m.slice(0,4);
+const tgl=d=>+d.slice(8)+' '+nama(d.slice(0,7));
+const geser=(m,n)=>{const d=new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+n,1));return d.toISOString().slice(0,7)};
+const buka=r=>r.tenggat&&r.tenggat>=today;
+const s={bulan:today.slice(0,7),kat:'',q:'',hari:'',id:''};
+let data=[],awal='',akhir='';
+
+const sisa=r=>{const n=Math.round((utc(r.tenggat)-utc(today))/864e5);return n===0?'Tutup hari ini':n===1?'Tutup besok':n+' hari lagi'};
+const cocok=r=>(!s.kat||r.kategori.includes(s.kat))&&(!s.q||(r.judul+' '+(r.penyelenggara||'')+' '+r.kategori.join(' ')).toLowerCase().includes(s.q));
+
+function item(r){
+  const o=buka(r),est=r.status==='perkiraan';
+  const teks=r.jenis_link==='panduan'?'Buka panduan':r.jenis_link==='sosial'?'Buka akun panitia':est||r.status==='cek'||!o?'Buka situs':'Daftar';
+  const ket=est?'Edisi terakhir: ':'Tertulis di sumber: ';
+  const asal=r.resmi?'Tenggat sudah dicek di situs resmi panitia.':est?'Belum ada jadwal resmi untuk edisi berikutnya.':'Tenggat diambil dari '+r.nama_sumber+' dan belum dicocokkan dengan situs panitia.';
+  return `<article class="item" id="${esc(r.id)}"><details${s.id===r.id?' open':''}><summary><h3>${esc(r.judul)}</h3><p class="meta">${esc(r.kategori.join(', '))} <span class="det">Detail</span></p>${o?`<p class="left${utc(r.tenggat)-utc(today)<=3*864e5?' soon':''}">${sisa(r)}${r.cek?', cek tanggalnya':''}</p>`:''}</summary>
+  <div class="more">${r.tenggat?`<p>Pendaftaran ${o?'ditutup':'sudah ditutup'} ${tgl(r.tenggat)}.</p>`:''}${r.catatan?`<p>${esc(r.catatan)}</p>`:''}${r.bukti?`<p>${ket}${esc(r.bukti)}</p>`:''}<p>${esc(asal)}</p>
+  <div class="links">${!o&&r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${teks}</a>`:''}<a href="${esc(r.sumber)}" target="_blank" rel="noopener">Baca di ${esc(r.nama_sumber)}</a><button type="button" data-salin="${esc(r.id)}">Salin tautan</button></div></div></details>
+  ${o?`<a class="go" href="${esc(r.link||r.sumber)}" target="_blank" rel="noopener" aria-label="${r.link?teks:'Lihat info'}: ${esc(r.judul)}">${r.link?teks:'Lihat info'}</a>`:''}</article>`;
+}
+function perHari(rows){
+  const g=Map.groupBy?Map.groupBy(rows,r=>r.tenggat):rows.reduce((m,r)=>m.set(r.tenggat,[...(m.get(r.tenggat)||[]),r]),new Map());
+  return [...g].map(([d,x])=>`<div class="day"><div class="date${red(d)?' red':''}"><b>${+d.slice(8)}</b><span>${HARI[wday(d)]}</span></div><div>${x.map(item).join('')}</div></div>`).join('');
+}
+const blok=(judul,isi,kelas='',hint='')=>`<section class="${kelas}"><h2>${judul}</h2>${hint?`<p class="hint">${hint}</p>`:''}${isi}</section>`;
+
+function daftar(){
+  let h='';
+  if(s.q){
+    const hasil=data.filter(r=>r.bulan&&cocok(r));
+    const mulai=today.slice(0,7),bulan=[...new Set(hasil.map(r=>r.bulan))].sort((a,b)=>(a<mulai)-(b<mulai)||(a<mulai?b.localeCompare(a):a.localeCompare(b)));
+    h=bulan.map(m=>{const x=hasil.filter(r=>r.bulan===m),ada=x.filter(r=>r.tenggat),est=x.filter(r=>!r.tenggat);
+      return blok(nama(m),perHari(ada)+(est.length?`<div class="flat"><div class="day"><div>${est.map(item).join('')}</div></div></div>`:''),m<mulai?'shut':'',est.length&&!ada.length?'Perkiraan dari edisi terakhir.':'')}).join('')
+      ||`<div class="none"><p>Tidak ada lomba yang cocok dengan "${esc(s.q)}".</p><button class="plain" data-reset>Hapus pencarian</button></div>`;
+  }else{
+    let x=data.filter(r=>r.bulan===s.bulan&&cocok(r));
+    if(s.hari)x=x.filter(r=>r.tenggat===s.hari);
+    const a=x.filter(buka),b=x.filter(r=>r.tenggat&&!buka(r)).reverse(),c=x.filter(r=>!r.tenggat);
+    if(s.hari)h+=`<p style="margin-bottom:16px"><button class="plain" data-semua>Tampilkan semua tanggal di ${nama(s.bulan)}</button></p>`;
+    if(a.length)h+=blok('Masih dibuka',perHari(a));
+    if(c.length)h+=blok('Perkiraan',`<div class="day"><div>${c.map(item).join('')}</div></div>`,'flat','Jadwal resminya belum keluar. Bulannya mengikuti edisi terakhir.');
+    if(b.length)h+=blok('Sudah tutup',perHari(b),'shut');
+    if(!x.length){
+      const lalu=geser(s.bulan,-12),n=data.filter(r=>r.bulan===lalu&&cocok(r)).length;
+      h=`<div class="none"><h2>Belum ada tanggal</h2><p>Belum ada lomba${s.kat?' '+esc(s.kat.toLowerCase()):''} yang tercatat untuk ${nama(s.bulan)}.</p>${n?`<button class="plain" data-bulan="${lalu}">Lihat ${n} lomba di ${nama(lalu)}</button>`:''}${s.kat?'<button class="plain" data-reset>Tampilkan semua kategori</button>':''}</div>`;
+    }
+  }
+  $('list').innerHTML=h;
+}
+function kalender(){
+  const m=s.bulan,x=data.filter(r=>r.bulan===m&&cocok(r)),n=new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).getUTCDate();
+  const tutup=x.filter(r=>r.tenggat),est=x.length-tutup.length,b=x.filter(buka).length,k=s.kat?' '+s.kat.toLowerCase():'';
+  $('bulan').textContent=nama(m);
+  $('ringkas').textContent=!x.length?`Belum ada lomba${k} yang tercatat bulan ini.`:!tutup.length?`${est} lomba${k} diperkirakan buka lagi, menunggu jadwal resmi.`:b===tutup.length?`${b} lomba${k} menutup pendaftaran bulan ini, semuanya masih dibuka.`:b?`${tutup.length} lomba${k} menutup pendaftaran bulan ini, ${b} masih dibuka.`:`${tutup.length} lomba${k} sudah menutup pendaftaran bulan ini.`;
+  let h=[1,2,3,4,5,6,0].map(d=>`<span class="wd${d?'':' red'}">${HARI[d]}</span>`).join('')+'<span></span>'.repeat((wday(m+'-01')+6)%7);
+  for(let i=1;i<=n;i++){
+    const d=m+'-'+String(i).padStart(2,'0'),c=tutup.filter(r=>r.tenggat===d).length,k=(red(d)?'red ':'')+(d===today?'now':'');
+    h+=c?`<button type="button" class="${k}" data-hari="${d}" aria-pressed="${s.hari===d}" aria-label="${tgl(d)}, ${c} lomba"><b>${i}</b><small>${c}<span> lomba</span></small></button>`:`<span class="${k}"><b>${i}</b><small></small></span>`;
+  }
+  $('cal').innerHTML=h;
+  const y=m.slice(0,4),ys=[...new Set(data.filter(r=>r.bulan).map(r=>r.bulan.slice(0,4)))].sort();
+  $('years').innerHTML=ys.map(v=>`<button type="button" data-tahun="${v}" aria-pressed="${v===y}">${v}</button>`).join('');
+  $('months').innerHTML=BULAN.map((b,i)=>{const v=y+'-'+String(i+1).padStart(2,'0'),c=data.filter(r=>r.bulan===v&&cocok(r)).length;return v<awal||v>akhir?'':`<button type="button" data-bulan="${v}" aria-current="${v===m}">${b}<span>${c||'Belum ada'}</span></button>`}).join('');
+  $('prev').disabled=m<=awal;$('next').disabled=m>=akhir;
+}
+function saring(){$('chips').innerHTML=['',...KATEGORI].map(k=>`<button type="button" data-kat="${k}" aria-pressed="${s.kat===k}">${k||'Semua'}</button>`).join('')}
+function gambar(){kalender();daftar();saring()}
+function pindah(m,hash=true){if(m<awal||m>akhir)return;s.bulan=m;s.hari='';s.id='';s.q='';$('q').value='';gambar();if(hash)history.replaceState(null,'','#'+m)}
+function rute(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(/^\d{4}-\d\d$/.test(h))return pindah(h,false);
+  const r=data.find(x=>x.id===h);if(!r)return;
+  if(r.bulan){s.bulan=r.bulan;s.kat=s.q=s.hari='';$('q').value=''}s.id=h;gambar();cek();$(h)?.scrollIntoView();
+}
+function cek(){$('cek').innerHTML=`<div class="day"><div>${data.filter(r=>!r.bulan).map(item).join('')}</div></div>`}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='prev')pindah(geser(s.bulan,-1));
+  else if(b.id==='next')pindah(geser(s.bulan,1));
+  else if(d.bulan){pindah(d.bulan);if(b.closest('#list'))$('kalender').scrollIntoView()}
+  else if(d.tahun){const m=d.tahun+s.bulan.slice(4);pindah(m<awal?awal:m>akhir?akhir:m);document.querySelector(`[data-tahun="${d.tahun}"]`)?.focus()}
+  else if(d.hari){s.hari=s.hari===d.hari?'':d.hari;s.q='';$('q').value='';gambar();document.querySelector(`[data-hari="${d.hari}"]`)?.focus({preventScroll:true});if(innerWidth<=940)$('list').scrollIntoView()}
+  else if('kat'in d){const x=$('chips').scrollLeft;s.kat=d.kat;s.hari='';gambar();$('chips').scrollLeft=x;document.querySelector(`[data-kat="${d.kat}"]`)?.focus({preventScroll:true})}
+  else if('semua'in d){s.hari='';gambar()}
+  else if('reset'in d){s.q=s.kat='';$('q').value='';gambar()}
+  else if(d.salin){const u=location.href.split('#')[0]+'#'+d.salin;(navigator.clipboard?.writeText(u)??Promise.reject()).then(()=>{b.textContent='Tautan disalin'},()=>{b.textContent=u})}
+});
+$('q').addEventListener('input',e=>{s.q=e.target.value.trim().toLowerCase();s.hari='';kalender();daftar()});
+addEventListener('hashchange',rute);
+
+fetch('data/lomba.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+  data=j.lomba;const m=data.map(r=>r.bulan).filter(Boolean).sort();awal=m[0];akhir=m.at(-1)<s.bulan?s.bulan:m.at(-1);
+  $('baru').textContent='Data diperbarui '+tgl(j.diperbarui)+'. '+data.length+' lomba tercatat.';
+  gambar();cek();rute();
+}).catch(()=>{$('list').innerHTML='<p class="none">Daftar lomba gagal dimuat. Coba muat ulang halaman ini.</p>'});
+}
+</script>
+</body>
+</html>

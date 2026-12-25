@@ -1,0 +1,54 @@
+name: Lomba Tracker
+
+on:
+  schedule:
+    - cron: "17 23 * * 0" # Monday 06:17 in Jakarta
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lomba-tracker
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install
+        run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -r requirements.txt
+      - name: Read the listing sites
+        if: github.event_name != 'push'
+        run: /tmp/venv/bin/python scripts/update.py
+      - name: Prepare and check the website data
+        run: /tmp/venv/bin/python scripts/normalize.py && /tmp/venv/bin/python -m unittest discover tests
+      - name: Save the new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "lomba-tracker"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/crawl.json site/data/lomba.json
+          git diff --cached --quiet || (git commit -m "Weekly contest update" && git push)
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

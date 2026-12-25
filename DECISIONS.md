@@ -1,6 +1,7 @@
 # DECISIONS: Lomba Tracker
 | Tanggal | Keputusan | Alasan | Menggantikan |
 |---|---|---|---|
+| 2026-12-25 | Etalase lomba dan gerak berbasis pegas ditulis sendiri, tanpa pustaka | Pemilik menilai geraknya kurang; satu pegas kecil cukup untuk etalase, medali dan piala | Korsel dengan gulir bawaan browser |
 | 2026-12-25 | Tampilan v4: kartu membulat, menu pil, sabuk bersilang, korsel, huruf Figtree | Pemilik menilai v3 terlalu kasar; bahasa bentuknya mengikuti Auto DM dan tiga acuan Aura | Tampilan v3, huruf Archivo |
 | 2026-12-25 | Lomba tanpa tanggal disembunyikan, Tentang data pindah ke dialog | Permintaan pemilik. Datanya tetap ada di lomba.json | Dua bagian di bawah halaman |
 | 2026-12-25 | Kalimat pencari dan grafik musim lomba | Ide alur bertanya dan ringkasan data dari Variansi, dibuat satu langkah dan memakai data lomba | - |

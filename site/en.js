@@ -1,17 +1,18 @@
 // Padanan Inggris. Kunci: teks asli di index.html. {0} tempat nilai, a|b bentuk tunggal dan jamak dari {0}.
 // Teks baru tanpa padanan di sini membuat uji gagal. Judul lomba dan kutipan sumber tidak diterjemahkan.
 const EN={
+"Lomba sebelumnya":"Previous contest",
+"Lomba berikutnya":"Next contest",
+"{0} dari {1}":"{0} of {1}",
+"Putar otomatis":"Play automatically",
+"Hentikan putar otomatis":"Stop playing automatically",
 "Cari lomba":"Find contests",
-"Tampilkan semua":"Show all",
-"juga cocok dengan pilihanmu.":"also match your choice.",
 "Perkiraan":"Estimate",
 "Pendaftarannya masih buka":"Open for registration",
 "Menunggu jadwal baru":"Waiting for a new schedule",
 "Arsip untuk dipelajari":"An archive to learn from",
 "Kategori dan bulan":"Categories and months",
 "Lomba yang cocok":"Matching contests",
-"Geser ke kiri":"Scroll left",
-"Geser ke kanan":"Scroll right",
 "Kembali ke atas":"Back to top",
 "Tutup":"Close",
 "Berlangsung":"Ongoing",

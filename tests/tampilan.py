@@ -26,7 +26,7 @@ LOOK = """() => {
   document.querySelectorAll('.judul span').forEach((e,i)=>parts['word'+i]=text(e));
   // the trophy: wide cup on top, narrow stem and base below. object-fit can leave empty room, so measure the drawn part.
   const im=e=>{const r=box(e),k=Math.min(r.width/e.naturalWidth,r.height/e.naturalHeight),w=e.naturalWidth*k,h=e.naturalHeight*k,x=r.left+(r.width-w)/2;return{left:x+w*.04,right:x+w*.96,top:r.bottom-h*.98,bottom:r.bottom,width:w}};
-  const c0=im(q('.cup')), cw=c0.width, at=(l,r,t,b)=>({left:c0.left+cw*l,right:c0.left+cw*r,top:c0.top+(c0.bottom-c0.top)*t,bottom:c0.top+(c0.bottom-c0.top)*b,width:cw*(r-l)});
+  const c0=im(q('.cup img')), cw=c0.width, at=(l,r,t,b)=>({left:c0.left+cw*l,right:c0.left+cw*r,top:c0.top+(c0.bottom-c0.top)*t,bottom:c0.top+(c0.bottom-c0.top)*b,width:cw*(r-l)});
   const cups=[at(0,.92,0,.4),at(.2,.72,.4,1)], medal=show(q('.medal'))?im(q('.medal')):{width:0};
   const names=Object.keys(parts);
   names.forEach((a,i)=>{
@@ -39,9 +39,11 @@ LOOK = """() => {
   if(cw<70) out.push('trophy too small '+Math.round(cw));
   for(const e of document.querySelectorAll('.tiket')) if(show(e)){const r=box(e);if(r.left<hero.left||r.right>hero.right+1||r.bottom>hero.bottom) out.push(e.id+' outside');if(medal.width&&hit(r,medal,2))out.push(e.id+' x medal')}
   const nav=[...document.querySelectorAll('.nav .mark,.nav .menu a,.nav .alat button')].filter(show).map(box); for(let i=1;i<nav.length;i++) if(nav[i].left<nav[i-1].right-1) out.push('menu overlap'); if(nav.at(-1).right>innerWidth) out.push('menu outside');
-  for(const e of document.querySelectorAll('.tabs button,.chips button,.rail button,.go,.btn,.kel h2,.alat button,.pintas button,.pil select')) if(show(e)&&(e.scrollWidth>e.clientWidth+1&&e.clientWidth)) out.push('text cut '+e.textContent.slice(0,20));
+  for(const e of document.querySelectorAll('.tabs button,.chips button,.rail button,.go,.btn,.kel h2,.alat button,.hitung,.pintas button,.pil select')) if(show(e)&&(e.scrollWidth>e.clientWidth+1&&e.clientWidth)) out.push('text cut '+e.textContent.slice(0,20));
   const t=[...document.querySelectorAll('.tabs button')].map(box); for(let i=1;i<3;i++) if(t[i].left<t[i-1].right-1) out.push('tabs overlap'); if(t[2].right>innerWidth) out.push('tabs outside');
-  document.querySelectorAll('.kel').forEach(e=>{for(const x of e.querySelectorAll('b,h2,p'))if(hit(text(x),im(e.querySelector('img')),2))out.push('group text x picture')});
+  const live=[...document.querySelectorAll('.kartu')].filter(e=>!e.inert); if(live.length!==1) out.push('active cards '+live.length);
+  else for(const x of live[0].firstElementChild.querySelectorAll('.kira,h3,.meta,.go')){const r=box(x),m=box(live[0]);if(r.right>m.right+1||r.bottom>m.bottom+1||x.nextElementSibling&&hit(r,box(x.nextElementSibling),1))out.push('card text '+x.className)}
+  document.querySelectorAll('.kel').forEach(e=>{for(const x of e.querySelectorAll('b,h2,p'))if(hit(x.matches('b')?{...box(x),left:box(x).left,right:Math.max(...[...x.querySelectorAll('.gulung')].map(g=>box(g).right)),top:box(x).top,bottom:box(x).bottom,width:1}:text(x),im(e.querySelector('img')),2))out.push('group text x picture')});
   for(const e of document.querySelectorAll('button,a,input,select')) if(show(e)&&!e.closest('[inert]')&&box(e).height<43.5) out.push('small '+e.outerHTML.slice(0,40));
   return [...new Set(out)];
 }"""
@@ -51,7 +53,7 @@ CONTRAST = """() => {
   const lum=([r,g,b])=>[r,g,b].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
   const low={};let min=99;
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){const e=w.currentNode.parentElement;if(!w.currentNode.data.trim()||!e.offsetParent||e.closest('script,style,.sr,noscript,.hantu,.rail [aria-pressed=true]'))continue;
+  while(w.nextNode()){const e=w.currentNode.parentElement;if(!w.currentNode.data.trim()||!e.offsetParent||e.closest('script,style,.sr,noscript,.hantu,.tgl,.rail [aria-pressed=true]'))continue;
     let b=e;while(b&&rgb(getComputedStyle(b).backgroundColor)[3]<255&&!b.matches('.hero'))b=b.parentElement;
     const back=b&&b.matches('.hero')?getComputedStyle(document.documentElement).getPropertyValue('--brandlit'):b?getComputedStyle(b).backgroundColor:'Canvas';
     c.canvas;const p=document.createElement('i');p.style.color=back;document.body.append(p);const bg=rgb(getComputedStyle(p).color);p.remove();

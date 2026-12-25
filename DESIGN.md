@@ -30,17 +30,27 @@ Bahasa Indonesia bawaan, Inggris lewat tombol EN. Judul lomba dan kutipan sumber
 Piala dan medali dibuat khusus untuk situs ini dengan Blender (`design/scene.py`). Hasilnya di `site/img`. `bagikan.jpg` diambil dari panel depan.
 ## Screens
 Satu halaman: pita tenggat, menu, panel depan, tiga kelompok, sabuk kategori dan bulan, kalimat pencari, daftar per bulan, musim lomba, penutup.
-- Kalimat pencari: yang tutup hari ini, besok, atau diragukan tanggalnya ditaruh di belakang. Sembilan kartu pertama, sisanya lewat tombol.
+- Kalimat pencari: yang tutup hari ini, besok, atau diragukan tanggalnya ditaruh di belakang. Semua yang cocok ada di etalase.
 - Kotak cari dan sabuk kategori membuka kelompok pertama yang punya hasil.
 - Musim lomba: jumlah tenggat per bulan selama 12 bulan terakhir. Di bawah 20 lomba muncul peringatan.
 - Berlangsung: tenggat belum lewat dan gelombangnya sudah dibuka. Akan datang: gelombang yang belum dibuka dan perkiraan lomba tahunan. Selesai: tenggat sudah lewat.
 - Lomba tanpa tanggal tidak ditampilkan. Penjelasan data ada di dialog lewat tombol kecil di penutup.
 State: memuat, gagal memuat, kelompok kosong, pencarian kosong.
 ## Motion
-Hanya `transform`, `translate`, `rotate`, `scale`, `opacity`, `clip-path`, dan blur sampai 14 px yang berjalan sekali. Satu pengecualian: tinggi Detail saat dibuka. Satu kurva: `--ease`.
-- Bagian yang mulai terlihat menjernih sekali. Tab dan penanda bulan bergeser. Baris daftar masuk berurutan.
-- Medali dan tiket di panel depan ikut bergeser saat digulir. Piala, medali dan tiket mengikuti kursor dengan pegas, hanya pada perangkat bertetikus.
-- Mengetik di kotak cari tidak memicu gerak. Satu tombol menghentikan semua pita. Reduced-motion menampilkan halaman diam.
-- Supaya tetap 60 gambar per detik: panel depan tidak boleh memakai overflow bersudut bulat di atas benda bergerak, sabuk miring tidak dipotong dan tanpa bayangan, blur hanya pada teks dan kartu di tepi korsel.
+Dua kurva: `--ease` untuk yang masuk, `--pindah` untuk yang berpindah. Yang disentuh tangan memakai pegas (`pegas()` di index.html), jadi bisa dipotong di tengah gerak.
+| Bagian | Gerak |
+|---|---|
+| Etalase lomba | Satu kartu di tengah, tetangganya berputar menjauh, mengecil dan kabur. Warna gelap menyapu kartu saat lewat tengah. Bisa ditarik, dilempar, diklik sampingnya, atau pakai panah keyboard. Berputar sendiri tiap 5,2 detik, berhenti begitu disentuh |
+| Piala | Naik saat dibuka, kilau lewat sekali, ikut kursor dengan pegas |
+| Medali | Bandul: terdorong oleh gulir dan kursor, lalu diam sendiri |
+| Tiga kelompok | Kartu masuk berurutan, medali turun, angka menggulung |
+| Pita dan sabuk | Melambat halus saat disentuh kursor, melaju saat halaman digulir. Sabuk tergelar dari dua arah |
+| Tab, bulan, menu | Penanda bergeser ke pilihan baru |
+| Daftar | Ganti kelompok: baris masuk dari arah tab. Ganti kategori: baris yang tetap ada bergeser, yang baru muncul |
+| Musim lomba | Batang dan angka bergerak dari nilai lama ke nilai baru |
+| Tema | Membuka seperti lingkaran dari tombolnya |
+- Tiap bagian masuk dengan caranya sendiri, sekali. Mengetik di kotak cari tidak memicu gerak.
+- Tombol jeda di pita menghentikan semua gerak otomatis. Gerak minimal: hanya warna dan pudar yang tersisa.
+- Supaya ringan: semua perhitungan berhenti saat benda diam, panel depan tidak memakai overflow bersudut bulat di atas benda bergerak, sabuk miring tidak dipotong setelah tergelar dan tanpa bayangan.
 ## Accessibility
 - Kontras AA, fokus keyboard terlihat, target sentuh minimal 44 px.

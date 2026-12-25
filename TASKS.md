@@ -13,5 +13,6 @@ Updated: 2026-12-25
 | T9 | Rasio, jarak, warna, tema, bahasa | tests/tampilan.py, 60 tampilan tanpa masalah | TESTED LOCALLY |
 | T10 | Kalimat pencari, musim lomba, gerak halus | tests/tampilan.py, 60 tampilan tanpa masalah | VERIFIED |
 | T11 | Tampilan v4 yang lembut | tests/tampilan.py, 60 tampilan tanpa masalah | VERIFIED |
+| T12 | Etalase lomba dan perbaikan semua gerak | tests/tampilan.py, 60 tampilan tanpa masalah | TESTED LOCALLY |
 ## Next action
 T6

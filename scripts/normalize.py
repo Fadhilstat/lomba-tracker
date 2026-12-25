@@ -1,6 +1,6 @@
 """Turn the crawler output into the file the website reads.
 
-Input : data/crawl.json, data/organizers.json, data/estimates.json, data/overrides.json
+Input : data/crawl.json, data/manual.json, data/organizers.json, data/estimates.json, data/overrides.json
 Output: site/data/lomba.json (one record per line)
 Standard library only.
 """
@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -147,7 +148,33 @@ def replaced(estimate, listed, common_words):
                for r in listed)
 
 
-def build(crawl, organizers, estimates, overrides):
+def by_hand(entries, listed):
+    """Contests the owner adds in data/manual.json. Skipped once the weekly crawl finds the same contest."""
+    keys = {v.lower(): k for k, v in LABEL.items()}
+    known = {r["link"] for r in listed if r["link"]} | {(plain(r["judul"]).lower(), r["tenggat"]) for r in listed}
+    out = []
+    for n, e in enumerate(entries, 1):
+        name = e.get("judul") or f"entry {n}"
+        missing = [k for k in ("judul", "tenggat", "kategori", "link") if not e.get(k)]
+        if missing:
+            sys.exit(f"data/manual.json, {name}: fill in {', '.join(missing)}")
+        try:
+            date.fromisoformat(e["tenggat"])
+        except ValueError:
+            sys.exit(f"data/manual.json, {name}: write tenggat as 2027-01-31, not {e['tenggat']}")
+        wrong = [c for c in e["kategori"] if c.lower() not in keys]
+        if wrong:
+            sys.exit(f"data/manual.json, {name}: unknown kategori {wrong}. Use {', '.join(LABEL.values())}")
+        if e["link"] in known or (plain(e["judul"]).lower(), e["tenggat"]) in known:
+            continue
+        cats = [c for c in ORDER if c in {keys[x.lower()] for x in e["kategori"]}]
+        r = record(plain(e["judul"]), cats, e["tenggat"][:7], e["tenggat"], "tercatat", e.get("bukti") or "", [e["link"]],
+                   e.get("sumber") or e["link"], False, e.get("catatan"), organizer=e.get("penyelenggara"), note_en=e.get("catatan_en"))
+        out.append({**r, "manual": True})
+    return out
+
+
+def build(crawl, organizers, estimates, overrides, manual=()):
     out = []
     drop = overrides["drop"]
     fix = overrides["fix"]
@@ -168,6 +195,7 @@ def build(crawl, organizers, estimates, overrides):
         out.append(record(title, cats, deadline[:7] if deadline else None, deadline, "tercatat" if deadline else "cek",
                           f.get("evidence", x["deadline_evidence"]), urls, src, x["verified_on_official_site"],
                           note, f.get("check", False) or bool(other) or not deadline, f.get("organizer") or x.get("organizer"), note_en))
+    out += by_hand(manual, out)
     listed = list(out)
     words = Counter(t for r in listed for t in rules.distinctive_tokens(r["judul"]))
     for o in organizers["organizers"]:
@@ -203,7 +231,7 @@ def check(rows):
     errors = []
     for r in rows:
         w = r["id"]
-        if r["status"] == "tercatat" and (not r["tenggat"] or r["bulan"] != r["tenggat"][:7] or not r["bukti"]):
+        if r["status"] == "tercatat" and (not r["tenggat"] or r["bulan"] != r["tenggat"][:7] or not (r["bukti"] or r.get("manual"))):
             errors.append(f"{w}: listed contest needs a deadline, matching month and evidence")
         if r["status"] == "perkiraan" and (r["tenggat"] or not r["bulan"]):
             errors.append(f"{w}: estimate must have a month and no exact day")
@@ -227,7 +255,7 @@ def check(rows):
 def main():
     load = lambda n: json.loads((ROOT / "data" / n).read_text("utf-8"))
     crawl = load("crawl.json")
-    rows = build(crawl, load("organizers.json"), load("estimates.json"), load("overrides.json"))
+    rows = build(crawl, load("organizers.json"), load("estimates.json"), load("overrides.json"), load("manual.json"))
     errors = check(rows)
     target = ROOT / "site/data/lomba.json"
     if target.exists():

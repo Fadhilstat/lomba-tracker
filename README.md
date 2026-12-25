@@ -20,6 +20,24 @@ Kalau satu situs gagal dibaca, lomba lamanya tetap ada. Kalau datanya rusak, sit
 
 Buka http://localhost:8000. Membuka `index.html` langsung tidak akan memuat datanya.
 
+## Menambah lomba sendiri
+Untuk lomba yang tidak ada di tiga sumber, misalnya dari Instagram. Buka https://github.com/Fadhilstat/lomba-tracker/edit/main/data/manual.json, isi di antara kurung siku, lalu Commit changes. Situs terbit ulang sendiri dalam beberapa menit.
+
+    [
+      {
+        "judul": "Nama Lomba 2027",
+        "tenggat": "2027-01-31",
+        "kategori": ["Data science", "Poster"],
+        "link": "https://alamat-pendaftaran"
+      }
+    ]
+
+- Lomba berikutnya ditulis setelah koma: `}, {`.
+- Kategori: Data science, Statistika, Analisis data, Infografis, Poster, Karya tulis ilmiah, Esai, Business plan, Business case, Hackathon, Olimpiade sains.
+- Boleh ditambah `penyelenggara`, `sumber` (halaman pengumuman), `bukti` (kalimat tanggal di sumber), serta `catatan` bersama `catatan_en`.
+- Jangan menulis nomor WhatsApp atau link grup, repo ini publik.
+- Kalau ada yang salah tulis, situs lama tetap tampil dan log Actions menyebutkan apa yang salah. Kalau lomba yang sama nanti ditemukan otomatis, yang manual dilewati.
+
 ## Memperbaiki satu lomba
 Tambahkan alamat halaman sumbernya di `data/overrides.json`:
 - `drop` untuk menghapus lomba.

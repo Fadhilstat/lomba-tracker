@@ -150,6 +150,27 @@ class Estimates(unittest.TestCase):
         self.assertFalse(has(self.build([contest("Lomba Poster Nasional ADAF #12 2027", "2027-05-20", "https://a/9", [], evidence="Pendaftaran sampai 20 Mei 2027")])))
 
 
+class ByHand(unittest.TestCase):
+    entry = {"judul": "Lomba Data Coba 2027", "tenggat": "2027-01-31", "kategori": ["Data science"], "link": "https://contoh.ac.id/daftar"}
+
+    def build(self, *entries):
+        return n.build(LOAD("crawl.json"), LOAD("organizers.json"), LOAD("estimates.json"), LOAD("overrides.json"), entries)
+
+    def test_added_contest_is_published(self):
+        rows = self.build(self.entry)
+        self.assertEqual([r["bulan"] for r in rows if r.get("manual")], ["2027-01"])
+        self.assertEqual(n.check(rows), [])
+
+    def test_contest_found_by_the_crawl_is_not_doubled(self):
+        found = next(r for r in self.build() if r["status"] == "tercatat" and r["link"])
+        self.assertFalse([r for r in self.build({**self.entry, "link": found["link"]}) if r.get("manual")])
+
+    def test_mistakes_are_explained(self):
+        for wrong in ({"tenggat": "31 Januari 2027"}, {"kategori": ["Lari"]}, {"link": ""}):
+            with self.assertRaisesRegex(SystemExit, "Lomba Data Coba"):
+                self.build({**self.entry, **wrong})
+
+
 class English(unittest.TestCase):
     page = (ROOT / "site/index.html").read_text("utf-8")
     en = json.loads(re.search(r"const EN=(\{.*\});", (ROOT / "site/en.js").read_text("utf-8"), re.S).group(1))

@@ -26,6 +26,8 @@ Kontras teks terendah 4,62 di tema terang dan 5,05 di tema gelap. Tema mengikuti
 - Daftar lomba 1 sampai 4 kolom mengikuti lebar daftarnya. Tidak ada batas lebar halaman. `safe-area-inset` dihormati.
 ## Bahasa dan huruf
 Bahasa Indonesia bawaan, Inggris lewat tombol EN. Judul lomba dan kutipan sumber tidak diterjemahkan. Huruf: Figtree, sama dengan Auto DM.
+## Logo
+Orang di atas podium tiga batang: batang tengah dan kepalanya merah, dua batang lain sewarna teks. Ikon tab memakai bentuk yang sama, putih di atas merah. CHAMPION selalu kapital dengan tebal 900.
 ## Gambar
 Piala dan medali dibuat khusus untuk situs ini dengan Blender (`design/scene.py`). Hasilnya di `site/img`. `bagikan.jpg` diambil dari panel depan.
 ## Screens

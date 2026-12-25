@@ -1,7 +1,8 @@
 """Checks the page in a real browser. Not part of the weekly run.
 
 Needs: pip install playwright, and Chrome. Run: python tests/tampilan.py [folder for screenshots]
-Looks for sideways overflow, overlapping parts on the front page, small touch targets and weak contrast.
+Looks for sideways overflow, overlapping parts on the front page, small touch targets, uneven pills and weak contrast.
+Runs with ordinary scrollbars and without field-sizing, because many visitors have neither the hidden kind nor that feature.
 """
 import functools
 import http.server
@@ -43,6 +44,12 @@ LOOK = """() => {
   const t=[...document.querySelectorAll('.tabs button')].map(box); for(let i=1;i<3;i++) if(t[i].left<t[i-1].right-1) out.push('tabs overlap'); if(t[2].right>innerWidth) out.push('tabs outside');
   for(const e of document.querySelectorAll('.kartu .muka:not(.tinta)')){const m=box(e);if([...e.querySelectorAll('.go')].some(x=>x.offsetTop+x.offsetHeight>e.clientHeight-10))out.push('card overflow '+Math.round(m.height))}
   for(const e of document.querySelectorAll('.date')) if(show(e)) for(const x of e.children) if(text(x).width>box(e).width-8) out.push('date tile '+x.textContent);
+  const lane=q('.lane'); if(lane.offsetHeight-lane.clientHeight>0) out.push('scrollbar in the strip');
+  const on=q('.tr.on'), c=getComputedStyle(on).clipPath.match(/inset\\(([^)]*?)(?: round|\\))/)[1].split(' ').map(parseFloat), pill={left:box(on).left+(c[3]??c[1]??0),right:box(on).right-(c[1]??0)}, tab=q('.tabs [aria-pressed=true]');
+  if(Math.abs(pill.left-box(tab).left)>1||Math.abs(pill.right-box(tab).right)>1||pill.right>box(q('.tabs')).right-4) out.push('tab pill off by '+(pill.right-box(tab).right).toFixed(1));
+  for(const e of document.querySelectorAll('.tabs button')) if(text(e).right>box(e).right-5||text(e).left<box(e).left+5) out.push('tab text at the edge');
+  for(const h of document.querySelectorAll('.kalimat')){const r=[...h.querySelectorAll('.pil')].map(box); for(let i=1;i<r.length;i++) if(r[i].top>r[i-1].top+10&&r[i].top-r[i-1].bottom<8) out.push('pills too close');
+    for(const s of h.querySelectorAll('select')){const u=document.createElement('span');u.textContent=s.selectedOptions[0].textContent;u.style.cssText='position:absolute;white-space:nowrap';s.parentElement.append(u);const f=parseFloat(getComputedStyle(s).fontSize),room=(s.clientWidth-1.68*f-u.offsetWidth)/f;u.remove();if((room<-.02||room>.35)&&box(s).width<box(h).width-2) out.push('pill width '+room.toFixed(2))}}
   const live=[...document.querySelectorAll('.kartu')].filter(e=>!e.inert); if(live.length!==1) out.push('active cards '+live.length);
   else for(const x of live[0].firstElementChild.querySelectorAll('.kira,h3,.meta,.go')){const r=box(x),m=box(live[0]);if(r.right>m.right+1||r.bottom>m.bottom+1||x.nextElementSibling&&hit(r,box(x.nextElementSibling),1))out.push('card text '+x.className)}
   document.querySelectorAll('.kel').forEach(e=>{for(const x of e.querySelectorAll('b,h2,p'))if(hit(x.matches('b')?{...box(x),left:box(x).left,right:Math.max(...[...x.querySelectorAll('.gulung')].map(g=>box(g).right)),top:box(x).top,bottom:box(x).bottom,width:1}:text(x),im(e.querySelector('img')),2))out.push('group text x picture')});
@@ -77,9 +84,10 @@ def main():
     url, bad = f"http://127.0.0.1:{server.server_port}/", 0
     with sync_playwright() as p:
         chrome = os.environ.get("CHROME")
-        browser = p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch(channel="chrome")
+        browser = p.chromium.launch(executable_path=chrome, args=["--no-sandbox"], ignore_default_args=["--hide-scrollbars"]) if chrome else p.chromium.launch(channel="chrome", ignore_default_args=["--hide-scrollbars"])
         for lang in ("id", "en"):
             page = browser.new_context(reduced_motion="reduce").new_page()
+            page.add_init_script("addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = 'select{field-sizing:fixed!important}'; document.head.append(s) })")
             page.goto(url)
             page.evaluate(f"localStorage.bahasa='{lang}'")
             for w, h in SIZES:

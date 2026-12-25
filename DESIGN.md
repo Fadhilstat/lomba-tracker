@@ -52,8 +52,10 @@ Dua kurva: `--ease` untuk yang masuk, `--pindah` untuk yang berpindah. Yang dise
 | Musim lomba | Batang dan angka bergerak dari nilai lama ke nilai baru |
 | Tema | Membuka seperti lingkaran dari tombolnya |
 - Tiap bagian masuk dengan caranya sendiri, sekali. Mengetik di kotak cari tidak memicu gerak.
-- Tombol jeda di pita menghentikan semua gerak otomatis. Gerak minimal: hanya warna dan pudar yang tersisa.
+- Tombol jeda di pita menghentikan semua gerak otomatis.
+- Perangkat yang mematikan animasi (Windows: Accessibility > Visual effects) mendapat versi tenang: tidak ada yang bergerak sendiri, pergantian memudar singkat, dan tombol "Nyalakan gerak" di pita menyalakan semuanya serta diingat. Aturannya di dua lembar gaya, `#gerak` dan `#tenang`.
 - Mode ringan: browser tanpa akselerasi grafis, atau yang terbukti tersendat, mendapat gerak yang sama tanpa blur, putaran 3D dan pudar. Bandingkan lewat `?gerak=penuh` dan `?gerak=ringan`.
 - Supaya ringan: semua perhitungan berhenti saat benda diam, panel depan tidak memakai overflow bersudut bulat di atas benda bergerak, sabuk miring tidak dipotong setelah tergelar dan tanpa bayangan.
+- Jangan bergantung pada `field-sizing`: lebar pil dihitung `lebarPil()` supaya sama di Safari dan Firefox.
 ## Accessibility
 - Kontras AA, fokus keyboard terlihat, target sentuh minimal 44 px.

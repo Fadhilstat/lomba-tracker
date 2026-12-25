@@ -1,6 +1,7 @@
 // Padanan Inggris. Kunci: teks asli di index.html. {0} tempat nilai, a|b bentuk tunggal dan jamak dari {0}.
 // Teks baru tanpa padanan di sini membuat uji gagal. Judul lomba dan kutipan sumber tidak diterjemahkan.
 const EN={
+"Nyalakan gerak":"Turn on motion",
 "Lomba sebelumnya":"Previous contest",
 "Lomba berikutnya":"Next contest",
 "{0} dari {1}":"{0} of {1}",

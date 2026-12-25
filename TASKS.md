@@ -9,7 +9,7 @@ Updated: 2026-12-25
 | T5 | Akses dari server GitHub | Tiga situs terbaca, 25 Desember 2026 | VERIFIED |
 | T6 | Cek dua pembaruan pertama | 20 lomba baru dicek ke sumbernya | NOT_RUN |
 | T7 | Halaman depan piala dan tiga kelompok | Semua lomba tampil sekali, 360 sampai 1920 px | TESTED LOCALLY |
-| T8 | Domain sendiri | https://lomba.fadhilrusydi.com terbuka dengan sertifikat | IN_PROGRESS |
+| T8 | Domain sendiri | https://lomba.fadhilrusydi.com terbuka dengan sertifikat, HTTPS dipaksa | VERIFIED |
 | T9 | Rasio, jarak, warna, tema, bahasa | tests/tampilan.py, 60 tampilan tanpa masalah | TESTED LOCALLY |
 ## Next action
 T6

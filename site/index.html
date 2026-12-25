@@ -279,7 +279,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 46%,transparent)}
 .saring{max-width:none;flex-basis:100%}
 }
 @media(max-width:640px){:root{--gap:12px;--pad:20px;--sec:80px;--r:24px}.etalase{--w:min(80vw,340px);--tk:316px}
-.tabs{width:100%}.tr{width:100%}.tr>*{flex:1 0 auto;justify-content:center;padding-inline:clamp(6px,2.7vw,14px);font-size:clamp(11px,3.55vw,16px);gap:4px}.tr small{font-size:.8em}
+.tabs,.tr:not(.on){width:100%}.tr>*{flex:1 0 auto;justify-content:center;padding-inline:clamp(6px,2.7vw,14px);font-size:clamp(11px,3.55vw,16px);gap:4px}.tr small{font-size:.8em}
 .batang a{gap:4px}.batang b{font-size:13px}.bl{font-size:11px;letter-spacing:-.03em}.kaki{padding:16px 16px 16px 20px;border-radius:28px}}
 @media(max-width:380px){.kel{--g:116px;padding-right:118px}.kel b{font-size:38px}}
 @media(max-width:700px){.silang{height:230px}.sabuk{--t:50px}.sabuk.m{rotate:-11deg}.sabuk.h{rotate:9deg}.sabuk{left:-8vw;width:116vw}}
@@ -452,9 +452,11 @@ const perHari=rows=>`<div class="days">${rows.map((r,i)=>`<div class="row${i&&ro
 // Isi ditulis ulang hanya bila berubah, supaya tombol yang sama tetap ada dan warnanya bisa bergerak halus.
 const pasang=(el,html)=>{if(el._h!==html){el._h=html;el.innerHTML=html}};
 const tekan=(el,k,v)=>{for(const b of el.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset[k]===v)};
+// Lapisan hitam adalah salinan baris tab. Lebar tiap salinan disamakan dengan tombol aslinya supaya tulisannya jatuh tepat di tengah di semua browser.
 function geserTab(){
   const b=$('tabs').querySelector('[aria-pressed=true]'),on=$('tabs').lastElementChild;if(!b||!on.offsetWidth)return;
   const a=b.getBoundingClientRect(),k=on.getBoundingClientRect(),n=k.width/on.offsetWidth;
+  const lebar=[...on.previousElementSibling.children].map(e=>e.getBoundingClientRect().width/n);[...on.children].forEach((e,i)=>e.style.cssText=`flex:none;width:${lebar[i].toFixed(3)}px;padding-inline:0;justify-content:center`);
   on.style.clipPath=`inset(0 ${((k.right-a.right)/n).toFixed(2)}px 0 ${((a.left-k.left)/n).toFixed(2)}px round 999px)`;
   if(!on.classList.contains('siap'))requestAnimationFrame(()=>requestAnimationFrame(()=>{on.classList.add('siap');$('rail').classList.add('siap')}));
 }

@@ -15,5 +15,6 @@ Updated: 2026-12-25
 | T11 | Tampilan v4 yang lembut | tests/tampilan.py, 60 tampilan tanpa masalah | VERIFIED |
 | T12 | Etalase lomba dan perbaikan semua gerak | tests/tampilan.py, 60 tampilan tanpa masalah | VERIFIED |
 | T13 | Pil tab, jarak pil, pita, dan versi tenang | tests/tampilan.py dengan scrollbar biasa dan tanpa field-sizing | TESTED LOCALLY |
+| T14 | Tulisan pil tab tepat di tengah di semua ukuran | tests/tampilan.py, cek "not centred" | TESTED LOCALLY |
 ## Next action
 T6

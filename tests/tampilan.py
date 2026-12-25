@@ -44,6 +44,11 @@ LOOK = """() => {
   const t=[...document.querySelectorAll('.tabs button')].map(box); for(let i=1;i<3;i++) if(t[i].left<t[i-1].right-1) out.push('tabs overlap'); if(t[2].right>innerWidth) out.push('tabs outside');
   for(const e of document.querySelectorAll('.kartu .muka:not(.tinta)')){const m=box(e);if([...e.querySelectorAll('.go')].some(x=>x.offsetTop+x.offsetHeight>e.clientHeight-10))out.push('card overflow '+Math.round(m.height))}
   for(const e of document.querySelectorAll('.date')) if(show(e)) for(const x of e.children) if(text(x).width>box(e).width-8) out.push('date tile '+x.textContent);
+  // everything inside a pill, circle or date tile sits in the middle of it. The black tab is a copy of the row, so its own text is measured.
+  const mid=(name,b,parts)=>{const r=parts.filter(x=>x.width&&x.height);if(!r.length)return;const x=(Math.min(...r.map(i=>i.left))+Math.max(...r.map(i=>i.right)))/2-(b.left+b.right)/2,y=(Math.min(...r.map(i=>i.top))+Math.max(...r.map(i=>i.bottom)))/2-(b.top+b.bottom)/2;if(Math.abs(x)>1.5||Math.abs(y)>3)out.push('not centred '+name+' '+x.toFixed(1)+','+y.toFixed(1))};
+  const inside=e=>[...e.childNodes].flatMap(n=>{if(n.nodeType===3&&n.data.trim()){const g=document.createRange();g.selectNodeContents(n);return[g.getBoundingClientRect()]}return n.nodeType!==1?[]:n.matches('svg')?[box(n)]:show(n)?inside(n):[]});
+  for(const e of document.querySelectorAll('.tabs button,.chips button,.go,.btn,.bulat,.hitung,.pintas button,.date')) if(show(e)&&!e.closest('[inert]')) mid((e.id||e.className||e.textContent).trim().slice(0,20),box(e),inside(e));
+  {const o=q('.tr.on'),tabs=[...document.querySelectorAll('.tabs button')];[...o.children].forEach((e,i)=>mid('black tab '+e.textContent,box(tabs[i]),inside(e)))}
   const lane=q('.lane'); if(lane.offsetHeight-lane.clientHeight>0) out.push('scrollbar in the strip');
   const on=q('.tr.on'), c=getComputedStyle(on).clipPath.match(/inset\\(([^)]*?)(?: round|\\))/)[1].split(' ').map(parseFloat), pill={left:box(on).left+(c[3]??c[1]??0),right:box(on).right-(c[1]??0)}, tab=q('.tabs [aria-pressed=true]');
   if(Math.abs(pill.left-box(tab).left)>1||Math.abs(pill.right-box(tab).right)>1||pill.right>box(q('.tabs')).right-4) out.push('tab pill off by '+(pill.right-box(tab).right).toFixed(1));

@@ -1,6 +1,8 @@
 # DECISIONS: Lomba Tracker
 | Tanggal | Keputusan | Alasan | Menggantikan |
 |---|---|---|---|
+| 2026-12-25 | NACHIO tidak dimasukkan | Halaman panitia tidak memuat tenggat pendaftaran | - |
+| 2026-12-25 | Gelombang pendaftaran yang bersambung dihitung satu | Lomba yang sudah buka sempat tampil sebagai akan datang | - |
 | 2026-12-25 | Perangkat yang mematikan animasi mendapat versi tenang dan tombol "Nyalakan gerak" | Di Chrome teman pemilik semuanya diam. Pengaturan itu juga dipakai orang yang pusing melihat gerak, jadi tidak diabaikan diam-diam | Semua gerak mati total |
 | 2026-12-25 | Lomba di luar tiga sumber ditambah lewat `data/manual.json` di GitHub | Pemilik bisa menambah sendiri tanpa agen coding; dilewati bila nanti ditemukan otomatis | - |
 | 2026-12-25 | Logo: orang di atas podium tiga batang | Permintaan pemilik; sejalan dengan kalimat utama dan grafik musim lomba | Piala dalam kotak merah |

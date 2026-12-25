@@ -10,7 +10,8 @@
   },
   "fix": {
     "https://www.kabarlomba.com/2026/11/lomba-esai-eropa-2026-hadiah-trip-ke-6.html": {
-      "link": "https://www.globalyouthaction.com"
+      "link": "https://lombaesaieropa.com/",
+      "evidence": "Periode pendaftaran: 2 Agustus - 31 Desember 2026, lalu 1 - 25 Januari 2027"
     },
     "https://www.ajanglomba.com/2026/12/lomba-esai-nasional-bkmi-untan-2026.html": {
       "check": true,
@@ -110,6 +111,37 @@
       "link": "",
       "note": "Situs resminya sedang tidak aktif saat dicek 24 Desember 2026.",
       "note_en": "The official site was down when checked on 24 December 2026."
+    },
+    "https://www.kabarlomba.com/2026/12/essay-competition-i-challenge-2027.html": {
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLSd90UkXoEaROO7Wer_aamfWV1Qey_XMVIX_AlvdMQoW6fyeIA/viewform?usp=send_form",
+      "evidence": "Pendaftaran & Pengumpulan Abstrak: 23 Desember 2026 - 13 Januari 2027"
+    },
+    "https://www.halokampus.net/lomba/unmute-2027-kompetisi-nasional-poster-esai-film-pendek": {
+      "title": "UNMUTE 2027, Kompetisi Nasional Poster dan Esai",
+      "categories": [
+        "poster",
+        "essay"
+      ],
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLSdnMPfRwDKQTjOWnIJlDSG7aLNC7IXX9hhj-7c16KVQLI3W5A/viewform?usp=send_form",
+      "evidence": "Periode Pendaftaran: 25 November - 25 Desember 2026"
+    },
+    "https://www.halokampus.net/lomba/walden-live-deliberately-essay-contest-2027": {
+      "deadline": "2027-01-18",
+      "evidence": "The 2026-2027 Essay Contest Deadline is Monday, January 18, 2027. Entries received after 12:00PM EST. on that day will not be considered.",
+      "note": "Batas resmi 18 Januari 2027 pukul 12.00 EST (sama dengan 19 Januari 2027 pukul 00.00 WIB).",
+      "note_en": "Official cutoff is 18 January 2027 at 12:00 PM EST (00:00 WIB on 19 January 2027)."
+    },
+    "https://www.halokampus.net/lomba/patrick-tolfree-essay-competition-2027": {
+      "deadline": "2027-02-01",
+      "evidence": "The deadline for entries is 01/02/2027"
+    },
+    "https://www.kabarlomba.com/2026/11/lomba-infografis-mahasiswa-jambore.html": {
+      "link": "https://jamborestatistikaxvi.vercel.app/daftar?lomba=kim",
+      "evidence": "Pendaftaran 10 November 2026 - 31 Januari 2027"
+    },
+    "https://www.kabarlomba.com/2026/11/lomba-lkti-nasional-jambore-statistika.html": {
+      "link": "https://jamborestatistikaxvi.vercel.app/daftar?lomba=lkti",
+      "evidence": "Pendaftaran 10 November 2026 - 31 Januari 2027"
     }
   }
 }

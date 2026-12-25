@@ -130,6 +130,13 @@ class Opening(unittest.TestCase):
         self.assertEqual(n.opening("Pendaftaran Peserta: 10 Desember 2026-5 Januari 2027", "2027-01-05"), "2026-12-10")
         self.assertEqual(n.opening("Batch 2: 22 Desember - 2 Januari 2027", "2027-01-02"), "2026-12-22")
 
+    def test_waves_that_follow_each_other_count_as_one(self):
+        two = "Batch 1: 21 Desember - 30 Desember 2026, Batch 2: 1 Januari - 15 Januari 2027"
+        self.assertEqual(n.opening(two, "2027-01-15"), "2026-12-21")
+        self.assertEqual(n.opening("2 Agustus - 31 Desember 2026, lalu 1 - 25 Januari 2027", "2027-01-25"), "2026-08-02")
+        apart = "Batch 1: 1 - 10 Desember 2026, Batch 2: 1 - 15 Januari 2027"
+        self.assertEqual(n.opening(apart, "2027-01-15"), "2027-01-01")
+
     def test_no_range_means_no_opening_day(self):
         self.assertIsNone(n.opening("Tenggat 20 Jan 2027", "2027-01-20"))
         self.assertIsNone(n.opening("Pendaftaran: 1 - 5 Maret 2026", "2026-04-05"))

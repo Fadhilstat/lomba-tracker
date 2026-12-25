@@ -8,7 +8,7 @@ import json
 import re
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -115,17 +115,26 @@ RANGE = re.compile(r"(\d{1,2})(?:\s+([a-z]{3,9}))?(?:\s+(20\d\d))?\s*(?:-|hingga
 
 
 def opening(evidence, deadline):
-    """First day of the registration wave that ends on the deadline, when the source writes it as a range."""
+    """First day of the registration wave that ends on the deadline, when the source writes it as a range.
+
+    Waves that follow each other without a real gap count as one, so a contest that is open now is not shown as upcoming."""
     if not deadline:
         return None
-    year, month, day = map(int, deadline.split("-"))
-    for d, m, y, d2, m2 in RANGE.findall(plain(evidence)):
-        end, start = MONTHS.get(m2[:3].lower()), MONTHS.get((m or m2)[:3].lower())
-        if (end, int(d2)) != (month, day) or not start:
+    waves = [(int(d), MONTHS.get((m or m2)[:3].lower()), y, int(d2), MONTHS.get(m2[:3].lower()))
+             for d, m, y, d2, m2 in RANGE.findall(plain(evidence))]
+    end, first = date.fromisoformat(deadline), None
+    for d, start, y, d2, last in reversed(waves):
+        gap = 2 if first else 0  # the first match must end exactly on the deadline
+        until = next((x for x in (end - timedelta(days=n) for n in range(gap + 1)) if (x.month, x.day) == (last, d2)), None)
+        if not until or not start:
             continue
-        iso = f"{int(y) if y else year - (start > month)}-{start:02}-{int(d):02}"
-        return iso if iso <= deadline else None
-    return None
+        try:
+            begin = date(int(y) if y else until.year - (start > last), start, d)
+        except ValueError:
+            continue
+        if begin <= until:
+            first = end = begin
+    return first.isoformat() if first else None
 
 
 def record(title, cats, month, deadline, status, evidence, urls, source, official, note=None, check=False, organizer=None, note_en=None):

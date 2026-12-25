@@ -261,10 +261,12 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 46%,transparent)}
 .cup{position:relative;left:auto;margin:0;bottom:-6px;height:100%;width:min(100%,96cqw);aspect-ratio:auto}
 .podium{overflow:visible}
 .medal{height:min(21cqh,34cqw);right:clamp(10px,4cqw,60px)}
-.tiket{width:clamp(170px,46cqw,440px);padding:clamp(12px,3cqw,28px);border-radius:clamp(18px,4cqw,36px)}.tiket b{font-size:clamp(18px,4.6cqw,44px)}.tiket span{font-size:clamp(14px,2.6cqw,24px)}
+.tiket{width:clamp(170px,43cqw,440px);padding:clamp(12px,3cqw,28px);border-radius:clamp(18px,4cqw,36px)}.tiket b{font-size:clamp(18px,4.6cqw,44px)}.tiket span{font-size:clamp(14px,2.6cqw,24px)}
 .tiket.a{left:4cqw;bottom:4cqh}.tiket.b{right:4cqw;bottom:14cqh}
 }
 @media(max-aspect-ratio:9/10) and (max-width:560px){.tiket.b{display:none}}
+@media(max-aspect-ratio:9/10) and (max-height:480px){.tiket{display:none}}
+@media(min-aspect-ratio:9/10) and (max-width:760px){.tiket.a{display:none}}
 @media(max-aspect-ratio:9/10) and (max-height:700px){.pintas{display:none}}
 @media(min-aspect-ratio:9/10) and (max-height:640px){.pintas{display:none}}
 @media(min-aspect-ratio:9/10) and (max-height:520px){.antar,.tiket{display:none}.isi{padding-left:24px}.teks{--fs:min(6.6cqw,16cqh)}}

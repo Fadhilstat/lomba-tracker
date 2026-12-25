@@ -16,7 +16,8 @@ from playwright.sync_api import sync_playwright
 SITE = Path(__file__).resolve().parent.parent / "site"
 SIZES = [(240, 400), (280, 653), (320, 480), (320, 568), (360, 640), (360, 800), (390, 844), (430, 932), (540, 720), (600, 960),
          (568, 320), (667, 375), (844, 390), (932, 430), (768, 1024), (820, 1180), (1024, 1366), (1024, 1024), (1024, 768), (1180, 820),
-         (1280, 720), (1366, 768), (1568, 766), (1440, 900), (1920, 1080), (1080, 1920), (2560, 1080), (2560, 1440), (3440, 1440), (3840, 2160)]
+         (1280, 720), (1366, 768), (1568, 766), (1440, 900), (1920, 1080), (1080, 1920), (2560, 1080), (2560, 1440), (3440, 1440), (3840, 2160),
+         (344, 413), (600, 600), (600, 525), (720, 720), (884, 1104), (884, 774)]  # folding phones and square windows
 LOOK = """() => {
   const out=[], box=e=>e.getBoundingClientRect(), show=e=>e&&e.offsetParent&&getComputedStyle(e).visibility!=='hidden';
   const text=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
@@ -39,6 +40,7 @@ LOOK = """() => {
   });
   if(cw<70) out.push('trophy too small '+Math.round(cw));
   for(const e of document.querySelectorAll('.tiket')) if(show(e)){const r=box(e);if(r.left<hero.left||r.right>hero.right+1||r.bottom>hero.bottom) out.push(e.id+' outside');if(medal.width&&hit(r,medal,2))out.push(e.id+' x medal')}
+  if(show(q('#tiket1'))&&show(q('#tiket2'))&&hit(box(q('#tiket1')),box(q('#tiket2')),2)) out.push('tickets overlap');
   const nav=[...document.querySelectorAll('.nav .mark,.nav .menu a,.nav .alat button')].filter(show).map(box); for(let i=1;i<nav.length;i++) if(nav[i].left<nav[i-1].right-1) out.push('menu overlap'); if(nav.at(-1).right>innerWidth) out.push('menu outside');
   for(const e of document.querySelectorAll('.tabs button,.chips button,.rail button,.go,.btn,.kel h2,.alat button,.hitung,.pintas button,.pil select')) if(show(e)&&(e.scrollWidth>e.clientWidth+1&&e.clientWidth)) out.push('text cut '+e.textContent.slice(0,20));
   const t=[...document.querySelectorAll('.tabs button')].map(box); for(let i=1;i<3;i++) if(t[i].left<t[i-1].right-1) out.push('tabs overlap'); if(t[2].right>innerWidth) out.push('tabs outside');

@@ -20,11 +20,14 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+    outputs:
+      skipped: ${{ steps.read.outputs.skipped }}
     steps:
       - uses: actions/checkout@v6
       - name: Install
         run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q -r requirements.txt
       - name: Read the listing sites
+        id: read
         if: github.event_name != 'push'
         run: /tmp/venv/bin/python scripts/update.py
       - name: Prepare and check the website data
@@ -54,3 +57,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The site is already published here. This job only turns the run red, so GitHub can email the owner.
+  alert:
+    needs: [build, deploy]
+    if: needs.build.outputs.skipped != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - env:
+          SKIPPED: ${{ needs.build.outputs.skipped }}
+        run: |
+          echo "::error::These sites could not be read and need a look: $SKIPPED"
+          exit 1

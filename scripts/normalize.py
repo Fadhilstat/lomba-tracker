@@ -157,6 +157,20 @@ def replaced(estimate, listed, common_words):
                for r in listed)
 
 
+def next_edition(estimate, listed, common_words, this_month):
+    """An estimate whose month has passed moves to the same month next year. After two years without an announced edition it is dropped."""
+    r, missed = estimate, 0
+    while True:
+        announced = replaced(r, listed, common_words)
+        if r["bulan"] >= this_month:
+            return None if announced else r
+        missed = 0 if announced else missed + 1
+        if missed == 2:
+            return None
+        month = f"{int(r['bulan'][:4]) + 1}{r['bulan'][4:]}"
+        r = {**r, "bulan": month, "id": slug(f"{r['judul']} {month}")}
+
+
 def by_hand(entries, listed):
     """Contests the owner adds in data/manual.json. Skipped once the weekly crawl finds the same contest."""
     keys = {v.lower(): k for k, v in LABEL.items()}
@@ -228,7 +242,8 @@ def build(crawl, organizers, estimates, overrides, manual=()):
         out.append(record(title, categories(e["categories"], e["title"]), e["calendar_month"], None, "perkiraan",
                           re.sub(r"^based on last edition \((.*)\)$", r"\1", e["deadline_evidence"]), [],
                           e["source_url"], False))
-    out = listed + [r for r in out[len(listed):] if not r["bulan"] or not replaced(r, listed, words)]
+    guesses = [next_edition(r, listed, words, crawl["updated"][:7]) if r["bulan"] else r for r in out[len(listed):]]
+    out = listed + [r for r in guesses if r]
     seen = {}
     for r in out:
         n = seen[r["id"]] = seen.get(r["id"], 0) + 1

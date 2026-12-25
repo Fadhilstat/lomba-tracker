@@ -5,6 +5,7 @@ import json
 import re
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -169,6 +170,7 @@ class Estimates(unittest.TestCase):
     def build(self, extra=()):
         crawl = LOAD("crawl.json")
         crawl["deduped_crawled"] = copy.deepcopy(crawl["deduped_crawled"]) + list(extra)
+        crawl["updated"] = "2026-12-28"  # a fixed day, so this test gives the same answer in later years
         return n.build(crawl, LOAD("organizers.json"), LOAD("estimates.json"), LOAD("overrides.json"))
 
     def test_anniversary_is_not_an_edition(self):
@@ -199,6 +201,32 @@ class ByHand(unittest.TestCase):
         for wrong in ({"tenggat": "31 Januari 2027"}, {"kategori": ["Lari"]}, {"link": ""}):
             with self.assertRaisesRegex(SystemExit, "Lomba Data Coba"):
                 self.build({**self.entry, **wrong})
+
+
+class LeftAlone(unittest.TestCase):
+    """The site must stay right when nobody touches it for months."""
+    guess = {"id": "lomba-gemastik-2027-03", "judul": "Lomba GEMASTIK", "kategori": ["Data science"], "bulan": "2027-03"}
+
+    def move(self, today, *months):
+        listed = [{"judul": "GEMASTIK resmi", "kategori": ["Data science"], "bulan": m} for m in months]
+        r = n.next_edition(self.guess, listed, Counter(), today)
+        return r and (r["bulan"], r["id"])
+
+    def test_an_estimate_moves_on_when_its_month_has_passed(self):
+        self.assertEqual(self.move("2027-03"), ("2027-03", "lomba-gemastik-2027-03"))
+        self.assertEqual(self.move("2027-04"), ("2028-03", "lomba-gemastik-2028-03"))
+        self.assertIsNone(self.move("2028-04"), "two years without an edition")
+
+    def test_an_announced_edition_hides_its_estimate_until_next_year(self):
+        self.assertIsNone(self.move("2027-03", "2027-03"))
+        self.assertEqual(self.move("2027-04", "2027-03")[0], "2028-03")
+        self.assertEqual(self.move("2029-01", "2027-03", "2028-03")[0], "2029-03")
+
+    def test_no_estimate_lies_in_the_past(self):
+        for day in ("2027-01-04", "2027-06-28", "2028-02-28", "2029-12-31"):
+            rows = n.build({**LOAD("crawl.json"), "updated": day}, LOAD("organizers.json"), LOAD("estimates.json"), LOAD("overrides.json"), LOAD("manual.json"))
+            self.assertEqual([r["judul"] for r in rows if r["status"] == "perkiraan" and r["bulan"] < day[:7]], [], day)
+            self.assertEqual(n.check(rows), [], day)
 
 
 class Pages(unittest.TestCase):
@@ -235,8 +263,10 @@ class English(unittest.TestCase):
         used |= {t for t in re.findall(r' (?:aria-label|placeholder|alt)="([^"$]+)"', body)}
         used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita", "Coba kapan saja", "Coba semua bidang", "Gratis", "Berbayar"}
         data, rows, template, parts = pages.load()
-        fees = [{**r, "biaya": f, "resmi": o} for r in rows[-40:] for f in ("gratis", "berbayar", None) for o in (True, False)]
-        built = "".join(pages.page(r, rows, template, parts) for r in rows + fees) + (ROOT / "site/404.html").read_text("utf-8")
+        # made-up contests, so the check does not depend on what happens to be open today
+        fees = [{**Pages.row, "id": f"x{i}", "tenggat": day, "mulai": opens, "biaya": f, "resmi": o, "status": kind} for i, (day, opens, f, o, kind) in enumerate(
+            (day, opens, f, o, kind) for day in ("2020-01-31", "2099-01-31") for opens in (None, "2098-01-01") for f in ("gratis", "berbayar", None) for o in (True, False) for kind in ("tercatat", "perkiraan"))]
+        built = "".join(pages.page(r, rows + fees, template, parts) for r in rows + fees) + (ROOT / "site/404.html").read_text("utf-8")
         used |= {html.unescape(x) for x in re.findall(r" data-t>([^<]+)<", built) + re.findall(r' data-f="([^"]+)"', built)} - {"{0}"}
         self.assertEqual(sorted(used - set(self.en)), [])
         self.assertEqual(sorted(set(self.en) - used), [], "unused English text")

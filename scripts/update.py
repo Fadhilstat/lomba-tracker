@@ -283,6 +283,10 @@ def main():
             failed.append(name)
             print(f"::warning::{name} skipped: {type(e).__name__}: {e}")
             continue
+        if not got and name != "halokampus.net":  # an empty feed for 75 days means the site changed, not that nothing was posted
+            failed.append(name)
+            print(f"::warning::{name} returned no posts")
+            continue
         print(f"{name}: read {len(got)}")
         (records if name == "halokampus.net" else posts).extend(got)
     if len(failed) == len(jobs):
@@ -292,6 +296,9 @@ def main():
     data["updated"] = NOW.strftime("%Y-%m-%d")
     data["failed_sources"] = failed
     STATE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    if os.environ.get("GITHUB_OUTPUT"):  # read by the alert job in .github/workflows/lomba.yml
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+            f.write(f"skipped={' '.join(failed)}\n")
     print(f"{added} new contests, {len(state)} in total")
 
 

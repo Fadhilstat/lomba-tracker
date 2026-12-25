@@ -303,7 +303,7 @@ $('q').addEventListener('input',e=>{s.q=e.target.value.trim().toLowerCase();gamb
 $('pilih').addEventListener('change',e=>{s.bulan[s.grup]=e.target.value;gambar()});
 addEventListener('hashchange',rute);
 
-fetch('data/lomba.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
+fetch('data/lomba.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{
   data=j.lomba;const n=k=>data.filter(r=>grup(r)===k).length;
   $('n1').textContent=n('berlangsung')+' lomba masih membuka pendaftaran.';
   $('n2').textContent=n('akan-datang')+' lomba menunggu gelombang atau jadwal baru.';

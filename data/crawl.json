@@ -24,7 +24,8 @@
    "verified_on_official_site": true,
    "deadline_evidence": "Batch 2: 22 Desember - 31 Desember 2026",
    "source_edition": "ANAVA #21 (2026/2027)",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "anavafest.com",
@@ -50,7 +51,8 @@
    "verified_on_official_site": true,
    "deadline_evidence": "Batch 2: 22 Desember 2026 - 2 Januari 2027",
    "source_edition": "ANAVA #21 (2026/2027)",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "anavafest.com",
@@ -76,7 +78,8 @@
    "verified_on_official_site": true,
    "deadline_evidence": "Batch 2: 22 Desember 2026 - 2 Januari 2027",
    "source_edition": "ANAVA #21 (2026/2027)",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "ibpc.adai.or.id",
@@ -101,7 +104,8 @@
    "verified_on_official_site": true,
    "deadline_evidence": "Pendaftaran & Biaya: 09 Oct 2026 - 31 Dec 2026",
    "source_edition": "2027",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "ipfest2027.com",
@@ -152,7 +156,8 @@
    "verified_on_official_site": true,
    "deadline_evidence": "Late Bird Open Registration: December 5-11, 2026; Preliminary Round Submission Deadline: January 5, 2027",
    "source_edition": "2027",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "ipfest2027.com",
@@ -177,7 +182,8 @@
    "verified_on_official_site": true,
    "deadline_evidence": "Late Bird Open Registration: December 5-11, 2026; Preliminary Round Submission Deadline: January 5, 2027",
    "source_edition": "2027",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": null
   },
   {
    "source": "action-unesa.com",
@@ -374,7 +380,8 @@
    "deadline_evidence": "Tenggat 31 Jan 2027",
    "source_edition": "2026-2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "halokampus.net",
@@ -399,7 +406,8 @@
    "deadline_evidence": "Tenggat 5 Jan 2027",
    "source_edition": "2026-2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "halokampus.net",
@@ -424,7 +432,8 @@
    "deadline_evidence": "Tenggat 4 Jan 2027",
    "source_edition": "2026/2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "halokampus.net",
@@ -449,7 +458,8 @@
    "deadline_evidence": "Tenggat 25 Des 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "halokampus.net",
@@ -527,7 +537,8 @@
    "deadline_evidence": "Pendaftaran sekaligus pengiriman abstrak dibuka hingga 5 Januari",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -553,7 +564,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dibuka dalam dua gelombang hingga 7 Januari",
    "source_edition": "2027",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -578,7 +590,8 @@
    "deadline_evidence": "Karena pendaftarannya gratis dan total hadiahnya mencapai Rp10 juta, segera susun naskah terbaikmu dan kirimkan sebelum batas akhir perpanjangan pada 31 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -607,7 +620,8 @@
    "deadline_evidence": "Pendaftaran dibuka dalam dua gelombang hingga 18 Januari",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -634,7 +648,8 @@
    "deadline_evidence": "Periode pendaftaran dibuka mulai 18 hingga 28 Desember",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -660,7 +675,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 15-25 Desember 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -686,7 +702,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Gelombang 3: 27 Desember 2026-16 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -716,7 +733,8 @@
    "deadline_evidence": "Pendaftaran Extend: 1-3 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": "2027-01-17"
+   "other_deadline": "2027-01-17",
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -741,7 +759,8 @@
    "deadline_evidence": "Pendaftaran Peserta: 10 Desember 2026-5 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -767,7 +786,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Perhatikan bahwa booklet mencantumkan dua informasi batas pendaftaran yang berbeda, yaitu 19 Desember pada tabel timeline dan maksimal 20 Desember 2026 pukul 23.59 WIB pada bagian ",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -792,7 +812,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 1-25 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -819,7 +840,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan karya ditutup pada 4 Desember 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -845,7 +867,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Batas Akhir Pendaftaran dan Pengumpulan Karya: 7 Desember 2026 pukul 23.59 WIB",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -871,7 +894,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran serta pengumpulan karya ditutup pada 6 Desember 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -898,7 +922,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 21 November-5 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -925,7 +950,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan KTI: 18 November-12 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -953,7 +979,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 16 November-20 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -980,7 +1007,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Abstrak: 1 - 30 November 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1009,7 +1037,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 16-30 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1035,7 +1064,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan karya harus dilakukan paling lambat 26 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1062,7 +1092,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "19-28 Desember 2026: Pendaftaran Gelombang 3",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1091,7 +1122,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "30 November-22 Desember 2026: Pendaftaran Gelombang 2 (Regular Registration)",
    "source_edition": "2027",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1121,7 +1153,8 @@
    "deadline_evidence": "12-25 November 2026: Pendaftaran Gelombang 2",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1148,7 +1181,8 @@
    "deadline_evidence": "Batch 2 dibuka pada tanggal 28 Desember 2026-31 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1176,7 +1210,8 @@
    "deadline_evidence": "Tahap pendaftaran dibuka pada tanggal 10 November 2026 sampai dengan 31 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1204,7 +1239,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "6-22 November 2026: Registration & Submission atau pendaftaran dan pengumpulan karya",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1229,7 +1265,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan artikel: 15 November-15 Desember 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1254,7 +1291,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan karya: 1-17 November 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1279,7 +1317,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan poster: 19 Oktober 2026-15 Januari 2027",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1304,7 +1343,8 @@
    "deadline_evidence": "Extended Registration: 29 November-5 Desember 2026",
    "source_edition": "2026-2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1329,7 +1369,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Late Bird: 26-30 November 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1355,7 +1396,8 @@
    "deadline_evidence": "Pendaftaran Batch 2: 1-30 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1381,7 +1423,8 @@
    "deadline_evidence": "Pendaftaran Batch 2: 1-30 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1409,7 +1452,8 @@
    "deadline_evidence": "Pendaftaran Gelombang 2: 14 November-2 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1435,7 +1479,8 @@
    "deadline_evidence": "Pendaftaran Gelombang II: 13-26 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1464,7 +1509,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan abstrak: 27 Oktober-18 November 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1493,7 +1539,8 @@
    "deadline_evidence": "Deadline: 6 Desember 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1519,7 +1566,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan karya: 19 Oktober-30 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1547,7 +1595,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan berkas dibuka hingga 14 November",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1576,7 +1625,8 @@
    "deadline_evidence": "Pendaftaran dan konfirmasi: 21 Oktober-18 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1604,7 +1654,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan full paper: 22 Oktober-10 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1631,7 +1682,8 @@
    "deadline_evidence": "Periode pendaftaran: 25 Oktober-8 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1659,7 +1711,8 @@
    "deadline_evidence": "27 Oktober-18 November 2026: Pendaftaran dan pengumpulan abstrak",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1685,7 +1738,8 @@
    "deadline_evidence": "24 September-8 November 2026: Pendaftaran dan pengumpulan abstrak",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1716,7 +1770,8 @@
    "deadline_evidence": "6-12 November 2026: Pendaftaran Gelombang 2",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -1743,7 +1798,8 @@
    "deadline_evidence": "18 November 2026 pukul 23.59 WIB: Batas akhir pendaftaran dan pengumpulan proposal",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1770,7 +1826,8 @@
    "deadline_evidence": "21 Oktober-6 November 2026: Pendaftaran Gelombang II",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1797,7 +1854,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Deadline pendaftaran: 6 November 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1823,7 +1881,8 @@
    "deadline_evidence": "Deadline: 9 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1849,7 +1908,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan karya berlangsung pada 15-25 Oktober 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1875,7 +1935,8 @@
    "deadline_evidence": "12 Oktober-8 November 2026: Pendaftaran dan pengumpulan naskah karya tulis ilmiah, surat pernyataan, serta biodata peserta",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1905,7 +1966,8 @@
    "deadline_evidence": "13 September-3 November 2026: Pendaftaran peserta LKTIN",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -1930,7 +1992,8 @@
    "deadline_evidence": "31 Oktober 2026: Batas pendaftaran dan pengumpulan karya",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -1955,7 +2018,8 @@
    "deadline_evidence": "30 September-20 Oktober 2026: Pendaftaran dan pengumpulan karya Gelombang 2",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -2256,7 +2320,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran sekaligus pengumpulan naskah berlangsung sampai 25 Oktober 2026",
    "source_edition": "2026",
-   "next_edition_announced": false
+   "next_edition_announced": false,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -4990,7 +5055,8 @@
    "deadline_evidence": "Open Call & Submission / Registration: 18 Desember 2026 - 11 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5017,7 +5083,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan karya: 15 Desember 2026 - 31 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5042,7 +5109,8 @@
    "deadline_evidence": "Registrasi Batch 2: 19-31 Desember 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5071,7 +5139,8 @@
    "deadline_evidence": "Pendaftaran & Pengumpulan Karya: 7-23 Desember 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "ajanglomba.com",
@@ -5098,7 +5167,8 @@
    "deadline_evidence": "Pendaftaran Gelombang 2: 6 Januari - 22 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5124,7 +5194,8 @@
    "deadline_evidence": "Pendaftaran: 05 - 17 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5151,7 +5222,8 @@
    "deadline_evidence": "Pendaftaran & Pengumpulan Karya: 6 - 14 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5177,7 +5249,8 @@
    "deadline_evidence": "Batas pendaftaran dan pengumpulan karya: 15 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5205,7 +5278,8 @@
    "deadline_evidence": "Pendaftaran Gelombang 2: 11 Januari - 22 Januari 2027",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5231,7 +5305,8 @@
    "deadline_evidence": "Last Call Registration & Submission: 1-7 Desember 2026 (",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5257,7 +5332,8 @@
    "deadline_evidence": "Pendaftaran: 2 - 11 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5283,7 +5359,8 @@
    "deadline_evidence": "Batas akhir pengumpulan: 6 Desember 2026, pukul 23.59 WIB",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5309,7 +5386,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 26 November - 6 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5337,7 +5415,8 @@
    "deadline_evidence": "Timeline: Pendaftaran 16-29 Nov 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5363,7 +5442,8 @@
    "deadline_evidence": "Pendaftaran: 16 November-5 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "ajanglomba.com",
@@ -5390,7 +5470,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 20 November - 2 Desember 2026 (paling lambat pukul 23.59 WIB)",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5416,7 +5497,8 @@
    "deadline_evidence": "14 Desember - 19 Desember 2026: Extended Normal Registration (ACC & BCC)",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5441,7 +5523,8 @@
    "deadline_evidence": "Pendaftaran Batch 2: 13-22 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5467,7 +5550,8 @@
    "deadline_evidence": "Pengumpulan karya terakhir: Rabu, 25 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5494,7 +5578,8 @@
    "deadline_evidence": "Gelombang 2: 30 November 2026 - 27 Desember 2026",
    "source_edition": "2027",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5521,7 +5606,8 @@
    "deadline_evidence": "Pendaftaran Gelombang 2: 13-25 November 2026 (Extended)",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5548,7 +5634,8 @@
    "deadline_evidence": "Open Registration 2: 15-25 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5573,7 +5660,8 @@
    "deadline_evidence": "Batas Pengiriman Karya: 30 November 2026, pukul 23.59 WIB",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5598,7 +5686,8 @@
    "deadline_evidence": "Pendaftaran Tax and Accounting & International Poster: 02 Oktober-20 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5624,7 +5713,8 @@
    "deadline_evidence": "Pendaftaran dan Submit Karya: 9-27 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5653,7 +5743,8 @@
    "deadline_evidence": "Pendaftaran LKTI Gelombang 3: 26 Oktober - 18 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5680,7 +5771,8 @@
    "deadline_evidence": "Pendaftaran Late Registration: 26 Oktober - 11 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5703,7 +5795,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya BMC: 19 Oktober - 7 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "ajanglomba.com",
@@ -5732,7 +5825,8 @@
    "deadline_evidence": "Pendaftaran dan Pengumpulan Gelombang 2: 01-08 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "ajanglomba.com",
@@ -5758,7 +5852,8 @@
    "deadline_evidence": "Pendaftaran: 19 Oktober-15 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5784,7 +5879,8 @@
    "deadline_evidence": "Pendaftaran Lomba: 02-08 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5811,7 +5907,8 @@
    "deadline_evidence": "Pendaftaran: 24 Oktober - 9 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5837,7 +5934,8 @@
    "deadline_evidence": "Batas akhir pendaftaran dan pengumpulan karya: 5 November 2026, pukul 23.59 WIB",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5862,7 +5960,8 @@
    "deadline_evidence": "Open Call & Registrasi: 21 Oktober-13 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5887,7 +5986,8 @@
    "deadline_evidence": "Pendaftaran, pembayaran, dan pengumpulan karya: 4-27 Oktober 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5912,7 +6012,8 @@
    "deadline_evidence": "Open Registration (Normal Bird): 14-25 Oktober 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5940,7 +6041,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan berkas peserta (poster dan orasi): 14-25 Oktober 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -5966,7 +6068,8 @@
    "deadline_evidence": "Pendaftaran Batch 2: 9 November - 15 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -5994,7 +6097,8 @@
    "deadline_evidence": "Pendaftaran Gelombang 2: 8-25 Oktober 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -6019,7 +6123,8 @@
    "deadline_evidence": "Pendaftaran: 18 Oktober-1 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -6044,7 +6149,8 @@
    "deadline_evidence": "Batas akhir pengumpulan karya desain grafis: 25 Oktober 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -6071,7 +6177,8 @@
    "deadline_evidence": "Pendaftaran Talkshow: 22 September-21 November 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -6097,7 +6204,8 @@
    "deadline_evidence": "Pendaftaran Gelombang 2: 7-21 Oktober 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -6127,7 +6235,8 @@
    "deadline_evidence": "Pendaftaran Lomba: 1 Juni-10 Desember 2026",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "ajanglomba.com",
@@ -6152,7 +6261,8 @@
    "deadline_evidence": "Pendaftaran dan pengumpulan karya: Sampai dengan 20 Oktober 2026 (atau hingga kuota penuh)",
    "source_edition": "2026",
    "next_edition_announced": false,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -9772,7 +9882,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "| Batch 3 (18 - 25 Feb 2027)",
    "organizer": null,
-   "other_deadline": "2027-02-25"
+   "other_deadline": "2027-02-25",
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9798,7 +9909,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran Gelombang II: 5 - 24 Januari 2027",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9826,7 +9938,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dibuka dalam dua gelombang hingga batas akhir 18 Januari",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9851,7 +9964,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan karya dibuka dalam tiga gelombang hingga batas akhir 31 Januari",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9878,7 +9992,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran Gelombang Extended: 27-30 Januari 2027",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9904,7 +10019,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 20 November-12 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9930,7 +10046,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan karya diperpanjang hingga 4 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9956,7 +10073,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 23 November-13 Desember 2026, pukul 23.59 WIB",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -9981,7 +10099,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 16 November-20 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -10006,7 +10125,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran Gelombang 3: 11-18 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -10032,7 +10152,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Batch 2 Registration & Submission: 16 November-3 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -10059,7 +10180,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Batas Pendaftaran: 25 Januari 2027",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -10084,7 +10206,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "9-25 November 2026: Pendaftaran peserta",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "kabarlomba.com",
@@ -10108,7 +10231,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Batas akhir pendaftaran dan pengumpulan naskah: 18 November 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -10135,7 +10259,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "#AksiCintaBumi Essay Competition 2026 Gratis untuk Mahasiswa UI, Periode Extended hingga 8 November",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -10160,7 +10285,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "3-16 November 2026: Pendaftaran Batch 2",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -10184,7 +10310,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Poster mencantumkan batas pendaftaran dan pengumpulan esai pada 7 November 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -10209,7 +10336,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "10-30 Oktober 2026: Pendaftaran",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "kabarlomba.com",
@@ -10360,7 +10488,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "5-18 Oktober 2026: Registration Batch 2",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "kabarlomba.com",
@@ -11762,7 +11891,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan karya: 5-31 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -11787,7 +11917,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran: 18-28 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -11811,7 +11942,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran Gelombang II: 7-18 Desember 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -11836,7 +11968,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran: 03 November 2026 - 18 November 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -11861,7 +11994,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 4-14 November 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -11886,7 +12020,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Esai: 2 November 2026 - 12 November 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "ajanglomba.com",
@@ -11910,7 +12045,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan Pengumpulan Karya: 12-30 Oktober 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -11935,7 +12071,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Pendaftaran dan pengumpulan naskah: 21 Oktober 2026",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "gratis"
   },
   {
    "source": "ajanglomba.com",
@@ -12009,7 +12146,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Batas akhir pendaftaran dan pengumpulan esai: 28 Januari 2027",
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -12273,7 +12411,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": null,
    "organizer": null,
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": "berbayar"
   },
   {
    "source": "ajanglomba.com",
@@ -12321,7 +12460,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Tenggat 2 Feb 2027",
    "organizer": "The Thomas Hardy Society",
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   },
   {
    "source": "halokampus.net",
@@ -12345,7 +12485,8 @@
    "verified_on_official_site": false,
    "deadline_evidence": "Tenggat 19 Jan 2027",
    "organizer": "The Walden Woods Project",
-   "other_deadline": null
+   "other_deadline": null,
+   "fee": null
   }
  ],
  "failed_sources": []

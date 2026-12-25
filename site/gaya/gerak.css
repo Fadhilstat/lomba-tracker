@@ -1,0 +1,30 @@
+html{scroll-behavior:smooth;interpolate-size:allow-keywords}
+.judul span{animation:jernih .9s calc(var(--i)*70ms) var(--ease) both}
+.antar,.cariawal,.pintas{animation:jernih .8s .34s var(--ease) both}.cariawal{animation-delay:.42s}.pintas{animation-delay:.5s}
+.cup{animation:bangkit 1.1s .1s var(--ease) both}.medal{animation:turun 1s var(--ease) both}
+.tiket{animation:muncul .7s .75s var(--ease) both}.tiket.b{animation-delay:.9s}
+/* tiap bagian masuk dengan caranya sendiri, sekali saja */
+.js .kalimat.m>*{opacity:0;filter:blur(12px);translate:0 .35em}
+.js .kalimat.ada>*{opacity:1;filter:none;translate:none;transition:opacity .8s,filter .8s,translate .9s;transition-timing-function:var(--ease);transition-delay:calc(var(--i,0)*80ms)}
+.kalimat>:nth-child(2){--i:1}.kalimat>:nth-child(3){--i:2}.kalimat>:nth-child(4){--i:3}.kalimat>*{display:inline-block}
+.js .bingkai.m .kel{opacity:0;translate:0 40px;scale:.96}
+.js .bingkai.ada .kel{opacity:1;translate:none;scale:none;transition:opacity .7s,translate .9s,scale .9s,background-color .2s;transition-timing-function:var(--ease);transition-delay:calc(var(--i)*90ms)}
+.js .bingkai.m .gantung{translate:0 -105%}.js .bingkai.m .berdiri{translate:0 70%}
+.js .bingkai.ada :is(.gantung,.berdiri){translate:none;transition:translate 1.1s calc(var(--i)*90ms + 220ms) var(--ease),transform .5s var(--ease)}
+.js .bingkai.m .gulung i{transform:none}.js .bingkai.ada .gulung i{transform:translateY(calc(var(--a)*-10%));transition:transform 1.3s calc(var(--i)*90ms + var(--j)*70ms + 160ms) var(--ease)}
+.js .sabuk.m{clip-path:inset(0 100% 0 0)}.js .sabuk.h{clip-path:inset(0 0 0 100%)}.js .silang.ada .sabuk{clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--pindah)}.js .silang.ada .sabuk.h{transition-delay:.16s}.js .silang.beres .sabuk{clip-path:none!important;transition:none}
+.js .atasdaftar.m{opacity:0;translate:0 24px}.js .atasdaftar.ada{opacity:1;translate:none;transition:opacity .7s var(--ease),translate .8s var(--ease)}
+.js .malam.m{opacity:0;translate:0 56px;scale:.965}.js .malam.ada{opacity:1;translate:none;scale:none;transition:opacity .7s var(--ease),translate 1s var(--ease),scale 1s var(--ease)}
+.js .batang i{transform:translateY(101%)}.js .batang.ada i{transform:translateY(calc((1 - var(--t))*100%));transition:transform .8s calc(var(--i)*28ms) var(--ease),background-color .4s}
+details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .36s var(--ease),opacity .28s,content-visibility .36s allow-discrete}
+details[open]::details-content{block-size:auto;opacity:1}
+.js.ringan .kalimat.m>*{filter:none}.js.ringan .bingkai.m .kel,.js.ringan .malam.m{scale:none}.ringan .etalase{perspective:none}.ringan :is(.medal,.tiket,.hantu){animation:none!important}
+dialog{opacity:0;translate:0 24px;scale:.97;transition:opacity .28s var(--ease),translate .36s var(--ease),scale .36s var(--ease),display .36s allow-discrete,overlay .36s allow-discrete}
+dialog::backdrop{opacity:0;transition:opacity .28s,display .36s allow-discrete,overlay .36s allow-discrete}
+dialog[open],dialog[open]::backdrop{opacity:1;translate:none;scale:none}
+@starting-style{dialog[open]{opacity:0;translate:0 24px;scale:.97}dialog[open]::backdrop{opacity:0}}
+@supports(animation-timeline:view()){
+.medal{animation:turun 1s var(--ease) backwards,naiklagi linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 90svh}
+.tiket{animation:muncul .7s .75s var(--ease) both,melayang linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 100svh}.tiket.b{animation-delay:.9s,0s}
+.hantu{animation:naikhantu linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+}

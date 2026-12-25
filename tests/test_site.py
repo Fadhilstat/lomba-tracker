@@ -179,11 +179,12 @@ class ByHand(unittest.TestCase):
 
 
 class English(unittest.TestCase):
-    page = (ROOT / "site/index.html").read_text("utf-8")
-    en = json.loads(re.search(r"const EN=(\{.*\});", (ROOT / "site/en.js").read_text("utf-8"), re.S).group(1))
+    html = (ROOT / "site/index.html").read_text("utf-8")
+    page = html + "".join(p.read_text("utf-8") for p in sorted((ROOT / "site/js").glob("*.js")) if p.name != "en.js")
+    en = json.loads(re.search(r"const EN=(\{.*\});", (ROOT / "site/js/en.js").read_text("utf-8"), re.S).group(1))
 
     def test_every_text_has_an_english_version(self):
-        body = self.page[self.page.index("<body>"):self.page.index("<noscript>")]
+        body = self.html[self.html.index("<body>"):self.html.index("<noscript>")]
         used = set(re.findall(r"T\('((?:[^'\\\\])+)'", self.page)) | set(re.findall(r" data-t>([^<]+)<", body))
         used |= {t for t in re.findall(r' (?:aria-label|placeholder|alt)="([^"$]+)"', body)}
         used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita", "Coba kapan saja", "Coba semua bidang"}

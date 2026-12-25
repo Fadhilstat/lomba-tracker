@@ -1,0 +1,5 @@
+/* perangkat yang mematikan animasi: tidak ada yang bergerak sendiri. Yang tersisa hanya jawaban singkat atas sentuhan. */
+*,*::before,*::after{animation:none!important;transition-property:opacity,color,background-color!important;transition-duration:.15s!important}
+.tr.on.siap{transition:clip-path .26s var(--ease)!important}.siap .tanda,.tiang i{transition:transform .3s var(--ease),background-color .15s!important}
+.lane{overflow-x:auto;scrollbar-width:none}.lane::-webkit-scrollbar{display:none}
+#jeda{width:auto;padding:0 16px;display:flex;align-items:center;gap:8px;background:var(--card)}#jeda .stop{display:none}#jeda .play,#jeda .nyala{display:block}

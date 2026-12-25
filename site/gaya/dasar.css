@@ -1,0 +1,72 @@
+/* Hallmark · custom · panggung lembut: latar abu, kartu putih membulat, satu panel merah berisi piala, huruf Figtree */
+/* critique: satu objek besar, satu kalimat, satu kotak cari; emas hanya ada di gambar */
+@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* Warna: tiga warna dasar, sisanya dihitung. Ganti --brand dan seluruh situs ikut. Teks dijaga minimal 4,5 banding 1. */
+:root{color-scheme:light dark;
+--brand:#c4202a;--night:#191617;--white:#ffffff;
+--bg:light-dark(color-mix(in oklab,var(--white) 90%,var(--night)),var(--night));
+--card:light-dark(var(--white),color-mix(in oklab,var(--white) 7%,var(--night)));
+--ink:light-dark(var(--night),color-mix(in oklab,var(--white) 94%,var(--night)));
+--well:color-mix(in oklab,var(--ink) 6%,var(--card));
+--line:color-mix(in oklab,var(--ink) 11%,var(--card));
+--soft:color-mix(in oklab,var(--ink) 70%,var(--card));
+--fill:var(--ink);--fillink:var(--card);
+--feat:light-dark(var(--night),color-mix(in oklab,var(--white) 14%,var(--night)));
+--dim:color-mix(in oklab,var(--white) 76%,var(--night));
+--seam:color-mix(in oklab,var(--white) 20%,var(--night));
+--brandlit:oklch(from var(--brand) calc(l + .035) calc(c*1.04) h);
+--branddeep:oklch(from var(--brand) calc(l - .1) calc(c*.94) h);
+--soon:light-dark(var(--brand),color-mix(in oklab,var(--brand) 46%,var(--white)));
+--rosy:color-mix(in oklab,var(--brand) 13%,var(--card));
+--ghost:color-mix(in oklab,var(--ink) 7%,var(--bg));
+--gelap:color-mix(in srgb,var(--night) 9%,transparent);
+--shadow:light-dark(0 1px 2px var(--gelap),0 0 0 transparent),light-dark(0 6px 20px color-mix(in srgb,var(--night) 5%,transparent),0 0 0 transparent);
+--float:0 0 0 1px light-dark(color-mix(in srgb,var(--night) 5%,transparent),color-mix(in srgb,var(--white) 9%,transparent)),0 14px 36px light-dark(color-mix(in srgb,var(--night) 11%,transparent),color-mix(in srgb,black 45%,transparent));
+/* Jarak: kelipatan 4. Radius: panel 40, bingkai 32, kartu 26, isi 16, tombol pil. Radius luar = radius dalam + bantalan. */
+--gap:16px;--pad:24px;--sec:clamp(72px,9vw,180px);--tepi:clamp(12px,2vw,56px);
+--rp:clamp(28px,2.8vw,56px);--bz:6px;--r:26px;--ri:16px;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+--face:Figtree,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--pindah:cubic-bezier(.65,0,.15,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-padding-top:calc(96px + var(--sat))}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--face);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}h1,h2,h3,h4{overflow-wrap:break-word;font-weight:600;text-wrap:balance}p{text-wrap:pretty}
+img{display:block;max-width:none}a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button,a,select,label{touch-action:manipulation}button{user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid var(--soon);outline-offset:3px}
+.wrap{padding-left:calc(var(--tepi) + var(--sal));padding-right:calc(var(--tepi) + var(--sar))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* tombol: pil yang sedikit mengecil saat ditekan */
+.btn,.go,.bulat,.chips button{border:0;border-radius:999px;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.btn,.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn{background:var(--fill);color:var(--fillink)}.go{min-height:44px;background:var(--well)}
+.bulat{display:grid;place-items:center;width:48px;height:48px;flex:none;padding:0;background:var(--card);font-weight:600}
+.btn:active,.go:active,.bulat:active,.chips button:active,.pintas button:active{transform:scale(.96)}
+
+/* pita tenggat paling atas */
+.strip{display:flex;align-items:center;gap:8px;height:calc(48px + var(--sat));padding-top:var(--sat)}
+.lane{position:relative;flex:1;overflow:hidden}
+.lane::before,.lane::after{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:6%;pointer-events:none;background:linear-gradient(to right,var(--bg),transparent)}.lane::after{inset:0 0 0 auto;background:linear-gradient(to left,var(--bg),transparent)}
+.run{display:flex;width:max-content;will-change:transform;animation:jalan var(--dur,70s) linear infinite}
+.run ul{display:flex;flex:none;list-style:none}.run li{flex:none}
+.strip .run a{display:flex;gap:10px;align-items:center;height:44px;padding-inline:16px;border-radius:999px;text-decoration:none;white-space:nowrap;font-size:15px}
+.strip .run b{font-weight:600;color:var(--soon)}
+.run a:focus-visible,.run button:focus-visible{outline-offset:-4px}
+.strip .bulat{width:44px;height:44px;background:none}.strip .bulat svg{width:14px;height:14px;fill:currentColor}
+.nyala{display:none;font-size:15px;white-space:nowrap}.play,.henti .stop{display:none}.henti .play{display:block}
+@keyframes jalan{to{transform:translateX(-50%)}}
+
+/* menu mengambang */
+.nav{position:sticky;top:calc(10px + var(--sat));z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:0 calc(var(--tepi) + var(--sar)) 0 calc(var(--tepi) + var(--sal));padding:8px;border-radius:999px;background:var(--card);box-shadow:var(--float)}
+.mark{display:flex;align-items:center;gap:10px;min-height:48px;padding-inline:10px;font-size:17px;font-weight:650;text-decoration:none;white-space:nowrap;justify-self:start;border-radius:999px}
+.logo{width:32px;height:32px;flex:none;fill:var(--ink)}.logo g{fill:light-dark(var(--brand),oklch(from var(--brand) calc(l + .12) c h))}.logo circle{transition:transform .45s var(--ease)}
+.menu{position:relative;display:flex;gap:2px}
+.sorot{position:absolute;inset:0;background:var(--well);border-radius:999px;opacity:0;clip-path:inset(0 50% round 999px);transition:opacity .2s}.sorot.siap{transition:clip-path .32s var(--ease),opacity .2s}
+.menu a{position:relative;display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;color:var(--soft);font-weight:550;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s}
+.alat{display:flex;gap:8px;justify-self:end}.alat .bulat{background:var(--well)}

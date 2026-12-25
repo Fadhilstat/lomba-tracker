@@ -1,7 +1,8 @@
 """Checks the page in a real browser. Not part of the weekly run.
 
 Needs: pip install playwright, and Chrome. Run: python tests/tampilan.py [folder for screenshots]
-Looks for sideways overflow, overlapping parts on the front page, small touch targets, uneven pills and weak contrast.
+Looks for sideways overflow, overlapping parts on the front page, small touch targets, uneven pills and weak contrast,
+on the home page and on the contest pages most likely to break.
 Runs with ordinary scrollbars and without field-sizing, because many visitors have neither the hidden kind nor that feature.
 """
 import functools
@@ -14,6 +15,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parent.parent / "site"
+sys.path.insert(0, str(SITE.parent / "scripts"))
+import pages  # noqa: E402
 SIZES = [(240, 400), (280, 653), (320, 480), (320, 568), (360, 640), (360, 800), (390, 844), (430, 932), (540, 720), (600, 960),
          (568, 320), (667, 375), (844, 390), (932, 430), (768, 1024), (820, 1180), (1024, 1366), (1024, 1024), (1024, 768), (1180, 820),
          (1280, 720), (1366, 768), (1568, 766), (1440, 900), (1920, 1080), (1080, 1920), (2560, 1080), (2560, 1440), (3440, 1440), (3840, 2160),
@@ -63,6 +66,19 @@ LOOK = """() => {
   for(const e of document.querySelectorAll('button,a,input,select')) if(show(e)&&!e.closest('[inert]')&&box(e).height<43.5) out.push('small '+e.outerHTML.slice(0,40));
   return [...new Set(out)];
 }"""
+ONE = """() => {
+  const out=[], box=e=>e.getBoundingClientRect(), show=e=>e.offsetParent&&getComputedStyle(e).visibility!=='hidden';
+  if(document.documentElement.scrollWidth>innerWidth) out.push('overflow '+(document.documentElement.scrollWidth-innerWidth));
+  const ink=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()};
+  for(const e of document.querySelectorAll('.btn,.go,.bulat,.mirip a,dd a,.mark')) if(show(e)){const b=box(e),t=ink(e);
+    if(!e.matches('dd a')&&b.height<43.5) out.push('small '+e.textContent.slice(0,20));
+    if(t.left<b.left-1||t.right>b.right+1) out.push('text cut '+e.textContent.slice(0,20));
+    if(e.matches('.btn,.go:not(.balik),.bulat')&&Math.abs((t.left+t.right-b.left-b.right)/2)>1.5) out.push('not centred '+e.textContent.slice(0,20))}
+  const nav=[...document.querySelectorAll('.nav .mark,.nav .alat button')].map(box); for(let i=1;i<nav.length;i++) if(nav[i].left<nav[i-1].right-1) out.push('menu overlap');
+  for(const s of ['.lembar','.tutup']){const c=document.querySelector(s);if(c){const b=box(c);for(const e of c.querySelectorAll('*'))if(show(e)&&(box(e).right>b.right+1||box(e).left<b.left-1))out.push('outside '+s+' '+e.tagName)}}
+  if(!document.querySelector('.hilang')&&/undefined|null|NaN|\\{\\d/.test(document.body.innerText)) out.push('raw value');
+  return [...new Set(out)];
+}"""
 CONTRAST = """() => {
   const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
   const rgb=v=>{c.clearRect(0,0,1,1);c.fillStyle=v;c.fillRect(0,0,1,1);return [...c.getImageData(0,0,1,1).data]};
@@ -82,6 +98,42 @@ CONTRAST = """() => {
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def contest_pages(browser, url, shots):
+    """The pages most likely to break: longest title, longest organizer, an estimate, a closed one, one not open yet, and the not-found page."""
+    pages.main()
+    _, rows, _, _ = pages.load()
+    size = lambda k: max(rows, key=lambda r: len(r[k] or ""))
+    pick = {"title": size("judul"), "organizer": size("penyelenggara"), "note": size("catatan"), **{g: next((r for r in rows if pages.group(r) == g), None) for g in ("berlangsung", "selesai")},
+            "estimate": next(r for r in rows if r["status"] == "perkiraan"), "later": next((r for r in rows if r["tenggat"] and pages.group(r) == "akan-datang"), None)}
+    paths = {k: f"lomba/{r['id']}/" for k, r in pick.items() if r} | {"missing": "404.html"}
+    bad = 0
+    for lang in ("id", "en"):
+        page = browser.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.goto(url)
+        page.evaluate(f"localStorage.bahasa='{lang}'")
+        for name, path in paths.items():
+            for theme in ("light", "dark"):
+                page.emulate_media(color_scheme=theme)
+                page.goto(url + path)
+                page.evaluate("document.fonts.ready")
+                lowest, low = page.evaluate(CONTRAST)
+                if low:
+                    bad += 1
+                    print("contrast", lang, name, theme, lowest, low)
+            for w, h in SIZES:
+                page.set_viewport_size({"width": w, "height": h})
+                found = page.evaluate(ONE)
+                if found or errors:
+                    bad += 1
+                    print(lang, name, f"{w}x{h}", found, errors[:1])
+                if shots and w in (390, 1440):
+                    page.screenshot(path=shots / f"page-{lang}-{name}-{w}.png")
+    print(f"{len(paths) * 2} contest pages at {len(SIZES)} sizes")
+    return bad
 
 
 def main():
@@ -108,6 +160,7 @@ def main():
                     print(lang, f"{w}x{h}", found)
                 if shots:
                     page.screenshot(path=shots / f"{lang}-{w}x{h}.png")
+        bad += contest_pages(browser, url, shots)
         for theme in ("light", "dark"):
             page = browser.new_context(color_scheme=theme, reduced_motion="reduce").new_page()
             page.goto(url)

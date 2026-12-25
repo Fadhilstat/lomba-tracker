@@ -1,6 +1,10 @@
 # DECISIONS: Lomba Tracker
 | Tanggal | Keputusan | Alasan | Menggantikan |
 |---|---|---|---|
+| 2026-12-25 | Halaman depan dipecah menjadi berkas gaya dan skrip biasa, tanpa alat bangun | Lebih aman diubah oleh beberapa agen, tampilan sama persis | Satu berkas |
+| 2026-12-25 | Halaman per lomba dibuat saat terbit, tidak disimpan di repo | Riwayat repo tetap kecil | - |
+| 2026-12-25 | Hanya lomba yang masih buka masuk sitemap; arsip dan perkiraan diberi noindex | Isinya tipis untuk Google | - |
+| 2026-12-25 | Label biaya kosong bila sumber tidak jelas atau hanya tahap awal yang gratis | Label gratis yang salah merugikan mahasiswa | - |
 | 2026-12-25 | NACHIO tidak dimasukkan | Halaman panitia tidak memuat tenggat pendaftaran | - |
 | 2026-12-25 | Gelombang pendaftaran yang bersambung dihitung satu | Lomba yang sudah buka sempat tampil sebagai akan datang | - |
 | 2026-12-25 | Perangkat yang mematikan animasi mendapat versi tenang dan tombol "Nyalakan gerak" | Di Chrome teman pemilik semuanya diam. Pengaturan itu juga dipakai orang yang pusing melihat gerak, jadi tidak diabaikan diam-diam | Semua gerak mati total |

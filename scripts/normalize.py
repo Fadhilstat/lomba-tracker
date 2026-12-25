@@ -142,7 +142,7 @@ def record(title, cats, month, deadline, status, evidence, urls, source, officia
     host = urlparse(source).netloc.replace("www.", "")
     return {
         "id": slug(f"{title} {month or 'cek'}"), "judul": title, "penyelenggara": organizer, "kategori": [LABEL[c] for c in cats],
-        "bulan": month, "mulai": opening(evidence, deadline), "tenggat": deadline, "status": status, "bukti": plain(evidence)[:160] or None,
+        "bulan": month, "mulai": opening(evidence, deadline), "tenggat": deadline, "status": status, "bukti": plain(evidence).lstrip("•*|- ")[:160] or None,
         "link": url, "jenis_link": kind, "sumber": source, "nama_sumber": NAMES.get(host, host),
         "resmi": bool(official), "cek": check, "biaya": fee, "catatan": note, "catatan_en": note_en,
     }

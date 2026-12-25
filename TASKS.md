@@ -17,5 +17,6 @@ Updated: 2026-12-25
 | T13 | Pil tab, jarak pil, pita, dan versi tenang | tests/tampilan.py dengan scrollbar biasa dan tanpa field-sizing | TESTED LOCALLY |
 | T14 | Tulisan pil tab tepat di tengah di semua ukuran | tests/tampilan.py, cek "not centred" | TESTED LOCALLY |
 | T15 | 15 lomba baru dari Antigravity, dicek ulang di halaman panitia | 31 uji lulus, 535 lomba | TESTED LOCALLY |
+| T16 | Versi 2: berkas terpisah, halaman per lomba, kalender, label biaya, sitemap | 38 uji, tampilan.py, 202 lomba dibaca untuk aturan biaya | TESTED LOCALLY |
 ## Next action
 T6

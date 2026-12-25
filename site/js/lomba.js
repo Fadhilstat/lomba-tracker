@@ -6,7 +6,7 @@ function tampil(){
   document.querySelectorAll('[data-f]').forEach(e=>{e.textContent=T(e.dataset.f,tgl(e.dataset.v))});
   document.querySelectorAll('[data-en]').forEach(e=>{e.textContent=e.dataset[bahasa]});
   $('sisa').textContent=r.status==='perkiraan'?nama(r.bulan):g==='selesai'?T('Pendaftaran sudah ditutup'):g==='berlangsung'?sisa(r):T('Dibuka {0}',tgl(r.mulai));
-  if(r.tenggat){$('tanggal').textContent=T(g==='selesai'?'Ditutup {0}':'Pendaftaran ditutup {0}.',tgl(r.tenggat));
+  if(r.tenggat){$('tanggal').textContent=g==='selesai'?tgl(r.tenggat):T('Pendaftaran ditutup {0}.',tgl(r.tenggat));
     $('kalender').hidden=g==='selesai';$('kalender').innerHTML=`<div class="simpan"><p>${T('Simpan tenggat ke kalender')}</p>${kalender(r,'go')}</div>`}
 }
 // halaman dibuat seminggu sekali, jadi lomba yang sudah tutup disembunyikan saat dibuka

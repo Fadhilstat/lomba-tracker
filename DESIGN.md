@@ -1,5 +1,5 @@
 # DESIGN: Lomba Tracker
-Updated: 2026-12-25 | Status: v4
+Updated: 2026-12-25 | Status: v6
 
 ## Direction
 - Panggung lembut: latar abu, kartu putih membulat, satu panel merah berisi piala dan medali. Satu keluarga dengan Auto DM milik pemilik.
@@ -31,7 +31,8 @@ Orang di atas podium tiga batang: batang tengah dan kepalanya merah, dua batang 
 ## Gambar
 Piala dan medali dibuat khusus untuk situs ini dengan Blender (`design/scene.py`). Hasilnya di `site/img`. `bagikan.jpg` diambil dari panel depan.
 ## Screens
-Satu halaman: pita tenggat, menu, panel depan, tiga kelompok, sabuk kategori dan bulan, kalimat pencari, daftar per bulan, musim lomba, penutup.
+Halaman lomba (`/lomba/<id>/`): kartu putih berisi judul, tombol daftar, kategori, penyelenggara, biaya dan sumber; kartu gelap berisi sisa hari dan dua tombol kalender; lalu lomba lain yang masih buka. Halaman 404 memakai gaya yang sama.
+Halaman depan: pita tenggat, menu, panel depan, tiga kelompok, sabuk kategori dan bulan, kalimat pencari, daftar per bulan, musim lomba, penutup.
 - Kalimat pencari: yang tutup hari ini, besok, atau diragukan tanggalnya ditaruh di belakang. Semua yang cocok ada di etalase.
 - Kotak cari dan sabuk kategori membuka kelompok pertama yang punya hasil.
 - Musim lomba: jumlah tenggat per bulan selama 12 bulan terakhir. Di bawah 20 lomba muncul peringatan.
@@ -39,7 +40,7 @@ Satu halaman: pita tenggat, menu, panel depan, tiga kelompok, sabuk kategori dan
 - Lomba tanpa tanggal tidak ditampilkan. Penjelasan data ada di dialog lewat tombol kecil di penutup.
 State: memuat, gagal memuat, kelompok kosong, pencarian kosong.
 ## Motion
-Dua kurva: `--ease` untuk yang masuk, `--pindah` untuk yang berpindah. Yang disentuh tangan memakai pegas (`pegas()` di index.html), jadi bisa dipotong di tengah gerak.
+Dua kurva: `--ease` untuk yang masuk, `--pindah` untuk yang berpindah. Yang disentuh tangan memakai pegas (`pegas()` di js/etalase.js), jadi bisa dipotong di tengah gerak.
 | Bagian | Gerak |
 |---|---|
 | Etalase lomba | Satu kartu di tengah, tetangganya berputar menjauh, mengecil dan kabur. Warna gelap menyapu kartu saat lewat tengah. Bisa ditarik, dilempar, diklik sampingnya, atau pakai panah keyboard. Berputar sendiri tiap 5,2 detik, berhenti begitu disentuh |

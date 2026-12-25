@@ -80,7 +80,7 @@ def page(r, rows, template, parts):
     cats = ", ".join(t(c) for c in r["kategori"])
     fee = {"gratis": "Gratis", "berbayar": "Berbayar"}.get(r["biaya"], "Belum diketahui, cek situs panitia")
     facts = [("Kategori", cats), ("Penyelenggara", escape(r["penyelenggara"] or "")), ("Dibuka", on("{0}", r["mulai"]) if r["mulai"] else ""),
-             ("Biaya", "" if guess else t(fee)), ("Sumber", f'<a href="{escape(r["sumber"])}" target="_blank" rel="noopener">{escape(r["nama_sumber"])}</a>')]
+             ("Biaya", "" if guess or g == "selesai" and not r["biaya"] else t(fee)), ("Sumber", f'<a href="{escape(r["sumber"])}" target="_blank" rel="noopener">{escape(r["nama_sumber"])}</a>')]
     origin = ("Belum ada jadwal resmi untuk edisi berikutnya." if guess else "Tenggat sudah dicek di situs resmi panitia." if r["resmi"] else
               "Tenggat ini belum dicocokkan dengan situs resmi panitia.")
     notes = [t(origin, "p")]

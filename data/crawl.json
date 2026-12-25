@@ -12320,7 +12320,8 @@
    "date_status": "listed",
    "verified_on_official_site": false,
    "deadline_evidence": "Tenggat 2 Feb 2027",
-   "organizer": "The Thomas Hardy Society"
+   "organizer": "The Thomas Hardy Society",
+   "other_deadline": null
   },
   {
    "source": "halokampus.net",
@@ -12343,7 +12344,8 @@
    "date_status": "listed",
    "verified_on_official_site": false,
    "deadline_evidence": "Tenggat 19 Jan 2027",
-   "organizer": "The Walden Woods Project"
+   "organizer": "The Walden Woods Project",
+   "other_deadline": null
   }
  ],
  "failed_sources": []

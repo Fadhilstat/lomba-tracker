@@ -158,7 +158,7 @@ class English(unittest.TestCase):
         body = self.page[self.page.index("<body>"):self.page.index("<noscript>")]
         used = set(re.findall(r"T\('((?:[^'\\\\])+)'", self.page)) | set(re.findall(r" data-t>([^<]+)<", body))
         used |= {t for t in re.findall(r' (?:aria-label|placeholder|alt)="([^"$]+)"', body)}
-        used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita"}
+        used |= set(re.findall(r"'([^']+)'", re.search(r"KATEGORI=\[(.*?)\]", self.page).group(1))) | {"Semua", "Jalankan pita", "Coba kapan saja", "Coba semua bidang"}
         self.assertEqual(sorted(used - set(self.en)), [])
         self.assertEqual(sorted(set(self.en) - used), [], "unused English text")
 

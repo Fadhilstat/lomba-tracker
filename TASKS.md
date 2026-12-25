@@ -11,5 +11,6 @@ Updated: 2026-12-25
 | T7 | Halaman depan piala dan tiga kelompok | Semua lomba tampil sekali, 360 sampai 1920 px | TESTED LOCALLY |
 | T8 | Domain sendiri | https://lomba.fadhilrusydi.com terbuka dengan sertifikat, HTTPS dipaksa | VERIFIED |
 | T9 | Rasio, jarak, warna, tema, bahasa | tests/tampilan.py, 60 tampilan tanpa masalah | TESTED LOCALLY |
+| T10 | Kalimat pencari, musim lomba, gerak halus | tests/tampilan.py, 60 tampilan tanpa masalah | VERIFIED |
 ## Next action
 T6

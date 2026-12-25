@@ -29,12 +29,18 @@ Huruf: Archivo, satu keluarga; judul besar memakai lebar 62 sampai 84%.
 ## Gambar
 Piala dan medali dibuat khusus untuk situs ini dengan Blender (`design/scene.py`), bukan foto stok. Hasilnya di `site/img`.
 ## Screens
-Satu halaman: pita tenggat terdekat, halaman depan, tiga kelompok, daftar per bulan, tentang data, lomba tanpa tanggal.
+Satu halaman: pita tenggat terdekat, halaman depan, tiga kelompok, kalimat pencari, daftar per bulan, musim lomba, tentang data, lomba tanpa tanggal.
+- Kalimat pencari: "Carikan lomba [bidang] yang tutup [waktu]". Yang tutup hari ini, besok, atau diragukan tanggalnya ditaruh di belakang.
+- Musim lomba: jumlah tenggat per bulan selama 12 bulan terakhir, termasuk bulan berjalan. Di bawah 20 lomba muncul peringatan data sedikit. Batang membuka arsip bulannya.
 - Berlangsung: tenggat belum lewat dan gelombangnya sudah dibuka.
 - Akan datang: gelombang yang belum dibuka dan perkiraan lomba tahunan.
 - Selesai: tenggat sudah lewat, satu bulan per tampilan.
 State: memuat, gagal memuat, kelompok kosong, pencarian kosong.
 ## Motion
-Pita berjalan bisa dihentikan dan berhenti sendiri saat disentuh kursor. Medali berayun sekali saat halaman dibuka. Semua gerak mati pada reduced-motion.
+Hanya `transform`, `translate`, `scale` dan `opacity`. Browser tanpa dukungan menampilkan halaman diam, begitu juga reduced-motion.
+- Menggulir halaman depan: CHAM dan PION membuka ke samping, piala mendekat, medali naik (scroll-driven animation).
+- Ganti kelompok, bulan atau kategori: daftar berganti halus dan garis merah bergeser (view transition).
+- Batang musim lomba tumbuh saat terlihat. Medali berayun saat halaman dibuka dan saat disentuh kursor.
+- Pita berjalan bisa dihentikan.
 ## Accessibility
 - Kontras AA, fokus keyboard terlihat, target sentuh minimal 44 px.

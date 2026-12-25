@@ -39,7 +39,8 @@ State: memuat, gagal memuat, kelompok kosong, pencarian kosong.
 ## Motion
 Hanya `transform`, `translate`, `rotate`, `scale`, `opacity`, `clip-path`, dan blur sampai 14 px yang berjalan sekali. Satu pengecualian: tinggi Detail saat dibuka. Satu kurva: `--ease`.
 - Bagian yang mulai terlihat menjernih sekali. Tab dan penanda bulan bergeser. Baris daftar masuk berurutan.
-- Panel depan mengecil sedikit saat digulir. Piala, medali dan tiket mengikuti kursor dengan pegas, hanya pada perangkat bertetikus.
+- Medali dan tiket di panel depan ikut bergeser saat digulir. Piala, medali dan tiket mengikuti kursor dengan pegas, hanya pada perangkat bertetikus.
 - Mengetik di kotak cari tidak memicu gerak. Satu tombol menghentikan semua pita. Reduced-motion menampilkan halaman diam.
+- Supaya tetap 60 gambar per detik: panel depan tidak boleh memakai overflow bersudut bulat di atas benda bergerak, sabuk miring tidak dipotong dan tanpa bayangan, blur hanya pada teks dan kartu di tepi korsel.
 ## Accessibility
 - Kontras AA, fokus keyboard terlihat, target sentuh minimal 44 px.

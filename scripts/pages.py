@@ -3,6 +3,7 @@
 Usage: python scripts/pages.py            (local preview)
        python scripts/pages.py --publish  (also stamps style and script addresses, so browsers never mix old and new files)
 """
+import base64
 import hashlib
 import json
 import re
@@ -105,11 +106,20 @@ def page(r, rows, template, parts):
         record=json.dumps({k: r[k] for k in ("id", "judul", "bulan", "mulai", "tenggat", "status", "link", "sumber")}, ensure_ascii=False).replace("<", "\\u003c"))
 
 
+def guard(html):
+    """Tell the browser to run only our own scripts. GitHub Pages cannot send headers, so the rule sits in the page."""
+    inline = re.findall(r"<script>(.*?)</script>", html, re.S)
+    allowed = " ".join(sorted({f"'sha256-{base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()}'" for s in inline}))
+    rule = (f"default-src 'none'; script-src 'self' {allowed}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+            "font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'")
+    return html.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{rule}">', 1)
+
+
 def stamp_assets():
     """gaya/dasar.css becomes gaya/dasar.css?v=1a2b3c4d."""
     marks = {p.relative_to(SITE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:8] for d in ("gaya", "js") for p in (SITE / d).iterdir()}
     for f in [SITE / "index.html", SITE / "404.html", *(SITE / "lomba").glob("*/index.html")]:
-        f.write_text(re.sub(r'((?:href|src)="/?)((?:gaya|js)/[\w.]+)"', lambda m: f'{m[1]}{m[2]}?v={marks[m[2]]}"', f.read_text("utf-8")), "utf-8")
+        f.write_text(guard(re.sub(r'((?:href|src)="/?)((?:gaya|js)/[\w.]+)"', lambda m: f'{m[1]}{m[2]}?v={marks[m[2]]}"', f.read_text("utf-8"))), "utf-8")
 
 
 def load():

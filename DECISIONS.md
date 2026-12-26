@@ -1,6 +1,7 @@
 # DECISIONS: Lomba Tracker
 | Tanggal | Keputusan | Alasan | Menggantikan |
 |---|---|---|---|
+| 2026-12-26 | Tidak ada kontak untuk melaporkan tanggal yang salah | Permintaan pemilik | Kontak di kaki halaman |
 | 2026-12-25 | Halaman depan dipecah menjadi berkas gaya dan skrip biasa, tanpa alat bangun | Lebih aman diubah oleh beberapa agen, tampilan sama persis | Satu berkas |
 | 2026-12-25 | Halaman per lomba dibuat saat terbit, tidak disimpan di repo | Riwayat repo tetap kecil | - |
 | 2026-12-25 | Hanya lomba yang masih buka masuk sitemap; arsip dan perkiraan diberi noindex | Isinya tipis untuk Google | - |

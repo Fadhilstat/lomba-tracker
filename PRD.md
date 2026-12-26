@@ -15,4 +15,4 @@ Info lomba mahasiswa tersebar di banyak situs, tenggatnya sering tertulis di pos
 ## Constraints
 - Rp0. Hanya situs yang mengizinkan akses otomatis. Poster dan teks artikel tidak disalin.
 ## Open questions
-- Kontak untuk melaporkan tanggal yang salah.
+- Tidak ada.

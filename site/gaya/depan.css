@@ -61,7 +61,7 @@
 .tinta{background:var(--feat);color:var(--white);box-shadow:none;pointer-events:none}
 .kira{font-size:clamp(34px,min(4.2vw,7.2svh),88px);font-weight:550;line-height:1.04;letter-spacing:-.035em}
 .muka h3{font-size:clamp(19px,min(1.7vw,3.2svh),36px);line-height:1.28;max-width:30ch;text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.muka .go{margin-top:auto;min-height:48px;background:var(--fill);color:var(--fillink)}.tinta .meta{color:var(--dim)}.tinta .soonest{color:inherit}.tinta .go{background:var(--white);color:var(--night)}
+.muka .go{margin-top:auto;min-height:48px;max-width:100%;white-space:normal;text-align:center;background:var(--fill);color:var(--fillink)}.tinta .meta{color:var(--dim)}.tinta .soonest{color:inherit}.tinta .go{background:var(--white);color:var(--night)}
 .tgl{position:absolute!important;right:clamp(14px,2vw,44px);bottom:-.13em;font-size:calc(var(--tk)*.72);font-weight:600;line-height:1;letter-spacing:-.07em;color:color-mix(in oklab,var(--ink) 6%,var(--card))}.tinta .tgl{color:color-mix(in oklab,var(--white) 11%,var(--feat))}
 .kartu:has(.go:focus-visible) .tinta .go{outline:3px solid var(--white);outline-offset:3px}
 .geser{display:flex;justify-content:center;gap:8px}.geser .bulat,.hitung{box-shadow:var(--shadow)}

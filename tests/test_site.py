@@ -203,6 +203,28 @@ class ByHand(unittest.TestCase):
                 self.build({**self.entry, **wrong})
 
 
+class Guard(unittest.TestCase):
+    """The published pages let the browser run only our own scripts."""
+
+    def test_every_inline_script_is_allowed_and_nothing_else(self):
+        for name in ("site/index.html", "site/404.html", "scripts/lomba.html"):
+            html = pages.guard((ROOT / name).read_text("utf-8"))
+            rule = re.search(r'Content-Security-Policy" content="([^"]+)"', html)[1]
+            script = re.search(r"script-src ([^;]+)", rule)[1]
+            inline = set(re.findall(r"<script>(.*?)</script>", html, re.S))
+            self.assertEqual(len(re.findall("'sha256-", script)), len(inline), name)
+            self.assertNotIn("unsafe", script)
+            self.assertLess(html.index("Content-Security-Policy"), html.index("<script"), name)
+            self.assertNotRegex(html, r"<[^>]+\son(click|error|load)=", name)
+
+    def test_workflow_tools_are_pinned(self):
+        flow = (ROOT / ".github/workflows/lomba.yml").read_text("utf-8")
+        for used in re.findall(r"uses: (\S+)", flow):
+            self.assertRegex(used, r"@[0-9a-f]{40}$")
+        for line in (ROOT / "requirements.txt").read_text("utf-8").split():
+            self.assertRegex(line, r"^[\w-]+==[\d.]+$")
+
+
 class LeftAlone(unittest.TestCase):
     """The site must stay right when nobody touches it for months."""
     guess = {"id": "lomba-gemastik-2027-03", "judul": "Lomba GEMASTIK", "kategori": ["Data science"], "bulan": "2027-03"}

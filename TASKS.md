@@ -1,5 +1,5 @@
 # TASKS: Lomba Tracker
-Updated: 2026-12-25
+Updated: 2026-12-26
 | ID | Task | Check | Status |
 |---|---|---|---|
 | T1 | Situs per bulan | Semua lomba tampil sekali, 390 dan 1440 px | VERIFIED |
@@ -18,5 +18,7 @@ Updated: 2026-12-25
 | T14 | Tulisan pil tab tepat di tengah di semua ukuran | tests/tampilan.py, cek "not centred" | VERIFIED |
 | T15 | 15 lomba baru dari Antigravity, dicek ulang di halaman panitia | 31 uji lulus, 535 lomba | VERIFIED |
 | T16 | Versi 2: berkas terpisah, halaman per lomba, kalender, label biaya, sitemap | 38 uji, tampilan.py, 202 lomba dibaca untuk aturan biaya | VERIFIED |
+| T17 | Tahan ditinggal berbulan-bulan dan tanda bila sumber gagal | 41 uji di lima tanggal sampai Februari 2028; tanda gagal belum pernah menyala di GitHub | VERIFIED |
+| T18 | Aturan skrip di browser, versi alat dikunci, tombol panjang di layar sempit | 43 uji, 72 tampilan, empat serangan uji tertahan | TESTED LOCALLY |
 ## Next action
 T6
